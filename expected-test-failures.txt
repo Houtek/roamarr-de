@@ -2,12 +2,8 @@
 # One test per line, in the format compare-tests.mjs prints: <file> > <full test name>
 # Only add a test here after CI shows it failing AND reading its assertions confirms it checks wording, not behaviour.
 
-# asserts aria-label="Dismiss"
-src/lib/components/Toast.test.ts > renders a dismiss button by default
 
 # assert "Additional details" / "Attached files" / "Upload file" / "Departure" / "Arrival"
-src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm renders all expected fields with per-segment ids
-src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm shows Attached files accordion above Additional details
 # reads the component source and asserts "I saved these backup codes"
 src/routes/profile/security/security.test.ts > backup-code UI requires an explicit saved acknowledgment
 # asserts "Country" / "City" labels
@@ -17,7 +13,6 @@ src/routes/trips/[id]/new-segment.test.ts > new flight segment page highlights i
 # All compare German error/label/seed text with English; status codes and data assertions pass.
 # Notable: seedDatabase finds the demo trip by the English name "Spring break"; api/mobile/admin-backup
 # reuses the backup page action, so its "Upload a file" message is German too (shown to a person).
-src/lib/components/GridTable.test.ts > GridTable returns an html object from the action column formatter
 src/lib/server/fareproviders/fareproviders.test.ts > runFareChecks notifies the provider owner when the summary changes
 src/lib/server/oidc.test.ts > does not auto-provision when registration is closed
 src/lib/server/oidc.test.ts > rejects disabled users
@@ -74,7 +69,6 @@ src/routes/users/new/users-new.test.ts > create rejects invalid role
 # Template literals (de.templates.json), 2026-09-25: each checked against its CI assertion message; all compare
 # German text with English. Note: weather overview text is shared by the trip page and the MCP tool, so MCP
 # now returns German there too (accepted: AI clients read German; the page is the main consumer).
-src/lib/components/Gallery.test.ts > renders a thumbnail per image with accessible labels
 src/lib/server/emailProcessing.test.ts > ingestion replies explain each result and link to the trip
 src/lib/server/emergencyContacts.test.ts > shareItineraryWithContact sends link and audits
 src/lib/server/geoImport.test.ts > Takeout CSV tolerates missing optional columns and nameless rows
@@ -83,8 +77,6 @@ src/lib/server/weather.test.ts > weather tripWeatherOverview flags freezing when
 src/routes/backup/backup.test.ts > restore rejects oversized archives before extracting when a cap is set
 src/routes/profile/visited/visited.test.ts > mark country action persists first and last visited dates
 
-# Patch 0004 (grid footer): asserts "Rows". Its output "Zeige 1-4 von 4" also proves the English-summary parser still works.
-src/lib/components/GridTable.test.ts > GridTable passes the selected page size to Grid.js and updates it from the selector
 
 # Patch 0005 (plurals): asserts the English flash "Optimized 3 stops"; the order-persistence assertions before it pass.
 src/routes/trips/[id]/trip-detail.test.ts > optimizeTripDay action persists the optimized order and redirects
@@ -92,8 +84,6 @@ src/routes/trips/[id]/trip-detail.test.ts > optimizeTripDay action persists the 
 # Round 2 + value-position strings (8b5a4d8, 12aa96e): each failure read from its CI message; all German-vs-English
 # text (weather, iCal SUMMARY labels (escaping unchanged: the label goes through escapeText), form errors, flash).
 # Not listed: GridTable gridjs config, a REAL bug (Showing translated), fixed + now in protected-literals.json.
-src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm uses flight departure and arrival labels
-src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm uses transportation pick-up and drop-off labels
 src/lib/segmentDetailsDisplay.test.ts > formatDetailValue presents booleans and primitives cleanly
 src/lib/segmentDetailsDisplay.test.ts > segmentNotesRows flattens bookingInfo into labeled fields
 src/lib/segmentDetailsDisplay.test.ts > segmentNotesRows skips empty nested booking fields
@@ -130,3 +120,245 @@ src/lib/dateFormat.test.ts > formatDateTime respects explicit format override
 src/hooks.server.test.ts > error hook preserves safe app errors and hides unexpected error details
 # asserts the reminder title 'Mail hold ending' (reminders.ts, de.script.json; upstream >= 0.43)
 src/lib/server/tripMailHolds.test.ts > cancelling, rescheduling, and deleting the hold updates the reminder
+
+# v0.60.0 rebase (2026-12-06): 235 tests, each failure diff read. All assert English wording the kit
+# now translates: catalogue-free markup text, error/validation messages (form actions, settings, passwords,
+# loyalty, insurance, passkeys, restore, import), mail texts, demo seed names, iCal SUMMARY labels, duplicate
+# reasons, aria labels/confirmations (template literals), German dates. Two looked behavioural and were
+# checked in code: seed idempotency keys on the demo user email, not the (translated) trip name; iCal only the
+# segment-type label changed.
+src/lib/cardSurfaceContrast.test.ts > dashboard uses theme tokens
+src/lib/cardSurfaceContrast.test.ts > trip edit page themes its status hint
+src/lib/components/GlobeModal.test.ts > GlobeModal mounting disposes a globe that finishes creating after close via button
+src/lib/components/GlobeModal.test.ts > GlobeModal mounting shows a load error and mounts the globe when Retry succeeds
+src/lib/components/TripCard.dom.test.ts > TripCard (client) hides the checkbox and renders a Shared badge when isShared
+src/lib/components/TripCard.dom.test.ts > TripCard (client) renders a favorite trip with a themed star, sr-only label, and no title attribute
+src/lib/components/TripCard.dom.test.ts > TripCard (client) renders the card chrome with showCheckbox
+src/lib/components/TripMap.test.ts > TripMap controls toggles both GPX layers independently of the globe button
+src/lib/segmentDetailsDisplay.test.ts > formatDetailValue labels objects and object arrays instead of stringifying
+src/lib/segmentDetailsDisplay.test.ts > segmentNotesRows renders object arrays as labeled text and skips empties
+src/lib/server/emailProcessing.test.ts > email settings render history, saved credential controls, and parser test results on the server
+src/lib/server/emailProcessing.test.ts > failed per-user ingestion replies only to the account email
+src/lib/server/emailProcessing.test.ts > global inbox still replies when ingestion does not import a trip
+src/lib/server/emailProcessing.test.ts > ingestion history is newest-first, limited, and scoped to the signed-in user
+src/lib/server/emailProcessing.test.ts > non-travel mail from the account email gets the missing-details reply
+src/lib/server/emergencyContacts.test.ts > profile contact actions reject invalid fields and accept short test emails
+src/lib/server/emergencyContacts.test.ts > shareItineraryWithContactAction flashes sent and unconfigured outcomes
+src/lib/server/emergencyContacts.test.ts > trip people tab source has an owner-only emergency contacts share section
+src/lib/server/geoImport.test.ts > preview SSR renders selection and duplicate details with an empty confirm payload
+src/lib/server/geoImport.test.ts > preview and confirm consume the same places import rate limit
+src/lib/server/geoImport.test.ts > preview finds nearby places across widened longitude cells, the antimeridian, and the pole
+src/lib/server/geoImport.test.ts > preview prioritizes existing names and chooses the earliest accepted batch match
+src/lib/server/geoImport.test.ts > previews 5,000 candidates against 5,000 existing places in under one second
+src/lib/server/ical.test.ts > escapes carriage returns in the aggregate feed
+src/lib/server/ical.test.ts > escapes carriage returns so no raw CR reaches the feed
+src/lib/server/ical.test.ts > folds long lines once, including multi-byte text
+src/lib/server/ical.test.ts > normalizes CRLF and lone CR to a single escaped line break
+src/lib/server/ical.test.ts > strips disallowed control characters but keeps tabs and non-ASCII text
+src/lib/server/import.test.ts > dry-run reports the same mail-hold errors as a real import and writes nothing
+src/lib/server/import.test.ts > importTrips dry run reports non-object entries without writing
+src/lib/server/import.test.ts > importTrips reports non-array segments and mailHolds as single field errors
+src/lib/server/import.test.ts > importTrips reports non-object segment entries and keeps valid segments
+src/lib/server/import.test.ts > importTrips reports non-object trip entries and keeps importing
+src/lib/server/passkeys.test.ts > passkeys concurrent verifyAuth consumes the challenge exactly once
+src/lib/server/passkeys.test.ts > passkeys concurrent verifyRegistration consumes the challenge exactly once
+src/lib/server/passkeys.test.ts > passkeys duplicate credential_id registration is rejected
+src/lib/server/passkeys.test.ts > passkeys verified authentication without a matched challenge does not commit
+src/lib/server/passkeys.test.ts > passkeys verified registration without a matched challenge does not commit
+src/lib/server/reminders.test.ts > runDueReminders falls back when a segment or mail hold is missing or no longer viewable
+src/lib/server/reminders.test.ts > runDueReminders links a shared trip and segment while shared, then falls back
+src/lib/server/reminders.test.ts > runDueReminders links an owned custom document reminder to documents
+src/lib/server/reminders.test.ts > runDueReminders links an unlinked custom reminder to /trips
+src/lib/server/reminders.test.ts > runDueReminders links authorized flight and segment reminders to the trip
+src/lib/server/restore.test.ts > validateRestoredDirectory rejects credentialed backups opened with the wrong password
+src/lib/server/restore.test.ts > validateRestoredDirectory rejects database credentials for a backup that does not use them
+src/lib/server/restore.test.ts > validateRestoredDirectory requires credentials for a credentialed backup
+src/lib/server/seed.test.ts > seed action seeds demo data, sets a flash, and redirects
+src/lib/server/seed.test.ts > seedDemoData creates evergreen demo records from the anchor date
+src/lib/server/seed.test.ts > seedDemoData is idempotent and does not duplicate demo records
+src/lib/server/seed.test.ts > seedDemoData preserves the admin real trips, segments, comments, shares, and wallet
+src/lib/server/tripExpenses.test.ts > summarizeTripExpenses and computeSettlement tolerate a stale paidByCompanionId
+src/lib/server/tripExpenses.test.ts > summarizeTripExpenses and computeSettlement tolerate a stale splitAmong companion
+src/lib/server/users.test.ts > adminSendPasswordReset sends mail through admin SMTP without a user id
+src/lib/server/weather.test.ts > weather TripWeather renders wind speed only when a day has it
+src/lib/server/weather.test.ts > weather batched climate failure falls back to stale cache per date
+src/lib/server/weather.test.ts > weather tripWeatherOverview reports no forecastable dates when the trip start date is unparseable
+src/lib/server/weather.test.ts > weather tripWeatherOverview treats an unparseable end date as missing beyond the forecast horizon
+src/routes/api/mobile/calendar/+server.test.ts > mobile calendar POST rejects a malformed expiry
+src/routes/api/mobile/calendar/+server.test.ts > mobile calendar POST rejects a past expiry
+src/routes/api/mobile/calendar/+server.test.ts > mobile calendar POST validates date-only expiry against UTC midnight to match isExpired
+src/routes/backup/backup-page.test.ts > keeps restore gated until confirmed
+src/routes/backup/backup-page.test.ts > renders helper copy with theme-driven text
+src/routes/backup/backup-page.test.ts > shows restore status and its cancel form only when a restore is pending
+src/routes/backup/backup-page.test.ts > shows run-now and stored backup controls with themed styling
+src/routes/cards/[id]/edit/cards-edit.test.ts > addBenefit action rejects invalid benefit fields
+src/routes/cards/[id]/edit/cards-edit.test.ts > addBenefit coverage validation rejects " abc " and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > addBenefit coverage validation rejects "1e5" and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > addBenefit coverage validation rejects "500.123" and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > addBenefit coverage validation rejects "99999999999999999" and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > updateBenefit action rejects invalid benefit fields
+src/routes/cards/[id]/edit/cards-edit.test.ts > updateBenefit coverage validation rejects " abc " and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > updateBenefit coverage validation rejects "1e5" and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > updateBenefit coverage validation rejects "500.123" and retains the submitted value
+src/routes/cards/[id]/edit/cards-edit.test.ts > updateBenefit coverage validation rejects "99999999999999999" and retains the submitted value
+src/routes/dashboard-page.test.ts > admin fare watches link to fare providers
+src/routes/dashboard-page.test.ts > dashboard stat cards keep their href, label and value
+src/routes/dashboard.test.ts > comment item renders title, badge, body, author, and trip link
+src/routes/dashboard.test.ts > comment item without displayName renders by Unknown
+src/routes/dashboard.test.ts > empty activity renders the empty state
+src/routes/database-maintenance/database-maintenance.test.ts > check with integrity issues renders the error banner
+src/routes/forgot-password/forgot-password.test.ts > sends reset email for existing active user
+src/routes/general/general.test.ts > rejects invalid default reminder leads
+src/routes/general/general.test.ts > save returns a 400 for defaultTimezone = "Not/A_Zone"
+src/routes/general/general.test.ts > save returns a 400 for mapsTileUrl = "javascript:alert(1)"
+src/routes/general/general.test.ts > save returns a 400 for smtpPort = "abc"
+src/routes/general/general.test.ts > saveEmail rejects invalid port "0"
+src/routes/general/general.test.ts > saveEmail rejects invalid port "1e3"
+src/routes/general/general.test.ts > saveEmail rejects invalid port "70000"
+src/routes/general/general.test.ts > saveEmail rejects invalid port "993.5"
+src/routes/general/general.test.ts > saveEmail rejects invalid port "abc"
+src/routes/general/general.test.ts > saveGeneral returns a 400 for defaultTimezone = ""
+src/routes/general/general.test.ts > saveGeneral returns a 400 for defaultTimezone = "Not/A_Zone"
+src/routes/general/general.test.ts > saveGeneral returns a 400 for defaultTimezone = "UTC+5"
+src/routes/general/general.test.ts > saveGeneral returns a 400 for emailPollIntervalMinutes = "1441"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "//tiles.example.com"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "data:text/html,invalid"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "file:///etc/passwd"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "ftp://tiles.example.com"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "https://[invalid"
+src/routes/general/general.test.ts > saveMaps returns a 400 for mapsTileUrl = "javascript:alert(1)"
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for database authentication failure
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for database migration failure
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for database open failure
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for invalid secret
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for missing secret
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for restore failure
+src/routes/health/health.test.ts > health returns 503 and the boot error page is safe for startup failure
+src/routes/insurance/[id]/edit/insurance-edit.test.ts > edit form prefills 50000 cents as 500.00 major units
+src/routes/insurance/[id]/edit/insurance-edit.test.ts > edit form prefills 9007199254740990 cents as 90071992547409.90 major units
+src/routes/insurance/[id]/edit/insurance-edit.test.ts > update rejects coverage " abc " and retains the submitted value
+src/routes/insurance/[id]/edit/insurance-edit.test.ts > update rejects coverage "500.123" and retains the submitted value
+src/routes/insurance/[id]/edit/insurance-edit.test.ts > update rejects coverage "99999999999999999" and retains the submitted value
+src/routes/insurance/new/insurance-new.test.ts > create form renders a decimal coverage input
+src/routes/insurance/new/insurance-new.test.ts > create rejects coverage " abc " and retains the submitted value
+src/routes/insurance/new/insurance-new.test.ts > create rejects coverage "500.123" and retains the submitted value
+src/routes/insurance/new/insurance-new.test.ts > create rejects coverage "99999999999999999" and retains the submitted value
+src/routes/invite/[token]/invite.test.ts > invalid and signed-in POSTs share a claim limit enforced before token lookup
+src/routes/job-history/job-history.test.ts > formatSummary covers email, purges, auto-backup, and errors
+src/routes/job-history/job-history.test.ts > runNow flashes and redirects when a tick is already in progress
+src/routes/login/verify/verify-page.test.ts > clean load
+src/routes/login/verify/verify.test.ts > disabled user cannot burn a TOTP step
+src/routes/login/verify/verify.test.ts > disabled user cannot spend a backup code
+src/routes/login/verify/verify.test.ts > invalid code records no login audit row
+src/routes/oauth/authorize/authorize-page.test.ts > renders every requested scope with theme-driven text
+src/routes/places/places-page.dom.test.ts > places page search and category editing (client) keeps a manually typed name when a search result is picked
+src/routes/places/places-page.dom.test.ts > places page search and category editing (client) opens an inline category editor and closes it on cancel
+src/routes/places/places-page.dom.test.ts > places page search and category editing (client) replaces a prefilled name when a later search result is picked
+src/routes/places/places-page.test.ts > a savePlace rate-limit failure shows the notice inside the modal and not in the page banner
+src/routes/places/places-page.test.ts > a savePlace validation failure reopens the edit modal with submitted values
+src/routes/places/places-page.test.ts > active filter { categoryId: 7 } renders the empty state with a Clear filters link
+src/routes/places/places-page.test.ts > active filter { favorite: true } renders the empty state with a Clear filters link
+src/routes/places/places-page.test.ts > active filter { status: 'visited' } renders the empty state with a Clear filters link
+src/routes/places/places-page.test.ts > attach gpx label names the file input and shows a focus ring
+src/routes/places/places-page.test.ts > delete category button carries an accessible name
+src/routes/places/places-page.test.ts > favorite place renders a filled themed star with a screen-reader label
+src/routes/places/places-page.test.ts > gpx track branch exposes download link and remove control
+src/routes/places/places-page.test.ts > no filters and no places renders the empty state with an Add place button
+src/routes/places/places-page.test.ts > place rows show duration, price, and an external map link only when present
+src/routes/places/places-page.test.ts > q filter with no places renders the empty state with a Clear filters link
+src/routes/places/places-page.test.ts > search label follows the place search provider
+src/routes/places/places-page.test.ts > uncategorized place exposes the colour dot with an accessible name
+src/routes/places/places.test.ts > updateCategory enforces the places:category rate limit
+src/routes/profile/api-keys/+page.server.test.ts > profile api-keys actions create rejects invalid input with 400 and writes nothing
+src/routes/profile/api-keys/+page.server.test.ts > profile api-keys actions rename updates only an owned key and validates id and name
+src/routes/profile/api-keys/+page.server.test.ts > profile api-keys actions revoke stops the key and only works for its owner
+src/routes/profile/api-keys/api-keys-page.test.ts > a created token renders the save banner with no alert
+src/routes/profile/api-keys/api-keys-page.test.ts > create form is enhanced, idle, and describes its hints
+src/routes/profile/api-keys/api-keys.test.ts > create rejects malformed expiry 2026-02-30 without inserting a row
+src/routes/profile/api-keys/api-keys.test.ts > create rejects malformed expiry 2026-13-45 without inserting a row
+src/routes/profile/api-keys/api-keys.test.ts > create rejects malformed expiry 2027-01-01T00:00:00Z without inserting a row
+src/routes/profile/api-keys/api-keys.test.ts > create rejects malformed expiry garbage without inserting a row
+src/routes/profile/api-keys/api-keys.test.ts > create validates the name and scopes without inserting a row
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects another user key without changing it
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects blank and over-long names
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id  without throwing
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id 0 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id 1.5 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id 2.5 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id abc without throwing
+src/routes/profile/api-keys/api-keys.test.ts > rename rejects invalid id undefined without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects another user key without revoking it
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id  without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id 0 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id 1.5 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id 2.5 without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id abc without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke rejects invalid id undefined without throwing
+src/routes/profile/api-keys/api-keys.test.ts > revoke revokes the owner key and a second revoke fails
+src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) keeps the add-form values when the action fails
+src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) keeps the typed edit values when the action fails
+src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) keeps the typed edit values when the action returns an error
+src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) resets the editing state when the request rejects
+src/routes/profile/contacts/contacts-page.test.ts > delete control is a confirm trigger inside its delete form
+src/routes/profile/contacts/contacts-page.test.ts > submit buttons start idle
+src/routes/profile/loyalty/[id]/edit/loyalty-edit.test.ts > update rejects balance " abc " and retains the submitted value
+src/routes/profile/loyalty/[id]/edit/loyalty-edit.test.ts > update rejects balance "123.45" and retains the submitted value
+src/routes/profile/loyalty/[id]/edit/loyalty-edit.test.ts > update rejects balance "1e3" and retains the submitted value
+src/routes/profile/loyalty/[id]/edit/loyalty-edit.test.ts > update rejects balance "99999999999999999999" and retains the submitted value
+src/routes/profile/loyalty/new/loyalty-new.test.ts > create rejects balance " abc " and retains the submitted value
+src/routes/profile/loyalty/new/loyalty-new.test.ts > create rejects balance "123.45" and retains the submitted value
+src/routes/profile/loyalty/new/loyalty-new.test.ts > create rejects balance "1e3" and retains the submitted value
+src/routes/profile/loyalty/new/loyalty-new.test.ts > create rejects balance "99999999999999999999" and retains the submitted value
+src/routes/profile/profile.test.ts > documents load and render the configured expiry lead of 0 days
+src/routes/profile/profile.test.ts > documents load and render the configured expiry lead of 1 days
+src/routes/profile/profile.test.ts > documents load and render the configured expiry lead of 60 days
+src/routes/profile/profile.test.ts > documents use a human label for drivers_license and keep the edit number intact
+src/routes/profile/profile.test.ts > documents use a human label for national_id and keep the edit number intact
+src/routes/profile/profile.test.ts > regenerate user calendar token rejects a malformed expiry
+src/routes/profile/profile.test.ts > regenerate user calendar token rejects a non-string expiry
+src/routes/profile/profile.test.ts > regenerate user calendar token rejects a past expiry
+src/routes/profile/profile.test.ts > regenerate user calendar token rejects impossible dates and bare years
+src/routes/profile/profile.test.ts > regenerateCalendarToken action rejects a malformed expiry
+src/routes/profile/security/security.test.ts > updatePassword flags a missing current password
+src/routes/profile/security/security.test.ts > updatePassword returns a field error when confirmation does not match
+src/routes/profile/visited/VisitedPlacePage.test.ts > VisitedPlacePage country quick filter narrows the list and shows an empty state
+src/routes/profile/visited/VisitedPlacePage.test.ts > VisitedPlacePage country toggles expose pressed state and continent visited/total counts
+src/routes/profile/visited/VisitedPlacePage.test.ts > VisitedPlacePage removing a visit reloads the grid after invalidating
+src/routes/profile/visited/VisitedPlacePage.test.ts > VisitedPlacePage state quick filter matches name, code, and display code
+src/routes/profile/visited/VisitedPlacePage.test.ts > VisitedPlacePage state toggles expose pressed state and the full state name
+src/routes/profile/visited/visited.test.ts > mark rejects impossible calendar dates and accepts real ones
+src/routes/profile/visited/visited.test.ts > mark rejects impossible first visited dates
+src/routes/profile/visited/visited.test.ts > update rejects impossible last visited dates and leaves stored dates unchanged
+src/routes/register/register.test.ts > register rejects an oversized ASCII password
+src/routes/register/register.test.ts > register rejects an oversized UTF-8 password
+src/routes/register/register.test.ts > register stores session metadata and returns 409 on duplicate registration
+src/routes/reset-password/[token]/reset-password.test.ts > action rejects passwords over 1024 UTF-8 bytes without consuming the token
+src/routes/setup/setup-page.test.ts > bootError is shown when setupCheck.error is absent
+src/routes/setup/setup-page.test.ts > passing checks use the success token, failing checks the danger token
+src/routes/setup/setup.test.ts > setup rejects an oversized ASCII password
+src/routes/setup/setup.test.ts > setup rejects an oversized multibyte UTF-8 password
+src/routes/share/share.test.ts > public itinerary groups by local day and omits private fields
+src/routes/trips/[id]/edit/edit.test.ts > edit page shows notes and the danger zone for the owner without an explicit canEditNotes flag
+src/routes/trips/[id]/page.test.ts > expense deletion is confirmed in the shared dialog and named per row
+src/routes/trips/[id]/page.test.ts > prep checklist toggle exposes its packed state and has a touch-sized target
+src/routes/trips/[id]/print/print.test.ts > print itinerary page theming the date arrow and companion details inherit the themed text colour
+src/routes/trips/[id]/print/print.test.ts > print page includes the end date only when the segment leaves the start day
+src/routes/trips/[id]/print/print.test.ts > print page renders day notes, venue, and non-default status
+src/routes/trips/[id]/print/print.test.ts > print page renders labeled segment details and ignores malformed JSON
+src/routes/trips/[id]/print/print.test.ts > read-only print rendering hides private fields and keeps day order
+src/routes/trips/[id]/share/share.test.ts > invalid share ids posted to unshare actions do not delete or audit
+src/routes/trips/[id]/share/share.test.ts > setPermission updates user and group shares and rejects invalid callers
+src/routes/trips/[id]/share/share.test.ts > share page renders expiry in the owner timezone and inline permission controls
+src/routes/trips/[id]/share/share.test.ts > shareGroup and revokePublic redirect back to the share page
+src/routes/trips/[id]/trip-detail.test.ts > deleteComment has a confirmed delete form tied to the row ID
+src/routes/trips/[id]/trip-detail.test.ts > deleteDocumentLink has a confirmed delete form tied to the row ID
+src/routes/trips/[id]/trip-detail.test.ts > deleteJournalEntry has a confirmed delete form tied to the row ID
+src/routes/trips/[id]/tripDetailHelpers.test.ts > groupSegmentsByDay groups segments by local date and sorts days ascending
+src/routes/trips/[id]/tripDetailHelpers.test.ts > groupSegmentsByDay seeds inclusive trip dates and note-only days, including outside the range
+src/routes/trips/[id]/tripWeather.test.ts > previews four forecast dates and keeps the remaining forecast and historical averages in the disclosure
+src/routes/trips/[id]/tripWeather.test.ts > shows a single message when none of the dates has weather data
+src/routes/trips/import/import-page.test.ts > a preview result is a polite status announcement
+src/routes/trips/import/import-page.test.ts > an import result uses the success notice
+src/routes/trips/import/import-page.test.ts > import form is enhanced, idle, and describes its file hint
+src/routes/trips/segments.test.ts > submitAddSegment keeps both the upload failure and the overlap warning
+src/routes/users/[id]/edit/users-edit-page.test.ts > 2FA reset control is a confirm trigger with a dialog

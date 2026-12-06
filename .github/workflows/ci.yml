@@ -75,6 +75,14 @@ jobs:
       - name: svelte-check
         working-directory: upstream
         run: npm run check
+      # The build and svelte-check above ran with German as Paraglide's base locale. Upstream's
+      # tests call m.*() and expect English, so with German every catalogue message would fail as
+      # "asserts English wording" (~550 tests at v0.60.0) and bury real breakage. The locale switch
+      # is text-only (no app code reads getLocale()), and messages-de.mjs already checks every
+      # German message's placeholders, so the tests run with upstream's own project.inlang: they
+      # then measure what the patches and tables change, as before Paraglide.
+      - name: Restore upstream's Paraglide settings for the test run
+        run: git -C upstream checkout -- project.inlang/
       - name: Test (patched)
         working-directory: upstream
         run: npx vitest run --reporter=json --outputFile=../patched.json || true

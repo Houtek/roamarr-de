@@ -5,6 +5,7 @@
 #   3. the text table (de.json), with its structural self-check
 #   4. de.script.json: reviewed script literals (see scripts/apply-script.mjs)
 #   5. de.templates.json: reviewed template literals (see scripts/templates.mjs)
+#   6. messages.de.json: German for upstream's Paraglide catalogue; German becomes the only locale used
 # Usage: scripts/build-de.sh <upstream-dir>
 set -eu
 kit=$(cd "$(dirname "$0")/.." && pwd)
@@ -27,4 +28,8 @@ fi
 # 5. reviewed template literals with placeholders (atomic; placeholders may be reordered)
 if [ -f "$kit/de.templates.json" ]; then
 	node "$kit/scripts/templates.mjs" apply "$up/src" "$kit/de.templates.json"
+fi
+# 6. upstream's Paraglide messages (messages/en.json, upstream >= 0.45): German catalogue + German base locale
+if [ -f "$up/messages/en.json" ]; then
+	node "$kit/scripts/messages-de.mjs" "$up"
 fi

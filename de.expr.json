@@ -5,33 +5,9 @@
  "lib/components/GlobeModal.svelte": {
   "Drag to rotate · scroll to zoom · click a city or anywhere on Earth": "Ziehen zum Drehen · Scrollen zum Zoomen · Stadt oder eine Stelle auf der Erde anklicken"
  },
- "lib/components/GridTable.svelte": {
-  "Confirm": "Bestätigen",
-  "Are you sure?": "Bist du sicher?"
- },
- "lib/components/TripDocumentsTable.svelte": {
-  "Whole trip": "Ganze Reise",
-  "File": "Datei"
- },
  "lib/components/segments/CollapseSection.svelte": {
   "Show less": "Weniger anzeigen",
   "Show more": "Mehr anzeigen"
- },
- "lib/components/segments/SegmentEditForm.svelte": {
-  "Check-in": "Check-in",
-  "Departure": "Abflug",
-  "Pick-up": "Abholung",
-  "Starts": "Beginnt",
-  "Check-out": "Check-out",
-  "Arrival": "Ankunft",
-  "Drop-off": "Rückgabe",
-  "Ends": "Endet",
-  "Check-out timezone": "Check-out-Zeitzone",
-  "Arrival timezone": "Ankunftszeitzone",
-  "Drop-off timezone": "Rückgabezeitzone",
-  "End timezone": "Endzeitzone",
-  "Address": "Adresse",
-  "Venue": "Veranstaltungsort"
  },
  "lib/segmentDetailsDisplay.ts": {
   "Yes": "Ja"
@@ -76,7 +52,6 @@
  "routes/+page.svelte": {
   "Start": "Start",
   "End": "Ende",
-  "Comment": "Kommentar",
   "Unknown": "Unbekannt"
  },
  "routes/cards/+page.svelte": {
@@ -111,10 +86,6 @@
  },
  "routes/invite/[token]/+page.server.ts": {
   "Could not create account.": "Konto konnte nicht erstellt werden."
- },
- "routes/login/+page.svelte": {
-  "Passkey sign-in failed": "Anmeldung per Passkey fehlgeschlagen",
-  "Sign in with a passkey": "Mit Passkey anmelden"
  },
  "routes/login/verify/+page.svelte": {
   "Invalid code.": "Ungültiger Code."
@@ -260,9 +231,7 @@
  },
  "routes/trips/[id]/share/+page.svelte": {
   "Hide details": "Details ausblenden",
-  "Show details": "Details anzeigen",
-  "Hide details on public link": "Details im öffentlichen Link ausblenden",
-  "Show details on public link": "Details im öffentlichen Link anzeigen"
+  "Show details": "Details anzeigen"
  },
  "routes/trips/import/+page.server.ts": {
   "Invalid file.": "Ungültige Datei."

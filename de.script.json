@@ -2,40 +2,6 @@
  "hooks.server.ts": {
   "Something went wrong. Please try again.": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
  },
- "lib/components/AdminEmailTabs.svelte": {
-  "User Access": "Benutzerzugriff",
-  "Inbound Emails": "Eingehende E-Mails",
-  "AI Parsing": "KI-Analyse",
-  "Outbound Emails": "Ausgehende E-Mails"
- },
- "lib/components/EmailProcessingTabs.svelte": {
-  "Inbound Emails": "Eingehende E-Mails",
-  "AI Parsing": "KI-Analyse",
-  "Outbound Emails": "Ausgehende E-Mails"
- },
- "lib/components/GridTable.svelte": {
-  "Actions": "Aktionen"
- },
- "lib/components/ProfileTabs.svelte": {
-  "Profile": "Profil",
-  "Email": "E-Mail",
-  "Sessions": "Sitzungen",
-  "Calendar": "Kalender",
-  "Theme": "Design"
- },
- "lib/components/SecurityTabs.svelte": {
-  "Password": "Passwort",
-  "Passkeys": "Passkeys"
- },
- "lib/components/TripDocumentsTable.svelte": {
-  "Name": "Name",
-  "Scope": "Geltungsbereich",
-  "Type": "Typ",
-  "Size": "Größe",
-  "Open": "Öffnen",
-  "Delete": "Löschen",
-  "Delete file": "Datei löschen"
- },
  "lib/segmentDetailsDisplay.ts": {
   "Booking site": "Buchungsseite",
   "Booking reference": "Buchungsreferenz",
@@ -330,11 +296,7 @@
   "Visa": "Visa",
   "Mastercard": "Mastercard",
   "Amex": "Amex",
-  "Discover": "Discover",
-  "Other": "Sonstige",
-  "Trip delay": "Reiseverzögerung",
-  "Baggage delay": "Gepäckverzögerung",
-  "Trip cancellation": "Reisestornierung"
+  "Discover": "Discover"
  },
  "routes/cards/new/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."
@@ -343,8 +305,7 @@
   "Visa": "Visa",
   "Mastercard": "Mastercard",
   "Amex": "Amex",
-  "Discover": "Discover",
-  "Other": "Sonstige"
+  "Discover": "Discover"
  },
  "routes/database-maintenance/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut.",
@@ -361,7 +322,6 @@
   "Read-only scan of run footer checksums. Result includes total table count plus any tables with integrity issues (healthy DBs report zero issue tables).": "Schreibgeschützter Scan der Run-Footer-Prüfsummen. Das Ergebnis enthält die Gesamtzahl der Tabellen sowie alle Tabellen mit Integritätsproblemen (bei gesunden DBs sind es null).",
   "Safe": "Sicher",
   "Run check": "Prüfung ausführen",
-  "Compact sorted runs, then checkpoint. Checkpoint flushes memtables and drops rotated WAL segments so crash recovery stays small and backups shrink.": "Kompaktiert sortierte Runs und erstellt anschließend einen Checkpoint. Der Checkpoint schreibt Memtables auf den Datenträger und verwirft rotierte WAL-Segmente, damit die Wiederherstellung nach einem Absturz schnell bleibt und Backups kleiner werden.",
   "Operational": "Betrieb",
   "Run garbage collection": "Garbage Collection ausführen",
   "Yes, run garbage collection on the live database": "Ja, Garbage Collection auf der Live-Datenbank ausführen",
@@ -421,8 +381,7 @@
   "Configure instance-wide defaults and access policies.": "Konfiguriere instanzweite Standardwerte und Zugriffsrichtlinien.",
   "Choose map tiles, location data, and display settings.": "Wähle Kartenkacheln, Standortdaten und Anzeigeeinstellungen.",
   "Configure outgoing email, inbox processing, and AI parsing.": "Konfiguriere ausgehende E-Mails, Posteingangsverarbeitung und KI-Auswertung.",
-  "Send signed notifications to an external webhook.": "Sende signierte Benachrichtigungen an einen externen Webhook.",
-  "Manage MCP client access and OAuth registration.": "Verwalte den MCP-Client-Zugriff und die OAuth-Registrierung."
+  "Send signed notifications to an external webhook.": "Sende signierte Benachrichtigungen an einen externen Webhook."
  },
  "routes/groups/+page.svelte": {
   "Name": "Name",
@@ -513,9 +472,6 @@
   "API key not found.": "API-Schlüssel nicht gefunden.",
   "API key not found or already revoked.": "API-Schlüssel nicht gefunden oder bereits widerrufen."
  },
- "routes/profile/contacts/+page.server.ts": {
-  "Invalid contact": "Ungültiger Kontakt"
- },
  "routes/profile/documents/+page.svelte": {
   "From": "Von",
   "Type": "Typ",
@@ -563,7 +519,6 @@
  "routes/profile/loyalty/+page.svelte": {
   "Program": "Programm",
   "Balance": "Punktestand",
-  "Last Updated": "Zuletzt aktualisiert",
   "Notes": "Notizen",
   "Edit": "Bearbeiten",
   "Delete": "Löschen",

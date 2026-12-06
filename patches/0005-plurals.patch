@@ -263,7 +263,7 @@ index e2f4534..73f8055 100644
  				{#if data.semantic}
  					<span class="badge badge-brand ml-2">Semantic</span>
 diff --git a/src/routes/trips/+page.svelte b/src/routes/trips/+page.svelte
-index ed0670d..84c634e 100644
+index ed0670d..dbad1b0 100644
 --- a/src/routes/trips/+page.svelte
 +++ b/src/routes/trips/+page.svelte
 @@ -1,4 +1,5 @@
@@ -272,6 +272,22 @@ index ed0670d..84c634e 100644
  	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
  	import EmptyState from '$lib/components/EmptyState.svelte';
  	import Icon from '$lib/components/Icon.svelte';
+@@ -18,12 +19,12 @@
+ 	const selectedCount = $derived(visibleSelectedIds.length);
+ 	const allOwnedSelected = $derived(ownedTripIds.length > 0 && selectedCount === ownedTripIds.length);
+ 	const deleteConfirmTitle = $derived(
+-		`Delete ${selectedCount} ${selectedCount === 1 ? 'trip' : 'trips'}?`
++		`${pl(selectedCount, 'Reise', 'Reisen')} löschen?`
+ 	);
+ 	const deleteConfirmMessage = $derived(
+ 		selectedCount === 1
+-			? 'Delete 1 trip? This permanently removes the trip and its files.'
+-			: `Delete ${selectedCount} trips? This permanently removes the trips and their files.`
++			? '1 Reise löschen? Die Reise und ihre Dateien werden endgültig entfernt.'
++			: `${selectedCount} Reisen löschen? Die Reisen und ihre Dateien werden endgültig entfernt.`
+ 	);
+ 
+ 	function toggleSelect(id: number, checked: boolean) {
 @@ -117,7 +118,7 @@
  	<div>
  		<h1 class="page-title">Trips</h1>

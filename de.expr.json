@@ -3,7 +3,8 @@
   "An unexpected error occurred.": "Ein unerwarteter Fehler ist aufgetreten."
  },
  "lib/components/GlobeModal.svelte": {
-  "Drag to rotate · scroll to zoom · click a city or anywhere on Earth": "Ziehen zum Drehen · Scrollen zum Zoomen · Stadt oder eine Stelle auf der Erde anklicken"
+  "Drag to rotate · scroll to zoom · click a city or anywhere on Earth": "Ziehen zum Drehen · Scrollen zum Zoomen · Stadt oder eine Stelle auf der Erde anklicken",
+  "Unable to load the globe.": "Der Globus konnte nicht geladen werden."
  },
  "lib/components/segments/CollapseSection.svelte": {
   "Show less": "Weniger anzeigen",
@@ -19,7 +20,8 @@
  "lib/server/emailProcessing.ts": {
   "Roamarr could not add this email because an error occurred.\n\nCheck the email. Send it again with the travel dates, destination, and reservation details.": "Roamarr konnte diese E-Mail nicht hinzufügen, da ein Fehler aufgetreten ist.\n\nPrüfe die E-Mail. Sende sie erneut mit Reisedaten, Ziel und Buchungsdetails.",
   "Roamarr could not find travel details in this email.\n\nCheck the email. Send it again with the travel dates, destination, and reservation details.": "Roamarr konnte in dieser E-Mail keine Reisedetails finden.\n\nPrüfe die E-Mail. Sende sie erneut mit Reisedaten, Ziel und Buchungsdetails.",
-  "View Trip": "Reise ansehen"
+  "View Trip": "Reise ansehen",
+  "Failed to fetch email": "E-Mails konnten nicht abgerufen werden"
  },
  "lib/server/geoImport.ts": {
   "Unknown error": "Unbekannter Fehler"
@@ -73,7 +75,25 @@
   "Embeddings are not ready.": "Embeddings sind nicht bereit.",
   "Test email sent.": "Test-E-Mail gesendet.",
   "SMTP is not configured.": "SMTP ist nicht konfiguriert.",
-  "Earth texture ready": "Erdtextur bereit"
+  "Earth texture ready": "Erdtextur bereit",
+  "Default flight check-in lead must be a non-negative integer": "Der Standardvorlauf für den Flug-Check-in muss eine nicht negative ganze Zahl sein",
+  "Default document expiry lead must be a non-negative integer": "Der Standardvorlauf für den Dokumentablauf muss eine nicht negative ganze Zahl sein",
+  "Default mail hold lead must be a non-negative integer": "Der Standardvorlauf für Postlagerungen muss eine nicht negative ganze Zahl sein",
+  "Email poll interval must be between 1 and 1440 minutes": "Das Abrufintervall für E-Mails muss zwischen 1 und 1440 Minuten liegen",
+  "Invalid default date format": "Ungültiges Standard-Datumsformat",
+  "Invalid default date/time format": "Ungültiges Standardformat für Datum und Uhrzeit",
+  "Session cookie SameSite must be lax or strict": "SameSite des Sitzungscookies muss lax oder strict sein",
+  "Default timezone must be a valid IANA timezone": "Die Standardzeitzone muss eine gültige IANA-Zeitzone sein",
+  "SMTP port must be an integer between 1 and 65535": "Der SMTP-Port muss eine ganze Zahl zwischen 1 und 65535 sein",
+  "IMAP port must be an integer between 1 and 65535": "Der IMAP-Port muss eine ganze Zahl zwischen 1 und 65535 sein",
+  "Tile URL must be a valid http(s) URL": "Die Kachel-URL muss eine gültige http(s)-URL sein",
+  "Failed to save general settings.": "Die allgemeinen Einstellungen konnten nicht gespeichert werden.",
+  "Failed to save map settings.": "Die Karteneinstellungen konnten nicht gespeichert werden.",
+  "Failed to save email settings.": "Die E-Mail-Einstellungen konnten nicht gespeichert werden.",
+  "Failed to save webhook settings.": "Die Webhook-Einstellungen konnten nicht gespeichert werden.",
+  "Failed to save MCP client settings.": "Die MCP-Client-Einstellungen konnten nicht gespeichert werden.",
+  "Failed to save SSO settings.": "Die SSO-Einstellungen konnten nicht gespeichert werden.",
+  "Failed to save settings.": "Die Einstellungen konnten nicht gespeichert werden."
  },
  "routes/general/+page.svelte": {
   "No error.": "Kein Fehler."
@@ -82,7 +102,9 @@
   "Delete failed.": "Löschen fehlgeschlagen."
  },
  "routes/insurance/+page.svelte": {
-  "Delete failed.": "Löschen fehlgeschlagen."
+  "Delete failed.": "Löschen fehlgeschlagen.",
+  "No policy number saved for this policy.": "Für diese Police ist keine Policennummer gespeichert.",
+  "Could not copy policy number to clipboard.": "Die Policennummer konnte nicht in die Zwischenablage kopiert werden."
  },
  "routes/invite/[token]/+page.server.ts": {
   "Could not create account.": "Konto konnte nicht erstellt werden."
@@ -101,7 +123,9 @@
   "Edit place": "Ort bearbeiten",
   "Add place": "Ort hinzufügen",
   "Search": "Suchen",
-  "Save changes": "Änderungen speichern"
+  "Save changes": "Änderungen speichern",
+  "No places match these filters.": "Keine Orte passen zu diesen Filtern.",
+  "No saved places yet.": "Noch keine gespeicherten Orte."
  },
  "routes/places/import/+page.server.ts": {
   "Could not parse the import.": "Der Import konnte nicht verarbeitet werden."
@@ -121,7 +145,8 @@
   "Failed to delete contact": "Kontakt konnte nicht gelöscht werden"
  },
  "routes/profile/documents/+page.svelte": {
-  "Delete failed.": "Löschen fehlgeschlagen."
+  "Delete failed.": "Löschen fehlgeschlagen.",
+  "Could not copy document number to clipboard.": "Die Dokumentnummer konnte nicht in die Zwischenablage kopiert werden."
  },
  "routes/profile/email/+page.server.ts": {
   "Email change failed": "E-Mail-Änderung fehlgeschlagen"
@@ -137,7 +162,11 @@
   "No error.": "Kein Fehler."
  },
  "routes/profile/loyalty/+page.svelte": {
-  "Delete failed.": "Löschen fehlgeschlagen."
+  "Delete failed.": "Löschen fehlgeschlagen.",
+  "No membership number saved for this program.": "Für dieses Programm ist keine Mitgliedsnummer gespeichert.",
+  "Could not copy membership number to clipboard.": "Die Mitgliedsnummer konnte nicht in die Zwischenablage kopiert werden.",
+  "Balance must be a non-negative integer.": "Der Punktestand muss eine nicht negative ganze Zahl sein.",
+  "Failed to update balance.": "Der Punktestand konnte nicht aktualisiert werden."
  },
  "routes/profile/loyalty/[id]/edit/+page.svelte": {
   "Never": "Nie"
@@ -155,7 +184,10 @@
  },
  "routes/profile/security/+page.server.ts": {
   "Password update failed": "Passwort konnte nicht aktualisiert werden",
-  "Failed to create client": "Client konnte nicht erstellt werden"
+  "Failed to create client": "Client konnte nicht erstellt werden",
+  "Enter your current password.": "Gib dein aktuelles Passwort ein.",
+  "Password is too long.": "Das Passwort ist zu lang.",
+  "Passwords do not match.": "Die Passwörter stimmen nicht überein."
  },
  "routes/profile/security/+page.svelte": {
   "Passkey": "Passkey",
@@ -186,7 +218,9 @@
   "Invalid visit dates.": "Ungültige Besuchsdaten.",
   "Update failed.": "Aktualisierung fehlgeschlagen.",
   "Auto-mark enabled.": "Automatisches Markieren aktiviert.",
-  "Auto-mark disabled.": "Automatisches Markieren deaktiviert."
+  "Auto-mark disabled.": "Automatisches Markieren deaktiviert.",
+  "First visited": "Erster Besuch",
+  "Last visited": "Letzter Besuch"
  },
  "routes/trips/+page.svelte": {
   "No archived trips.": "Keine archivierten Reisen.",
@@ -251,5 +285,44 @@
  },
  "routes/users/new/+page.server.ts": {
   "Could not create user.": "Benutzer*in konnte nicht erstellt werden."
+ },
+ "lib/server/import.ts": {
+  "Failed to import segments": "Abschnitte konnten nicht importiert werden"
+ },
+ "lib/server/profileActions.ts": {
+  "Calendar feed expiry must be a valid date.": "Das Ablaufdatum des Kalender-Feeds muss ein gültiges Datum sein.",
+  "Calendar feed expiry must be in the future.": "Das Ablaufdatum des Kalender-Feeds muss in der Zukunft liegen."
+ },
+ "lib/server/restore.ts": {
+  "This backup requires database credentials (DATABASE_USER and DATABASE_PASS).": "Dieses Backup benötigt Datenbank-Zugangsdaten (DATABASE_USER und DATABASE_PASS).",
+  "DATABASE_USER / DATABASE_PASS credentials do not match the backup.": "Die Zugangsdaten DATABASE_USER / DATABASE_PASS passen nicht zu diesem Backup.",
+  "This backup does not use database credentials while DATABASE_USER and DATABASE_PASS are configured.": "Dieses Backup verwendet keine Datenbank-Zugangsdaten, aber DATABASE_USER und DATABASE_PASS sind konfiguriert."
+ },
+ "lib/server/segments.ts": {
+  "End time must not be before the start time": "Die Endzeit darf nicht vor der Startzeit liegen"
+ },
+ "lib/server/tripMetaActions.ts": {
+  "Email could not be sent because SMTP is not configured.": "Die E-Mail konnte nicht gesendet werden, weil SMTP nicht konfiguriert ist."
+ },
+ "routes/cards/[id]/edit/+page.server.ts": {
+  "Coverage amount must be a number with up to two decimal places": "Die Deckungssumme muss eine Zahl mit höchstens zwei Nachkommastellen sein",
+  "Coverage amount is too large": "Die Deckungssumme ist zu hoch"
+ },
+ "routes/insurance/new/+page.server.ts": {
+  "Coverage amount must be a number with up to two decimal places": "Die Deckungssumme muss eine Zahl mit höchstens zwei Nachkommastellen sein",
+  "Coverage amount is too large": "Die Deckungssumme ist zu hoch"
+ },
+ "routes/insurance/[id]/edit/+page.server.ts": {
+  "Coverage amount must be a number with up to two decimal places": "Die Deckungssumme muss eine Zahl mit höchstens zwei Nachkommastellen sein",
+  "Coverage amount is too large": "Die Deckungssumme ist zu hoch"
+ },
+ "routes/profile/loyalty/new/+page.server.ts": {
+  "Balance must be a non-negative integer": "Der Punktestand muss eine nicht negative ganze Zahl sein"
+ },
+ "routes/profile/loyalty/[id]/edit/+page.server.ts": {
+  "Balance must be a non-negative integer": "Der Punktestand muss eine nicht negative ganze Zahl sein"
+ },
+ "lib/server/users.ts": {
+  "Passwords do not match.": "Die Passwörter stimmen nicht überein."
  }
 }

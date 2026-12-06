@@ -42,6 +42,13 @@ edits = {
         # upstream >= 0.42: " planned" only on the default list (no filter, status or search)
         (eng('data.trips.length', 'trip') + "{isDefaultList ? ' planned' : ''}",
          "{pl(data.trips.length, 'Reise', 'Reisen')}{isDefaultList ? ' geplant' : ''}"),
+        # upstream >= 0.60: bulk delete confirmation (title + message)
+        ("`Delete ${selectedCount} ${selectedCount === 1 ? 'trip' : 'trips'}?`",
+         "`${pl(selectedCount, 'Reise', 'Reisen')} löschen?`"),
+        ("? 'Delete 1 trip? This permanently removes the trip and its files.'\n"
+         "\t\t\t: `Delete ${selectedCount} trips? This permanently removes the trips and their files.`",
+         "? '1 Reise löschen? Die Reise und ihre Dateien werden endgültig entfernt.'\n"
+         "\t\t\t: `${selectedCount} Reisen löschen? Die Reisen und ihre Dateien werden endgültig entfernt.`"),
     ],
     'routes/trips/import/+page.svelte': [
         (re.compile(r"\{form\.dryRun \? 'Would import' : 'Imported'\} \{form\.result\.imported\} trip\{form\.result\.imported === 1 \? '' : 's'\} with\s+\{form\.result\.segmentCount\} segment\{form\.result\.segmentCount === 1 \? '' : 's'\}\."),

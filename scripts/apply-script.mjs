@@ -37,13 +37,34 @@ function programs(file, src) {
 	return { progs: [TS.parse(src, { sourceType: 'module', ecmaVersion: 'latest' })], markup: null };
 }
 
+// expr mode, call/new arguments: only these callees, only the message argument (upstream >= 0.60 validation).
+// `x.addError(field, 'msg')`, SvelteKit `error(status, 'msg')`, `saveSettingsOrFail(id, input, 'msg')` and
+// `new <Name>Error('msg')`. Anything else in a call stays out of reach, whatever the table says.
+// parseDate(value, label): the label only ever appears inside the error message (profile/visited/shared.server.ts).
+const CALL_MSG_ARG = { addError: 1, error: 1, saveSettingsOrFail: 2, parseDate: 1 };
+function calleeName(c) {
+	return c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : null;
+}
+function isMessageArg(node, parent) {
+	if (parent.type === 'NewExpression') return /Error$/.test(calleeName(parent.callee) ?? '') && parent.arguments[0] === node;
+	if (parent.type !== 'CallExpression') return false;
+	const name = calleeName(parent.callee);
+	// saveSettings-style helpers take the message last, after an inline callback: match by position from the end
+	if (name === 'saveSettingsOrFail' || (parent.arguments.length >= 2 && parent.arguments.at(-1) === node && parent.arguments.at(-2)?.type === 'ArrowFunctionExpression'))
+		return parent.arguments.at(-1) === node;
+	return name in CALL_MSG_ARG && parent.arguments[CALL_MSG_ARG[name]] === node;
+}
+
 function matches(node, parent) {
 	if (mode === 'property') return parent.type === 'Property' && parent.value === node;
 	return (
 		(parent.type === 'ConditionalExpression' && (parent.consequent === node || parent.alternate === node)) ||
 		(parent.type === 'LogicalExpression' && parent.right === node && ['??', '||'].includes(parent.operator)) ||
 		parent.type === 'ReturnStatement' ||
-		parent.type === 'ExpressionTag'
+		parent.type === 'ExpressionTag' ||
+		// upstream >= 0.60: `deleteError = 'msg'`, `errors.oldPassword = 'msg'` (plain assignment only)
+		(parent.type === 'AssignmentExpression' && parent.operator === '=' && parent.right === node) ||
+		isMessageArg(node, parent)
 	);
 }
 

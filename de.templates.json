@@ -74,7 +74,8 @@
   "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
  },
  "routes/job-history/+page.svelte": {
-  "Fare checks ${0}": "Tarifprüfungen ${0}"
+  "Fare checks ${0}": "Tarifprüfungen ${0}",
+  "Auto-backup failed: ${0}": "Auto-Backup fehlgeschlagen: ${0}"
  },
  "routes/places/+page.svelte": {
   "Remove the GPX track from ${0}?": "GPX-Track von ${0} entfernen?",
@@ -116,5 +117,8 @@
  },
  "routes/users/+page.svelte": {
   "Delete ${0} (${1})? This cannot be undone.": "${0} (${1}) löschen? Das kann nicht rückgängig gemacht werden."
+ },
+ "lib/server/tripMetaActions.ts": {
+  "Itinerary emailed to ${0}.": "Reiseplan an ${0} gesendet."
  }
 }

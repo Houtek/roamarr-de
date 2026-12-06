@@ -112,7 +112,10 @@
   "Missing credential ID": "Fehlende Anmeldedaten-ID",
   "Unknown credential": "Unbekannte Anmeldedaten",
   "Authentication failed": "Authentifizierung fehlgeschlagen",
-  "Account is disabled": "Konto ist deaktiviert"
+  "Account is disabled": "Konto ist deaktiviert",
+  "Registration challenge already used or expired": "Registrierungs-Challenge bereits verwendet oder abgelaufen",
+  "This passkey is already registered": "Dieser Passkey ist bereits registriert",
+  "Authentication challenge already used or expired": "Anmelde-Challenge bereits verwendet oder abgelaufen"
  },
  "lib/server/placeSearch.ts": {
   "Google Places rejected the API key (HTTP 403)": "Google Places hat den API-Schlüssel abgelehnt (HTTP 403)"
@@ -329,7 +332,8 @@
   "Yes, flush memtables now": "Ja, Memtables jetzt flushen",
   "Destructive": "Destruktiv",
   "Run doctor": "Doctor ausführen",
-  "Yes, doctor may drop or quarantine corrupt runs": "Ja, Doctor darf beschädigte Runs verwerfen oder unter Quarantäne stellen"
+  "Yes, doctor may drop or quarantine corrupt runs": "Ja, Doctor darf beschädigte Runs verwerfen oder unter Quarantäne stellen",
+  "Checkpoint the live database: flush memtables, compact sorted runs, and drop rotated WAL segments so crash recovery stays small and backups shrink.": "Checkpoint der laufenden Datenbank: Memtables schreiben, sortierte Runs verdichten und rotierte WAL-Segmente verwerfen, damit die Wiederherstellung nach einem Absturz kurz bleibt und Backups kleiner werden."
  },
  "routes/fare-providers/+page.svelte": {
   "Label": "Bezeichnung",
@@ -381,7 +385,8 @@
   "Configure instance-wide defaults and access policies.": "Konfiguriere instanzweite Standardwerte und Zugriffsrichtlinien.",
   "Choose map tiles, location data, and display settings.": "Wähle Kartenkacheln, Standortdaten und Anzeigeeinstellungen.",
   "Configure outgoing email, inbox processing, and AI parsing.": "Konfiguriere ausgehende E-Mails, Posteingangsverarbeitung und KI-Auswertung.",
-  "Send signed notifications to an external webhook.": "Sende signierte Benachrichtigungen an einen externen Webhook."
+  "Send signed notifications to an external webhook.": "Sende signierte Benachrichtigungen an einen externen Webhook.",
+  "Manage MCP client access, OAuth registration, and SSO sign-in (OIDC).": "MCP-Client-Zugriff, OAuth-Registrierung und SSO-Anmeldung (OIDC) verwalten."
  },
  "routes/groups/+page.svelte": {
   "Name": "Name",
@@ -427,7 +432,8 @@
   "Passwords do not match.": "Die Passwörter stimmen nicht überein."
  },
  "routes/job-history/+page.server.ts": {
-  "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut."
+  "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut.",
+  "A scheduler run is already in progress.": "Ein Scheduler-Durchlauf läuft bereits."
  },
  "routes/job-history/+page.svelte": {
   "From": "Von",
@@ -470,7 +476,8 @@
   "Invalid API key.": "Ungültiger API-Schlüssel.",
   "Invalid name.": "Ungültiger Name.",
   "API key not found.": "API-Schlüssel nicht gefunden.",
-  "API key not found or already revoked.": "API-Schlüssel nicht gefunden oder bereits widerrufen."
+  "API key not found or already revoked.": "API-Schlüssel nicht gefunden oder bereits widerrufen.",
+  "Invalid expiry date.": "Ungültiges Ablaufdatum."
  },
  "routes/profile/documents/+page.svelte": {
   "From": "Von",
@@ -514,7 +521,10 @@
   "Per-user IMAP is disabled by the administrator.": "Persönliches IMAP ist von dem*der Administrator*in deaktiviert.",
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen.",
   "Roamarr email test": "Roamarr E-Mail-Test",
-  "Your notification email settings work.": "Deine E-Mail-Benachrichtigungseinstellungen funktionieren."
+  "Your notification email settings work.": "Deine E-Mail-Benachrichtigungseinstellungen funktionieren.",
+  "Invalid email record ID": "Ungültige ID des E-Mail-Eintrags",
+  "Email record not found": "E-Mail-Eintrag nicht gefunden",
+  "Per-user parsing providers are disabled by the administrator.": "Persönliche Parsing-Anbieter sind von dem*der Administrator*in deaktiviert."
  },
  "routes/profile/loyalty/+page.svelte": {
   "Program": "Programm",
@@ -569,7 +579,8 @@
   "Client name is required": "Client-Name ist erforderlich",
   "At least one redirect URI is required": "Mindestens eine Redirect-URI ist erforderlich",
   "Token ID is required": "Token-ID ist erforderlich",
-  "Token not found or not owned by you": "Token nicht gefunden oder gehört dir nicht"
+  "Token not found or not owned by you": "Token nicht gefunden oder gehört dir nicht",
+  "Password not changed. Fix the highlighted fields.": "Passwort nicht geändert. Korrigiere die markierten Felder."
  },
  "routes/profile/sessions/+page.server.ts": {
   "Invalid session": "Ungültige Sitzung"
@@ -586,20 +597,23 @@
  "routes/register/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut.",
   "All fields required; password ≥ 8 chars.": "Alle Felder sind erforderlich; Passwort ≥ 8 Zeichen.",
-  "Email already registered.": "E-Mail-Adresse bereits registriert."
+  "Email already registered.": "E-Mail-Adresse bereits registriert.",
+  "Password must be 1024 bytes or fewer.": "Das Passwort darf höchstens 1024 Bytes lang sein."
  },
  "routes/reset-password/[token]/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut.",
   "Password must be at least 8 characters.": "Das Passwort muss mindestens 8 Zeichen lang sein.",
   "Passwords do not match.": "Die Passwörter stimmen nicht überein.",
-  "Invalid or expired reset link.": "Ungültiger oder abgelaufener Zurücksetzungslink."
+  "Invalid or expired reset link.": "Ungültiger oder abgelaufener Zurücksetzungslink.",
+  "Password must be 1024 bytes or fewer.": "Das Passwort darf höchstens 1024 Bytes lang sein."
  },
  "routes/setup/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte versuche es später erneut.",
   "All fields required; password ≥ 8 chars.": "Alle Felder sind erforderlich; Passwort ≥ 8 Zeichen.",
   "Passwords do not match.": "Die Passwörter stimmen nicht überein.",
   "Setup is already complete.": "Die Einrichtung ist bereits abgeschlossen.",
-  "ROAMARR_SECRET or the database is not ready. Fix the issue shown on the setup page before creating the admin account.": "ROAMARR_SECRET oder die Datenbank ist noch nicht bereit. Behebe das auf der Setup-Seite angezeigte Problem, bevor du das Administratorkonto erstellst."
+  "ROAMARR_SECRET or the database is not ready. Fix the issue shown on the setup page before creating the admin account.": "ROAMARR_SECRET oder die Datenbank ist noch nicht bereit. Behebe das auf der Setup-Seite angezeigte Problem, bevor du das Administratorkonto erstellst.",
+  "Password must be 1024 bytes or fewer.": "Das Passwort darf höchstens 1024 Bytes lang sein."
  },
  "routes/trips/+page.server.ts": {
   "No trips selected": "Keine Reisen ausgewählt"
@@ -691,5 +705,11 @@
   "3 hours": "3 Stunden",
   "1 day": "1 Tag",
   "1 week": "1 Woche"
+ },
+ "lib/server/import.ts": {
+  "Trip must be an object": "Reise muss ein Objekt sein",
+  "Segments must be an array": "Abschnitte müssen ein Array sein",
+  "Segment must be an object": "Abschnitt muss ein Objekt sein",
+  "Mail holds must be an array": "Postlagerungen müssen ein Array sein"
  }
 }

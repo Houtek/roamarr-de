@@ -1,28 +1,9 @@
-diff --git a/src/lib/components/ProfileTabs.svelte b/src/lib/components/ProfileTabs.svelte
-index 8c99326..aac7383 100644
---- a/src/lib/components/ProfileTabs.svelte
-+++ b/src/lib/components/ProfileTabs.svelte
-@@ -1,5 +1,6 @@
- <script lang="ts">
- 	import { page } from '$app/state';
-+	import { navLabel } from '$lib/navDe';
- 
- 	const tabs = [
- 		{ href: '/profile', label: 'Profile' },
-@@ -18,6 +19,6 @@
- 
- <div class="tab-list visited-tab-list mt-6">
- 	{#each tabs as t (t.href)}
--		<a href={t.href} class="tab-link {isActive(t.href) ? 'tab-link-active' : ''}">{t.label}</a>
-+		<a href={t.href} class="tab-link {isActive(t.href) ? 'tab-link-active' : ''}">{navLabel(t.label)}</a>
- 	{/each}
- </div>
 diff --git a/src/lib/navDe.ts b/src/lib/navDe.ts
 new file mode 100644
-index 0000000..412f378
+index 0000000..4bd9d8a
 --- /dev/null
 +++ b/src/lib/navDe.ts
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,46 @@
 +// roamarr-de: German DISPLAY names for navigation labels.
 +// The English labels stay the data keys (expand state, {#each} keys, `section.label === 'Plan'`),
 +// so only the rendering looks names up here. Unknown labels fall back to English.
@@ -59,22 +40,18 @@ index 0000000..412f378
 +	Email: 'E-Mail',
 +	Webhooks: 'Webhooks',
 +	Users: 'Benutzer*innen',
-+	'Fare providers': 'Preisanbieter',
++	'Fare Providers': 'Preisanbieter',
 +	Maintenance: 'Wartung',
 +	'Database Maintenance': 'Datenbankwartung',
 +	'Job History': 'Jobverlauf',
 +	'Audit Logs': 'Audit-Logs',
 +	'Backup & Restore': 'Backup & Wiederherstellen',
-+	'Seed Demo Data': 'Demodaten einspielen',
-+	// profile tabs
-+	Sessions: 'Sitzungen',
-+	Calendar: 'Kalender',
-+	Theme: 'Design'
++	'Seed Demo Data': 'Demodaten einspielen'
 +};
 +
 +export const navLabel = (label: string): string => NAV_DE[label] ?? label;
 diff --git a/src/routes/+layout.svelte b/src/routes/+layout.svelte
-index 654dd88..a014dd9 100644
+index f74535a..9a8055d 100644
 --- a/src/routes/+layout.svelte
 +++ b/src/routes/+layout.svelte
 @@ -1,5 +1,6 @@
@@ -84,7 +61,7 @@ index 654dd88..a014dd9 100644
  	import { onMount, onDestroy, untrack } from 'svelte';
  	import { browser } from '$app/env';
  	import { page } from '$app/state';
-@@ -512,7 +513,7 @@
+@@ -536,7 +537,7 @@
  							class="app-nav-section-header flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide"
  							onclick={() => toggleSection(section.label)}
  						>
@@ -93,7 +70,7 @@ index 654dd88..a014dd9 100644
  							{#if section.label === 'Plan' && data.unreadCount > 0 && !sectionExpanded}
  								<span class="app-unread-count grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1.5 text-xs font-bold">{data.unreadCount}</span>
  							{/if}
-@@ -540,7 +541,7 @@
+@@ -564,7 +565,7 @@
  											name={item.icon}
  											class="h-5 w-5 {active ? 'app-nav-icon-active' : ''}"
  										/>
@@ -102,7 +79,7 @@ index 654dd88..a014dd9 100644
  										<Icon
  											name="chevron-down"
  											class="app-nav-chevron h-4 w-4 transition-transform {itemExpanded ? 'rotate-180' : ''}"
-@@ -559,7 +560,7 @@
+@@ -583,7 +584,7 @@
  														? 'app-nav-item-active'
  														: 'app-nav-item'}"
  													>
@@ -111,7 +88,7 @@ index 654dd88..a014dd9 100644
  													</a>
  
  											{/each}
-@@ -578,7 +579,7 @@
+@@ -602,7 +603,7 @@
  											name={item.icon}
  											class="h-5 w-5 {active ? 'app-nav-icon-active' : ''}"
  										/>

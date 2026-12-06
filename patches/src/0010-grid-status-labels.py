@@ -37,6 +37,9 @@ n = 0
 for path, reps in edits.items():
     t = open(path, encoding='utf-8').read()
     for a, b in reps:
+        # upstream >= 0.60 styles these with badge classes instead of colour vars: match on the label
+        # text only ('">Label</span>'), still exactly once per file
+        a, b = a[a.index('">'):], b[b.index('">'):]
         assert t.count(a) == 1, (path, a, t.count(a))
         t = t.replace(a, b)
         n += a != b

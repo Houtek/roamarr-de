@@ -13,7 +13,7 @@ reps = [
      "const noun = $derived(isCountry ? 'Land' : 'US-Bundesstaat');"),
     ("const plural = $derived(isCountry ? 'countries' : 'U.S. states');",
      "const plural = $derived(isCountry ? 'Länder' : 'US-Bundesstaaten');"),
-    ("const listLabel = $derived(isCountry ? 'Country List' : 'State List');",
+    ("const listLabel = $derived(isCountry ? 'Country list' : 'State list');",
      "const listLabel = $derived(isCountry ? 'Länderliste' : 'Liste der Bundesstaaten');"),
     ("Auto-mark: {data.autoMarkVisited ? 'ON' : 'OFF'}",
      "Automatisch markieren: {data.autoMarkVisited ? 'AN' : 'AUS'}"),
@@ -23,12 +23,12 @@ reps = [
      '<option value="" disabled selected>{noun} auswählen …</option>'),
     ('<p class="meta">Toggle {plural} you have visited.</p>',
      '<p class="meta">Markiere die {plural}, die du besucht hast.</p>'),
-    # source is a stored value ('manual' | 'trip') rendered raw; map it for display only (search still uses the raw value)
-    ("html(`<span style=\"color: var(--theme-readable)\">${escapeHtml(row.source)}</span>`)",
-     "html(`<span style=\"color: var(--theme-readable)\">${escapeHtml(({ manual: 'manuell', trip: 'aus Reise' } as Record<string, string>)[String(row.source)] ?? String(row.source ?? ''))}</span>`)"),
+    # source is a stored value ('manual' | 'trip'); upstream >= 0.60 maps it for display in sourceLabel()
+    ("if (lower === 'manual') return 'Manual';", "if (lower === 'manual') return 'manuell';"),
+    ("if (lower === 'trip') return 'Trip';", "if (lower === 'trip') return 'aus Reise';"),
     # continent names are object/sort keys (countryContinents.ts): translate only the heading
-    ('<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{continent}</h2>',
-     '<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{CONTINENT_DE[continent] ?? continent}</h2>'),
+    ('\t\t\t\t\t\t{group.continent}\n',
+     '\t\t\t\t\t\t{CONTINENT_DE[group.continent] ?? group.continent}\n'),
     ("const listLabel = $derived(isCountry ? 'Länderliste'",
      "const CONTINENT_DE: Record<string, string> = { Africa: 'Afrika', Antarctica: 'Antarktis', Asia: 'Asien', Europe: 'Europa', 'North America': 'Nordamerika', Oceania: 'Ozeanien', 'South America': 'Südamerika', Other: 'Sonstige' };\n\tconst listLabel = $derived(isCountry ? 'Länderliste'"),
 ]

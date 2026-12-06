@@ -22,7 +22,15 @@ edits = {
          'Du hast <a href="/notifications" class="link">{pl(data.stats.unread, \'ungelesene Benachrichtigung\', \'ungelesene Benachrichtigungen\')}</a>.'),
     ],
     'routes/search/+page.svelte': [
-        (eng('data.trips.length', 'trip') + ' found', "{pl(data.trips.length, 'Reise', 'Reisen')} gefunden"),
+        # upstream >= 0.60: trips and place/semantic hits are counted together
+        (eng('tripCount', 'trip') + ' · {hitCount}\n\t\t\t\t\t'
+         "{data.semantic ? 'matching item' : 'place'}{hitCount === 1 ? '' : 's'}",
+         "{pl(tripCount, 'Reise', 'Reisen')} · "
+         "{data.semantic ? pl(hitCount, 'passender Eintrag', 'passende Einträge') : pl(hitCount, 'Ort', 'Orte')}"),
+        (eng('tripCount', 'trip') + ' found', "{pl(tripCount, 'Reise', 'Reisen')} gefunden"),
+        ("{hitCount} {data.semantic ? 'matching item' : 'place'}{hitCount === 1 ? '' : 's'} found",
+         "{data.semantic ? pl(hitCount, 'passender Eintrag', 'passende Einträge') : pl(hitCount, 'Ort', 'Orte')} gefunden"),
+        ('\t0 results found\n', '\tKeine Ergebnisse gefunden\n'),
     ],
     'routes/notifications/+page.svelte': [
         (eng('unread', 'unread alert'), "{pl(unread, 'ungelesene Benachrichtigung', 'ungelesene Benachrichtigungen')}"),
@@ -45,7 +53,7 @@ edits = {
         (eng('days', 'day'), "{pl(days, 'Tag', 'Tage')}"),
         (eng('segmentList.length', 'segment'), "{pl(segmentList.length, 'Abschnitt', 'Abschnitte')}"),
         (eng('group.segments.length', 'segment'), "{pl(group.segments.length, 'Abschnitt', 'Abschnitte')}"),
-        (eng('prepItemCount', 'item'), "{pl(prepItemCount, 'Eintrag', 'Einträge')}"),
+        # upstream >= 0.60: the prep item count is a bare number on the tab badge (no noun)
     ],
     'routes/trips/[id]/print/+page.svelte': [
         (eng('days', 'day'), "{pl(days, 'Tag', 'Tage')}"),
@@ -62,7 +70,7 @@ edits = {
         ('Preview — ' + eng('preview.length', 'row') + ' from {form?.sourceName}', "Vorschau — {pl(preview.length, 'Zeile', 'Zeilen')} aus {form?.sourceName}"),
         (re.compile(r"\{duplicateCount\} possible duplicate\{duplicateCount === 1 \? '' : 's'\} detected\s+\(exact name or within 50 m of an existing place\)\."),
          "{pl(duplicateCount, 'mögliches Duplikat', 'mögliche Duplikate')} erkannt (gleicher Name oder höchstens 50 m von einem vorhandenen Ort entfernt)."),
-        ('Import ' + eng('selectedRows.length', 'place'), "{pl(selectedRows.length, 'Ort', 'Orte')} importieren"),
+        ('Import ' + eng('included.size', 'place'), "{pl(included.size, 'Ort', 'Orte')} importieren"),
         ('Imported ' + eng('form.imported.created', 'place'), "{pl(form.imported.created, 'Ort', 'Orte')} importiert"),
         ('— skipped ' + eng('form.imported.skippedDuplicates', 'duplicate'), "— {pl(form.imported.skippedDuplicates, 'Duplikat', 'Duplikate')} übersprungen"),
     ],

@@ -1,39 +1,39 @@
 diff --git a/src/routes/fare-providers/+page.svelte b/src/routes/fare-providers/+page.svelte
-index 7331af4..7672740 100644
+index f73dabf..5f1afa5 100644
 --- a/src/routes/fare-providers/+page.svelte
 +++ b/src/routes/fare-providers/+page.svelte
 @@ -38,8 +38,8 @@
  			sort: true,
  			formatter: (_cell: unknown, row: Record<string, unknown>) =>
  				row.enabled
--					? html('<span style="color: var(--theme-readable)">Enabled</span>')
--					: html('<span style="color: var(--theme-readable-faint)">Disabled</span>')
-+					? html('<span style="color: var(--theme-readable)">Aktiviert</span>')
-+					: html('<span style="color: var(--theme-readable-faint)">Deaktiviert</span>')
+-					? html('<span class="badge badge-compact badge-green">Enabled</span>')
+-					: html('<span class="badge badge-compact badge-slate">Disabled</span>')
++					? html('<span class="badge badge-compact badge-green">Aktiviert</span>')
++					: html('<span class="badge badge-compact badge-slate">Deaktiviert</span>')
  		}
  	];
  
 diff --git a/src/routes/job-history/+page.svelte b/src/routes/job-history/+page.svelte
-index 6037b22..e0f8acb 100644
+index 4dffcd6..d59967d 100644
 --- a/src/routes/job-history/+page.svelte
 +++ b/src/routes/job-history/+page.svelte
-@@ -93,9 +93,9 @@
+@@ -145,9 +145,9 @@
  					if (row.success) {
- 						return html('<span class="whitespace-nowrap" style="color: var(--theme-success, #15803d)">OK</span>');
+ 						return html('<span class="badge badge-compact badge-green whitespace-nowrap">OK</span>');
  					}
--					return html('<span class="whitespace-nowrap" style="color: var(--theme-danger, #b91c1c)">Failed</span>');
-+					return html('<span class="whitespace-nowrap" style="color: var(--theme-danger, #b91c1c)">Fehlgeschlagen</span>');
+-					return html('<span class="badge badge-compact badge-red whitespace-nowrap">Failed</span>');
++					return html('<span class="badge badge-compact badge-red whitespace-nowrap">Fehlgeschlagen</span>');
  				}
--				return html('<span class="whitespace-nowrap" style="color: var(--theme-warn, #b45309)">Running</span>');
-+				return html('<span class="whitespace-nowrap" style="color: var(--theme-warn, #b45309)">Läuft</span>');
+-				return html('<span class="badge badge-compact badge-amber whitespace-nowrap">Running</span>');
++				return html('<span class="badge badge-compact badge-amber whitespace-nowrap">Läuft</span>');
  			}
  		},
  		{
 diff --git a/src/routes/profile/documents/+page.svelte b/src/routes/profile/documents/+page.svelte
-index 4925685..b558674 100644
+index 466edf8..e4ab439 100644
 --- a/src/routes/profile/documents/+page.svelte
 +++ b/src/routes/profile/documents/+page.svelte
-@@ -88,7 +88,7 @@
+@@ -169,7 +169,7 @@
  			formatter: (_cell: unknown, row: Record<string, unknown>) =>
  				row.companionName
  					? html(`<span style="color: var(--theme-readable-muted)">${escapeHtml(row.companionName)}</span>`)
@@ -43,10 +43,10 @@ index 4925685..b558674 100644
  		{
  			id: 'expiresOn',
 diff --git a/src/routes/profile/loyalty/+page.svelte b/src/routes/profile/loyalty/+page.svelte
-index cbe374b..09d74dc 100644
+index 0449641..4afd083 100644
 --- a/src/routes/profile/loyalty/+page.svelte
 +++ b/src/routes/profile/loyalty/+page.svelte
-@@ -50,7 +50,7 @@
+@@ -78,7 +78,7 @@
  							`<div style="color: var(--theme-readable-muted)">${escapeHtml(formatDateTime(String(row.balanceUpdatedAt)))}</div>` +
  								`<div class="text-xs" style="color: var(--theme-readable-faint)">${escapeHtml(timeAgo(String(row.balanceUpdatedAt)))}</div>`
  						)
@@ -56,32 +56,32 @@ index cbe374b..09d74dc 100644
  		{
  			id: 'notes',
 diff --git a/src/routes/profile/reminders/+page.svelte b/src/routes/profile/reminders/+page.svelte
-index 58fbf9f..1b0d6bb 100644
+index 1bb9059..130a973 100644
 --- a/src/routes/profile/reminders/+page.svelte
 +++ b/src/routes/profile/reminders/+page.svelte
-@@ -28,9 +28,9 @@
+@@ -30,9 +30,9 @@
  	};
  
  	function statusText(status: string): string {
--		if (status === 'sent') return '<span style="color: var(--theme-readable)">Sent</span>';
--		if (status === 'sending') return '<span style="color: var(--theme-warn, #b45309)">Sending</span>';
--		return '<span style="color: var(--theme-readable-muted)">Pending</span>';
-+		if (status === 'sent') return '<span style="color: var(--theme-readable)">Gesendet</span>';
-+		if (status === 'sending') return '<span style="color: var(--theme-warn, #b45309)">Wird gesendet</span>';
-+		return '<span style="color: var(--theme-readable-muted)">Ausstehend</span>';
+-		if (status === 'sent') return '<span class="badge badge-green badge-compact">Sent</span>';
+-		if (status === 'sending') return '<span class="badge badge-amber badge-compact">Sending</span>';
+-		return '<span class="badge badge-slate badge-compact">Pending</span>';
++		if (status === 'sent') return '<span class="badge badge-green badge-compact">Gesendet</span>';
++		if (status === 'sending') return '<span class="badge badge-amber badge-compact">Wird gesendet</span>';
++		return '<span class="badge badge-slate badge-compact">Ausstehend</span>';
  	}
  
  	const columns = [
 diff --git a/src/routes/users/+page.svelte b/src/routes/users/+page.svelte
-index 94cc54c..fc74f87 100644
+index 5b1c9f0..5d26f60 100644
 --- a/src/routes/users/+page.svelte
 +++ b/src/routes/users/+page.svelte
 @@ -34,7 +34,7 @@
  			formatter: (_cell: unknown, row: Record<string, unknown>) =>
  				row.role === 'admin'
- 					? html('<span style="color: var(--theme-readable)">Admin</span>')
--					: html('<span style="color: var(--theme-readable-muted)">User</span>')
-+					: html('<span style="color: var(--theme-readable-muted)">Benutzer*in</span>')
+ 					? html('<span class="badge badge-compact badge-brand">Admin</span>')
+-					: html('<span class="badge badge-compact badge-slate">User</span>')
++					: html('<span class="badge badge-compact badge-slate">Benutzer*in</span>')
  		},
  		{
  			id: 'status',
@@ -89,19 +89,19 @@ index 94cc54c..fc74f87 100644
  			formatter: (_cell: unknown, row: Record<string, unknown>) => {
  				const parts: string[] = [];
  				if (row.disabled) {
--					parts.push('<span style="color: var(--theme-danger, #b91c1c)">Disabled</span>');
-+					parts.push('<span style="color: var(--theme-danger, #b91c1c)">Deaktiviert</span>');
+-					parts.push('<span class="badge badge-compact badge-red">Disabled</span>');
++					parts.push('<span class="badge badge-compact badge-red">Deaktiviert</span>');
  				} else {
--					parts.push('<span style="color: var(--theme-readable)">Active</span>');
-+					parts.push('<span style="color: var(--theme-readable)">Aktiv</span>');
+-					parts.push('<span class="badge badge-compact badge-green">Active</span>');
++					parts.push('<span class="badge badge-compact badge-green">Aktiv</span>');
  				}
  				if (row.mustResetPassword) {
--					parts.push('<span style="color: var(--theme-warn, #b45309)">Password reset required</span>');
-+					parts.push('<span style="color: var(--theme-warn, #b45309)">Passwortänderung erforderlich</span>');
+-					parts.push('<span class="badge badge-compact badge-amber">Password reset required</span>');
++					parts.push('<span class="badge badge-compact badge-amber">Passwortänderung erforderlich</span>');
  				}
  				if (row.twoFactorEnabled) {
--					parts.push('<span style="color: var(--theme-readable)">2FA enabled</span>');
-+					parts.push('<span style="color: var(--theme-readable)">2FA aktiviert</span>');
+-					parts.push('<span class="badge badge-compact badge-slate">2FA enabled</span>');
++					parts.push('<span class="badge badge-compact badge-slate">2FA aktiviert</span>');
  				}
- 				return html(parts.join(', '));
+ 				return html(`<span class="inline-flex flex-wrap items-center gap-1.5">${parts.join('')}</span>`);
  			}

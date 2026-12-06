@@ -1,5 +1,5 @@
 diff --git a/src/hooks.server.ts b/src/hooks.server.ts
-index e094c20..ab5ca82 100644
+index c7edf79..4ae26e6 100644
 --- a/src/hooks.server.ts
 +++ b/src/hooks.server.ts
 @@ -1,3 +1,4 @@
@@ -81,7 +81,7 @@ index 0000000..a92a230
 +
 +Settings.defaultLocale = 'de';
 diff --git a/src/routes/+layout.svelte b/src/routes/+layout.svelte
-index a014dd9..82b5437 100644
+index 9a8055d..651170a 100644
 --- a/src/routes/+layout.svelte
 +++ b/src/routes/+layout.svelte
 @@ -1,4 +1,5 @@
@@ -91,19 +91,10 @@ index a014dd9..82b5437 100644
  	import { navLabel } from '$lib/navDe';
  	import { onMount, onDestroy, untrack } from 'svelte';
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index 1f61e3e..ec41a46 100644
+index 01bf86c..dcb0140 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
-@@ -294,7 +294,7 @@
- 			const dt = segmentLocalDateTime(s);
- 			if (dt) {
- 				key = dt.toISODate()!;
--				label = dt.toFormat('LLLL d, yyyy');
-+				label = dt.toFormat('d. MMMM yyyy');
- 			}
- 			const existing = index.get(key);
- 			if (existing != null) groups[existing].segments.push(s);
-@@ -631,13 +631,13 @@
+@@ -699,13 +699,13 @@
  		const s = start ? DateTime.fromISO(start) : null;
  		const e = end ? DateTime.fromISO(end) : null;
  		if (s?.isValid && e?.isValid) {
@@ -122,14 +113,7 @@ index 1f61e3e..ec41a46 100644
  	}
  
  	function groupWeekday(key: string) {
-@@ -800,13 +800,13 @@
- 
- 	function weatherDayChip(date: string) {
- 		const dt = DateTime.fromISO(date);
--		return dt.isValid ? dt.toFormat('EEE, MMM d') : date;
-+		return dt.isValid ? dt.toFormat('EEE, d. MMM') : date;
- 	}
- 
+@@ -875,7 +875,7 @@
  	function formatUpdatedDate(value: string) {
  		const dt = DateTime.fromISO(value);
  		if (!dt.isValid) return value;
@@ -138,3 +122,25 @@ index 1f61e3e..ec41a46 100644
  		return formatDateTime(value);
  	}
  
+diff --git a/src/routes/trips/[id]/tripDetailHelpers.ts b/src/routes/trips/[id]/tripDetailHelpers.ts
+index 32b6822..408b645 100644
+--- a/src/routes/trips/[id]/tripDetailHelpers.ts
++++ b/src/routes/trips/[id]/tripDetailHelpers.ts
+@@ -143,7 +143,7 @@ export function groupSegmentsByDay<T extends { startAt?: string | null; startTz?
+ 		const dt = segmentLocalDateTime(s);
+ 		if (dt) {
+ 			key = dt.toISODate()!;
+-			label = dt.toFormat('LLLL d, yyyy');
++			label = dt.toFormat('d. MMMM yyyy');
+ 		}
+ 		const existing = index.get(key);
+ 		if (existing != null) groups[existing].segments.push(s);
+@@ -172,7 +172,7 @@ export function groupSegmentsByDay<T extends { startAt?: string | null; startTz?
+ 		index.set(key, groups.length);
+ 		groups.push({
+ 			key,
+-			label: DateTime.fromISO(key, { zone: 'utc' }).toFormat('LLLL d, yyyy'),
++			label: DateTime.fromISO(key, { zone: 'utc' }).toFormat('d. MMMM yyyy'),
+ 			segments: []
+ 		});
+ 	}

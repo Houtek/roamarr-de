@@ -1,15 +1,15 @@
 diff --git a/src/routes/profile/visited/VisitedPlacePage.svelte b/src/routes/profile/visited/VisitedPlacePage.svelte
-index b6820e4..05c6f5c 100644
+index 525ffe7..7e7279d 100644
 --- a/src/routes/profile/visited/VisitedPlacePage.svelte
 +++ b/src/routes/profile/visited/VisitedPlacePage.svelte
-@@ -16,10 +16,11 @@
+@@ -19,10 +19,11 @@
  
  	const isCountry = $derived(kind === 'country');
  	const pageHref = $derived(isCountry ? '/profile/visited/countries' : '/profile/visited/states');
 -	const title = $derived(isCountry ? 'Visited countries' : 'Visited U.S. states');
 -	const noun = $derived(isCountry ? 'country' : 'U.S. state');
 -	const plural = $derived(isCountry ? 'countries' : 'U.S. states');
--	const listLabel = $derived(isCountry ? 'Country List' : 'State List');
+-	const listLabel = $derived(isCountry ? 'Country list' : 'State list');
 +	const title = $derived(isCountry ? 'Besuchte Länder' : 'Besuchte US-Bundesstaaten');
 +	const noun = $derived(isCountry ? 'Land' : 'US-Bundesstaat');
 +	const plural = $derived(isCountry ? 'Länder' : 'US-Bundesstaaten');
@@ -18,16 +18,18 @@ index b6820e4..05c6f5c 100644
  	const visitedCodes = $derived(new Set<string>(data.visitedCodes));
  	const tableRows = $derived((data.tableRows ?? data.rows) as Record<string, unknown>[]);
  	const editingRow = $derived(tableRows.find((row) => row.code === editingCode));
-@@ -64,7 +65,7 @@
- 			name: 'Source',
- 			sort: true,
- 			formatter: (_cell: unknown, row: Record<string, unknown>) =>
--				html(`<span style="color: var(--theme-readable)">${escapeHtml(row.source)}</span>`)
-+				html(`<span style="color: var(--theme-readable)">${escapeHtml(({ manual: 'manuell', trip: 'aus Reise' } as Record<string, string>)[String(row.source)] ?? String(row.source ?? ''))}</span>`)
- 		}
- 	]);
+@@ -100,8 +101,8 @@
+ 	function sourceLabel(source: unknown): string {
+ 		const value = String(source ?? '');
+ 		const lower = value.toLowerCase();
+-		if (lower === 'manual') return 'Manual';
+-		if (lower === 'trip') return 'Trip';
++		if (lower === 'manual') return 'manuell';
++		if (lower === 'trip') return 'aus Reise';
+ 		return value;
+ 	}
  
-@@ -176,14 +177,14 @@
+@@ -231,14 +232,14 @@
  	<div>
  		<h1 class="page-title">{title}</h1>
  		<p class="page-subtitle">
@@ -38,13 +40,13 @@ index b6820e4..05c6f5c 100644
  	<div class="ml-auto flex flex-wrap items-center gap-3">
  		<form method="POST" action="?/toggleAutoMark">
  			<input type="hidden" name="returnTo" value={data.currentPath} />
- 			<button class="btn btn-ghost {data.autoMarkVisited ? 'text-brand' : ''}">
+ 			<button class="btn btn-ghost {data.autoMarkVisited ? 'text-[var(--theme-brand-readable)]' : ''}" aria-pressed={data.autoMarkVisited}>
 -				Auto-mark: {data.autoMarkVisited ? 'ON' : 'OFF'}
 +				Automatisch markieren: {data.autoMarkVisited ? 'AN' : 'AUS'}
  			</button>
  		</form>
  		<form method="POST" action="?/autoMark">
-@@ -210,7 +211,7 @@
+@@ -265,7 +266,7 @@
  				<label class="field sm:col-span-2">
  					<span class="label">{isCountry ? 'Country' : 'U.S. state'}</span>
  					<select name="code" class="input" required>
@@ -53,21 +55,21 @@ index b6820e4..05c6f5c 100644
  						{#each data.options.filter((option: any) => !visitedCodes.has(option.code)) as option (option.code)}
  							<option value={option.code}>{option.name} ({option.displayCode})</option>
  						{/each}
-@@ -269,7 +270,7 @@
+@@ -325,7 +326,7 @@
  {:else}
  	<section class="card visited-tab-panel p-5 sm:p-6">
  		<div class="mb-4 flex flex-wrap items-center gap-3">
 -			<p class="meta">Toggle {plural} you have visited.</p>
 +			<p class="meta">Markiere die {plural}, die du besucht hast.</p>
- 			{#if data.visitedCodes.length > 0}
- 				<form method="POST" action="?/clear" class="ml-auto">
- 					<input type="hidden" name="returnTo" value={data.currentPath} />
-@@ -281,7 +282,7 @@
- 		{#if isCountry}
- 			{#each sortedContinents as continent (continent)}
+ 			<input
+ 				type="search"
+ 				bind:value={listFilter}
+@@ -345,7 +346,7 @@
+ 			{#each filteredContinentGroups as group (group.continent)}
  				<div class="mb-4">
--					<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{continent}</h2>
-+					<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{CONTINENT_DE[continent] ?? continent}</h2>
+ 					<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+-						{group.continent}
++						{CONTINENT_DE[group.continent] ?? group.continent}
+ 						<span class="ml-2 font-mono">{group.visited} / {group.total}</span>
+ 					</h2>
  					<div class="grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
- 						{#each countriesByContinent[continent] as c (c.code)}
- 							<form method="POST" action={visitedCodes.has(c.code) ? '?/unmark' : '?/mark'}>

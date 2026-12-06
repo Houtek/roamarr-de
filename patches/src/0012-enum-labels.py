@@ -11,8 +11,7 @@ const MAPS = {
 \tcompanion: { adult: 'Erwachsene*r', child: 'Kind', other: 'Sonstige', guide: 'Reiseführer*in', driver: 'Fahrer*in' },
 \texpense: { lodging: 'Unterkunft', transport: 'Transport', food: 'Essen', activities: 'Aktivitäten', other: 'Sonstiges' },
 \tattendee: { going: 'Dabei', maybe: 'Vielleicht', not_going: 'Nicht dabei' },
-\treminder: { pending: 'Ausstehend', sending: 'Wird gesendet', sent: 'Gesendet' },
-\tmailHold: { requested: 'Beantragt', active: 'Aktiv', ended: 'Beendet', cancelled: 'Storniert' }
+\treminder: { pending: 'Ausstehend', sending: 'Wird gesendet', sent: 'Gesendet' }
 } as const satisfies Record<string, Record<string, string>>;
 
 export function deEnum(kind: keyof typeof MAPS, value: unknown): string {
@@ -29,7 +28,7 @@ edits = {
         ("{trip.defaultVisibility || 'private'}", "{deEnum('visibility', trip.defaultVisibility || 'private')}"),
     ],
     'routes/+page.svelte': [
-        ("{d.type.replace('_', ' ')}", "{deEnum('documentType', d.type)}"),
+        ("{d.type.replaceAll('_', ' ')}", "{deEnum('documentType', d.type)}"),
     ],
     'routes/trips/[id]/+page.svelte': [
         ("{ownerTrip.defaultVisibility}", "{deEnum('visibility', ownerTrip.defaultVisibility)}"),
@@ -39,13 +38,8 @@ edits = {
         ("{e.category} · ", "{deEnum('expense', e.category)} · "),
         ("capitalize\">{c.category}</span>", "capitalize\">{deEnum('companion', c.category)}</span>"),
     ],
-    # upstream >= 0.44: mail hold status in the badge and in both status <select>s (add + edit form)
-    'lib/components/MailHoldsPanel.svelte': [
-        ("{statusClass(hold.status)}\">{hold.status}</span>", "{statusClass(hold.status)}\">{deEnum('mailHold', hold.status)}</span>"),
-        ("<option value={status}>{status}</option>", "<option value={status}>{deEnum('mailHold', status)}</option>", 2),
-        # not an enum, but a confirm() call argument, which none of the table modes can reach
-        ("confirm('Delete this mail hold?')", "confirm('Diese Postlagerung löschen?')"),
-    ],
+    # upstream >= 0.60: MailHoldsPanel (status badge, both status selects, delete confirm) uses Paraglide
+    # messages, so the German catalogue covers it; no edits here any more.
     'routes/trips/[id]/print/+page.svelte': [
         ("({c.category}", "({deEnum('companion', c.category)}"),
     ],

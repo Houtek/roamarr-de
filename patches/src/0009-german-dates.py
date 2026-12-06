@@ -41,10 +41,12 @@ edit('lib/dateFormat.ts', [
 ])
 
 edit('routes/trips/[id]/+page.svelte', [
-    ("toFormat('LLLL d, yyyy')", "toFormat('d. MMMM yyyy')"),
     ("toFormat('LLL d, yyyy')", "toFormat('d. MMM yyyy')"),
     ("toFormat('LLL d')", "toFormat('d. MMM')"),
-    ("toFormat('EEE, MMM d')", "toFormat('EEE, d. MMM')"),
     ("toFormat('h:mm a')", "toFormat('HH:mm')"),
+])
+# upstream >= 0.60: the long day headings moved into tripDetailHelpers.ts; 'EEE, MMM d' is gone
+edit('routes/trips/[id]/tripDetailHelpers.ts', [
+    ("toFormat('LLLL d, yyyy')", "toFormat('d. MMMM yyyy')"),
 ])
 print('german dates: luxon locale, Intl de-DE, format options, trip-page patterns')

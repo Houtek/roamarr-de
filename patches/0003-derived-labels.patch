@@ -1,8 +1,8 @@
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index 77256be..46e62ec 100644
+index 56b74cd..d9d05dd 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
-@@ -601,12 +601,15 @@
+@@ -667,12 +667,15 @@
  		] satisfies TripTabLink[]).filter((tab) => tab.visible)
  	);
  	const EXPENSE_CATEGORIES = ['lodging', 'transport', 'food', 'activities', 'other'] as const;
@@ -19,7 +19,7 @@ index 77256be..46e62ec 100644
  		})
  			.filter((c) => c.amount > 0)
  			.sort((a, b) => b.amount - a.amount)
-@@ -653,7 +656,7 @@
+@@ -720,7 +723,7 @@
  
  	function paymentStatusLabel(statusValue: string | null | undefined) {
  		if (!statusValue) return null;
@@ -27,4 +27,4 @@ index 77256be..46e62ec 100644
 +		return PAYMENT_STATUS_DE[statusValue] ?? statusValue.replaceAll('_', ' ').replace(/\b\w/g, (m) => m.toUpperCase());
  	}
  
- 	function paymentStatusClass(statusValue: string | null | undefined) {
+ 	function paymentStatusBadgeClass(statusValue: string | null | undefined) {

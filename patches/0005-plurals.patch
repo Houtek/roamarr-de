@@ -282,7 +282,7 @@ index ed0670d..84c634e 100644
  	</div>
  	<div class="flex flex-wrap gap-2">
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index d9d05dd..01bf86c 100644
+index d9d05dd..b6a2a65 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
 @@ -1,4 +1,5 @@
@@ -313,6 +313,24 @@ index d9d05dd..01bf86c 100644
  								{#if group.key !== 'unscheduled' && showDayNotes}
  									{@const note = dayNotesByDate.get(group.key)}
  									{#if isEditor && editingDayNoteDate === group.key}
+@@ -1255,7 +1256,7 @@
+ 									<p class="trip-modern-panel-muted text-sm">{formatCents(budget.remaining ?? 0, budget.currency)} remaining</p>
+ 									<div class="progress-track"><div class="progress-fill" style="width: {budgetPercent(budget.spent, budget.amount)}%;"></div></div>
+ 									{#if budget.unconvertedCount > 0}
+-										<p class="trip-modern-panel-muted text-sm">+{budget.unconvertedCount} unconverted foreign expense{budget.unconvertedCount === 1 ? '' : 's'}</p>
++										<p class="trip-modern-panel-muted text-sm">+{pl(budget.unconvertedCount, 'nicht umgerechnete Fremdwährungsausgabe', 'nicht umgerechnete Fremdwährungsausgaben')}</p>
+ 									{/if}
+ 									{#if isEditor}
+ 										{#if editingBudgetCategory === budget.category}
+@@ -1281,7 +1282,7 @@
+ 									{/if}
+ 								{:else}
+ 									{#if budget.unconvertedCount > 0}
+-										<p class="trip-modern-panel-muted text-sm">+{budget.unconvertedCount} unconverted foreign expense{budget.unconvertedCount === 1 ? '' : 's'}</p>
++										<p class="trip-modern-panel-muted text-sm">+{pl(budget.unconvertedCount, 'nicht umgerechnete Fremdwährungsausgabe', 'nicht umgerechnete Fremdwährungsausgaben')}</p>
+ 									{/if}
+ 									{#if isEditor}
+ 										<form method="POST" action="?/setBudget" class="flex flex-wrap items-center gap-2" use:enhance={refreshTripAction}>
 diff --git a/src/routes/trips/[id]/print/+page.svelte b/src/routes/trips/[id]/print/+page.svelte
 index cb9d283..8e38437 100644
 --- a/src/routes/trips/[id]/print/+page.svelte

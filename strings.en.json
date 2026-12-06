@@ -2,21 +2,31 @@
  {
   "en": "Cancel",
   "kind": "text",
-  "count": 31,
+  "count": 30,
   "files": [
-   "lib/components/ConfirmButton.svelte",
-   "lib/components/segments/AddSegmentFormShell.svelte",
-   "lib/components/segments/SegmentEditForm.svelte"
+   "routes/fare-providers/[id]/edit/+page.svelte",
+   "routes/fare-providers/new/+page.svelte",
+   "routes/groups/[id]/edit/+page.svelte"
+  ]
+ },
+ {
+  "en": "Delete",
+  "kind": "attr:confirmLabel",
+  "count": 17,
+  "files": [
+   "routes/backup/+page.svelte",
+   "routes/places/+page.svelte",
+   "routes/profile/contacts/+page.svelte"
   ]
  },
  {
   "en": "Notes",
-  "kind": "text",
-  "count": 24,
+  "kind": "attr:label",
+  "count": 17,
   "files": [
-   "lib/components/MailHoldsPanel.svelte",
-   "lib/components/segments/forms/DirectionsForm.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -30,93 +40,63 @@
   ]
  },
  {
-  "en": "Delete",
-  "kind": "attr:confirmLabel",
+  "en": "Save",
+  "kind": "text",
   "count": 12,
   "files": [
-   "lib/components/Gallery.svelte",
-   "lib/components/MailHoldsPanel.svelte",
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/places/+page.svelte",
+   "routes/profile/api-keys/+page.svelte",
+   "routes/profile/contacts/+page.svelte"
   ]
  },
  {
-  "en": "Optional notes",
-  "kind": "attr:placeholder",
-  "count": 12,
+  "en": "Edit",
+  "kind": "attr:title",
+  "count": 10,
   "files": [
-   "lib/components/segments/forms/ParkingForm.svelte",
-   "lib/components/segments/forms/StandardPlanForm.svelte",
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Email",
-  "kind": "attr:label",
-  "count": 11,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte",
-   "routes/forgot-password/+page.svelte"
+   "routes/places/+page.svelte",
+   "routes/profile/contacts/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
   "en": "Password",
   "kind": "text",
-  "count": 11,
+  "count": 10,
   "files": [
    "routes/general/+page.svelte",
    "routes/invite/[token]/+page.svelte",
-   "routes/login/+page.svelte"
+   "routes/profile/email_processing/+page.svelte"
   ]
  },
  {
-  "en": "Save",
-  "kind": "text",
-  "count": 11,
-  "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte",
-   "lib/components/segments/SegmentEditForm.svelte",
-   "routes/profile/api-keys/+page.svelte"
-  ]
- },
- {
-  "en": "Timezone",
-  "kind": "text",
-  "count": 9,
-  "files": [
-   "lib/components/segments/DateTimeRangeFields.svelte",
-   "lib/components/segments/SegmentEditForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Confirmation",
+  "en": "Email",
   "kind": "text",
   "count": 8,
   "files": [
-   "lib/components/MailHoldsPanel.svelte",
-   "lib/components/segments/BookedRow.svelte",
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/forgot-password/+page.svelte",
+   "routes/profile/contacts/+page.svelte",
+   "routes/profile/email/+page.svelte"
   ]
  },
  {
-  "en": "Back",
-  "kind": "text",
+  "en": "Optional notes",
+  "kind": "attr:placeholder",
+  "count": 8,
+  "files": [
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/profile/documents/[id]/edit/+page.svelte"
+  ]
+ },
+ {
+  "en": "Label",
+  "kind": "attr:label",
   "count": 7,
   "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte",
-   "routes/places/import/+page.svelte",
-   "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Address",
-  "kind": "attr:locationLabel",
-  "count": 6,
-  "files": [
-   "lib/components/segments/forms/FoodForm.svelte",
-   "lib/components/segments/forms/HotelForm.svelte",
-   "lib/components/segments/forms/PoiForm.svelte"
+   "routes/fare-providers/[id]/edit/+page.svelte",
+   "routes/fare-providers/new/+page.svelte",
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -130,73 +110,31 @@
   ]
  },
  {
-  "en": "Edit",
+  "en": "Remove",
   "kind": "text",
   "count": 6,
   "files": [
-   "lib/components/MailHoldsPanel.svelte",
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/places/+page.svelte"
-  ]
- },
- {
-  "en": "Markdown supported",
-  "kind": "attr:hint",
-  "count": 6,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte",
-   "lib/components/segments/forms/StandardPlanForm.svelte",
-   "routes/places/+page.svelte"
-  ]
- },
- {
-  "en": "Phone",
-  "kind": "attr:label",
-  "count": 6,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/HotelForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Select country",
-  "kind": "text",
-  "count": 6,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Start date",
-  "kind": "attr:label",
-  "count": 6,
-  "files": [
-   "lib/components/segments/forms/ParkingForm.svelte",
-   "routes/insurance/[id]/edit/+page.svelte",
-   "routes/insurance/new/+page.svelte"
-  ]
- },
- {
-  "en": "Status",
-  "kind": "text",
-  "count": 6,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte",
+   "routes/groups/[id]/edit/+page.svelte",
    "routes/places/+page.svelte",
-   "routes/profile/reminders/[id]/edit/+page.svelte"
+   "routes/profile/email_processing/+page.svelte"
   ]
  },
  {
-  "en": "USD",
-  "kind": "attr:placeholder",
-  "count": 6,
+  "en": "Amount",
+  "kind": "text",
+  "count": 5,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/insurance/[id]/edit/+page.svelte",
-   "routes/insurance/new/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Created",
+  "kind": "text",
+  "count": 5,
+  "files": [
+   "routes/profile/api-keys/+page.svelte",
+   "routes/profile/security/+page.svelte",
+   "routes/profile/sessions/+page.svelte"
   ]
  },
  {
@@ -207,16 +145,6 @@
    "routes/fare-providers/[id]/edit/+page.svelte",
    "routes/fare-providers/new/+page.svelte",
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "End date",
-  "kind": "attr:label",
-  "count": 5,
-  "files": [
-   "lib/components/segments/forms/ParkingForm.svelte",
-   "routes/insurance/[id]/edit/+page.svelte",
-   "routes/insurance/new/+page.svelte"
   ]
  },
  {
@@ -240,6 +168,15 @@
   ]
  },
  {
+  "en": "Permission",
+  "kind": "text",
+  "count": 5,
+  "files": [
+   "routes/trips/[id]/+page.svelte",
+   "routes/trips/[id]/share/+page.svelte"
+  ]
+ },
+ {
   "en": "Provider",
   "kind": "attr:label",
   "count": 5,
@@ -250,13 +187,22 @@
   ]
  },
  {
-  "en": "Search",
+  "en": "Read",
   "kind": "text",
   "count": 5,
   "files": [
-   "lib/components/GridTable.svelte",
-   "routes/+layout.svelte",
-   "routes/places/+page.svelte"
+   "routes/trips/[id]/+page.svelte",
+   "routes/trips/[id]/share/+page.svelte"
+  ]
+ },
+ {
+  "en": "Revoke",
+  "kind": "text",
+  "count": 5,
+  "files": [
+   "routes/profile/api-keys/+page.svelte",
+   "routes/profile/security/+page.svelte",
+   "routes/profile/sessions/+page.svelte"
   ]
  },
  {
@@ -270,13 +216,23 @@
   ]
  },
  {
-  "en": "Sign in",
+  "en": "Start date",
+  "kind": "attr:label",
+  "count": 5,
+  "files": [
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/trips/+page.svelte"
+  ]
+ },
+ {
+  "en": "Status",
   "kind": "text",
   "count": 5,
   "files": [
-   "error.svelte",
-   "routes/forgot-password/+page.svelte",
-   "routes/login/+page.svelte"
+   "routes/places/+page.svelte",
+   "routes/profile/email_processing/+page.svelte",
+   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -299,33 +255,32 @@
   ]
  },
  {
-  "en": "Country",
+  "en": "Back to trips",
   "kind": "text",
   "count": 4,
   "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/trips/[id]/+page.svelte",
+   "routes/trips/import/+page.svelte",
+   "routes/trips/merge/+page.svelte"
   ]
  },
  {
-  "en": "Created",
+  "en": "Clear stored password",
   "kind": "text",
   "count": 4,
   "files": [
-   "routes/profile/api-keys/+page.svelte",
-   "routes/profile/security/+page.svelte",
-   "routes/profile/sessions/+page.svelte"
+   "routes/profile/email_processing/+page.svelte",
+   "routes/profile/email_sender/+page.svelte"
   ]
  },
  {
-  "en": "Currency",
+  "en": "Description",
   "kind": "attr:label",
   "count": 4,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/insurance/[id]/edit/+page.svelte",
-   "routes/insurance/new/+page.svelte"
+   "routes/profile/reminders/[id]/edit/+page.svelte",
+   "routes/profile/reminders/new/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -338,33 +293,13 @@
   ]
  },
  {
-  "en": "Enter address",
-  "kind": "attr:locationPlaceholder",
+  "en": "End date",
+  "kind": "attr:label",
   "count": 4,
   "files": [
-   "lib/components/segments/forms/HotelForm.svelte",
-   "lib/components/segments/forms/PoiForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter confirmation",
-  "kind": "attr:placeholder",
-  "count": 4,
-  "files": [
-   "lib/components/segments/BookedRow.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/ParkingForm.svelte"
-  ]
- },
- {
-  "en": "Enter total cost",
-  "kind": "attr:placeholder",
-  "count": 4,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/trips/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -378,33 +313,22 @@
   ]
  },
  {
-  "en": "Import",
+  "en": "Favorite",
   "kind": "text",
   "count": 4,
   "files": [
+   "lib/components/TripCard.svelte",
    "routes/places/+page.svelte",
-   "routes/places/import/+page.svelte",
    "routes/trips/+page.svelte"
   ]
  },
  {
-  "en": "Label",
-  "kind": "attr:label",
+  "en": "Markdown supported",
+  "kind": "attr:hint",
   "count": 4,
   "files": [
-   "routes/fare-providers/[id]/edit/+page.svelte",
-   "routes/fare-providers/new/+page.svelte",
-   "routes/places/+page.svelte"
-  ]
- },
- {
-  "en": "Meeting / rally point",
-  "kind": "attr:label",
-  "count": 4,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/places/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -418,12 +342,21 @@
  },
  {
   "en": "New password",
-  "kind": "text",
+  "kind": "attr:label",
   "count": 4,
   "files": [
    "routes/profile/change-password/+page.svelte",
    "routes/profile/security/+page.svelte",
    "routes/reset-password/[token]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Other",
+  "kind": "text",
+  "count": 4,
+  "files": [
+   "routes/profile/security/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -436,36 +369,6 @@
   ]
  },
  {
-  "en": "Rally time",
-  "kind": "attr:label",
-  "count": 4,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Remove",
-  "kind": "text",
-  "count": 4,
-  "files": [
-   "routes/groups/[id]/edit/+page.svelte",
-   "routes/places/+page.svelte",
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
-  "en": "Revoke",
-  "kind": "text",
-  "count": 4,
-  "files": [
-   "routes/profile/api-keys/+page.svelte",
-   "routes/profile/security/+page.svelte",
-   "routes/profile/sessions/+page.svelte"
-  ]
- },
- {
   "en": "Save email settings",
   "kind": "text",
   "count": 4,
@@ -474,13 +377,33 @@
   ]
  },
  {
-  "en": "Total cost",
-  "kind": "attr:label",
+  "en": "trip",
+  "kind": "text",
   "count": 4,
   "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/search/+page.svelte",
+   "routes/trips/+page.svelte",
+   "routes/trips/import/+page.svelte"
+  ]
+ },
+ {
+  "en": "Trips",
+  "kind": "text",
+  "count": 4,
+  "files": [
+   "routes/about/+page.svelte",
+   "routes/general/+page.svelte",
+   "routes/search/+page.svelte"
+  ]
+ },
+ {
+  "en": "USD",
+  "kind": "attr:placeholder",
+  "count": 4,
+  "files": [
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -500,15 +423,6 @@
   "files": [
    "routes/profile/api-keys/+page.svelte",
    "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Add card",
-  "kind": "attr:addLabel",
-  "count": 3,
-  "files": [
-   "routes/cards/+page.svelte",
-   "routes/cards/new/+page.svelte"
   ]
  },
  {
@@ -538,8 +452,54 @@
   ]
  },
  {
-  "en": "Confirm new password",
+  "en": "Back",
   "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/profile/security/+page.svelte",
+   "routes/setup/+page.svelte"
+  ]
+ },
+ {
+  "en": "Back to trip",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/trips/[id]/edit/+page.svelte",
+   "routes/trips/[id]/print/+page.svelte",
+   "routes/trips/[id]/share/+page.svelte"
+  ]
+ },
+ {
+  "en": "Back to users",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/users/[id]/edit/+page.svelte",
+   "routes/users/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Balance",
+  "kind": "attr:label",
+  "count": 3,
+  "files": [
+   "routes/profile/loyalty/+page.svelte",
+   "routes/profile/loyalty/[id]/edit/+page.svelte",
+   "routes/profile/loyalty/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Clear the stored key",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Confirm new password",
+  "kind": "attr:label",
   "count": 3,
   "files": [
    "routes/profile/change-password/+page.svelte",
@@ -577,22 +537,31 @@
   ]
  },
  {
+  "en": "Currency",
+  "kind": "attr:label",
+  "count": 3,
+  "files": [
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Date",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/profile/email_processing/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "day",
   "kind": "text",
   "count": 3,
   "files": [
    "routes/trips/[id]/+page.svelte",
    "routes/trips/[id]/print/+page.svelte"
-  ]
- },
- {
-  "en": "Description",
-  "kind": "attr:label",
-  "count": 3,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -615,16 +584,6 @@
   ]
  },
  {
-  "en": "Drop-off",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte",
-   "lib/components/segments/forms/RideshareForm.svelte",
-   "lib/components/segments/forms/ShuttleForm.svelte"
-  ]
- },
- {
   "en": "Duplicate",
   "kind": "text",
   "count": 3,
@@ -644,31 +603,22 @@
   ]
  },
  {
-  "en": "Enter note e.g. Don't forget your charger!",
-  "kind": "attr:placeholder",
+  "en": "File",
+  "kind": "text",
   "count": 3,
   "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/places/import/+page.svelte",
+   "routes/trips/[id]/+page.svelte",
+   "routes/trips/import/+page.svelte"
   ]
  },
  {
-  "en": "Enter phone",
-  "kind": "attr:placeholder",
+  "en": "Import",
+  "kind": "text",
   "count": 3,
   "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Favorite",
-  "kind": "attr:title",
-  "count": 3,
-  "files": [
-   "lib/components/TripCard.svelte",
    "routes/places/+page.svelte",
+   "routes/places/import/+page.svelte",
    "routes/trips/+page.svelte"
   ]
  },
@@ -693,15 +643,6 @@
   ]
  },
  {
-  "en": "Label (optional)",
-  "kind": "attr:placeholder",
-  "count": 3,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "Licenses",
   "kind": "text",
   "count": 3,
@@ -709,16 +650,6 @@
    "routes/about/+page.svelte",
    "routes/about/credits/+page.svelte",
    "routes/about/licenses/+page.svelte"
-  ]
- },
- {
-  "en": "More details",
-  "kind": "attr:title",
-  "count": 3,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
   ]
  },
  {
@@ -742,34 +673,6 @@
   ]
  },
  {
-  "en": "Other",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "routes/profile/security/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Permission",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "routes/trips/[id]/+page.svelte",
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
-  "en": "Pickup",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte",
-   "lib/components/segments/forms/RideshareForm.svelte",
-   "lib/components/segments/forms/ShuttleForm.svelte"
-  ]
- },
- {
   "en": "Role",
   "kind": "text",
   "count": 3,
@@ -789,6 +692,16 @@
   ]
  },
  {
+  "en": "Search",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/+layout.svelte",
+   "routes/places/+page.svelte",
+   "routes/trips/+page.svelte"
+  ]
+ },
+ {
   "en": "Security",
   "kind": "text",
   "count": 3,
@@ -796,6 +709,16 @@
    "routes/general/+page.svelte",
    "routes/profile/email_processing/+page.svelte",
    "routes/profile/email_sender/+page.svelte"
+  ]
+ },
+ {
+  "en": "Sign in",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "error.svelte",
+   "routes/forgot-password/+page.svelte",
+   "routes/register/+page.svelte"
   ]
  },
  {
@@ -819,16 +742,6 @@
   ]
  },
  {
-  "en": "trip",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "routes/search/+page.svelte",
-   "routes/trips/+page.svelte",
-   "routes/trips/import/+page.svelte"
-  ]
- },
- {
   "en": "Trip",
   "kind": "text",
   "count": 3,
@@ -836,16 +749,6 @@
    "routes/+page.svelte",
    "routes/insurance/[id]/edit/+page.svelte",
    "routes/insurance/new/+page.svelte"
-  ]
- },
- {
-  "en": "Trips",
-  "kind": "text",
-  "count": 3,
-  "files": [
-   "routes/about/+page.svelte",
-   "routes/general/+page.svelte",
-   "routes/trips/+page.svelte"
   ]
  },
  {
@@ -859,11 +762,19 @@
   ]
  },
  {
-  "en": "Upload file",
+  "en": "Unassigned",
   "kind": "text",
   "count": 3,
   "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "URL",
+  "kind": "text",
+  "count": 3,
+  "files": [
+   "routes/places/+page.svelte",
    "routes/trips/[id]/+page.svelte"
   ]
  },
@@ -926,12 +837,12 @@
   ]
  },
  {
-  "en": "Add",
+  "en": "Actions",
   "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte",
-   "routes/groups/[id]/edit/+page.svelte"
+   "routes/backup/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -962,28 +873,12 @@
   ]
  },
  {
-  "en": "Address label",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
   "en": "Admin",
   "kind": "text",
   "count": 2,
   "files": [
    "routes/users/[id]/edit/+page.svelte",
    "routes/users/new/+page.svelte"
-  ]
- },
- {
-  "en": "Amount",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1040,11 +935,11 @@
   ]
  },
  {
-  "en": "Attendees",
+  "en": "Attach GPX track",
   "kind": "attr:title",
   "count": 2,
   "files": [
-   "lib/components/segments/forms/EventForm.svelte"
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -1065,101 +960,21 @@
   ]
  },
  {
-  "en": "Back to",
+  "en": "Back to about",
   "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte",
-   "routes/trips/[id]/segments/new/+page.svelte"
+   "routes/about/credits/+page.svelte",
+   "routes/about/licenses/+page.svelte"
   ]
  },
  {
-  "en": "Back to trip",
+  "en": "Back to fare providers",
   "kind": "text",
   "count": 2,
   "files": [
-   "routes/trips/[id]/print/+page.svelte",
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
-  "en": "Balance",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "routes/profile/loyalty/[id]/edit/+page.svelte",
-   "routes/profile/loyalty/new/+page.svelte"
-  ]
- },
- {
-  "en": "Benefit",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Booking date",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking info",
-  "kind": "attr:title",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking phone",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking rate",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking reference",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking site",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Booking website",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
+   "routes/fare-providers/[id]/edit/+page.svelte",
+   "routes/fare-providers/new/+page.svelte"
   ]
  },
  {
@@ -1172,20 +987,12 @@
   ]
  },
  {
-  "en": "Carrier",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
   "en": "Category",
   "kind": "attr:label",
   "count": 2,
   "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "routes/places/+page.svelte"
+   "routes/places/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1241,6 +1048,14 @@
   ]
  },
  {
+  "en": "Clear the stored password",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/general/+page.svelte"
+  ]
+ },
+ {
   "en": "Client ID",
   "kind": "text",
   "count": 2,
@@ -1258,11 +1073,20 @@
   ]
  },
  {
-  "en": "Close viewer",
-  "kind": "attr:aria-label",
+  "en": "Complete",
+  "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/Gallery.svelte"
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Confirmation",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "lib/components/segments/BookedRow.svelte",
+   "routes/trips/[id]/print/+page.svelte"
   ]
  },
  {
@@ -1275,15 +1099,15 @@
   ]
  },
  {
-  "en": "Coverage",
-  "kind": "attr:label",
+  "en": "Country",
+  "kind": "attr:placeholder",
   "count": 2,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "Coverage amount (cents)",
+  "en": "Coverage amount",
   "kind": "attr:label",
   "count": 2,
   "files": [
@@ -1310,15 +1134,6 @@
   ]
  },
  {
-  "en": "Created account for",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/users/+page.svelte",
-   "routes/users/new/+page.svelte"
-  ]
- },
- {
   "en": "Current password",
   "kind": "text",
   "count": 2,
@@ -1338,7 +1153,7 @@
  },
  {
   "en": "Default visibility",
-  "kind": "text",
+  "kind": "attr:label",
   "count": 2,
   "files": [
    "routes/trips/[id]/edit/+page.svelte",
@@ -1355,11 +1170,28 @@
   ]
  },
  {
+  "en": "Details",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/audit-logs/[id]/+page.svelte",
+   "routes/profile/email_processing/+page.svelte"
+  ]
+ },
+ {
   "en": "Disable 2FA",
   "kind": "text",
   "count": 2,
   "files": [
    "routes/profile/security/+page.svelte"
+  ]
+ },
+ {
+  "en": "Disable Maps",
+  "kind": "attr:confirmLabel",
+  "count": 2,
+  "files": [
+   "routes/general/+page.svelte"
   ]
  },
  {
@@ -1372,6 +1204,14 @@
   ]
  },
  {
+  "en": "Dosage",
+  "kind": "attr:placeholder",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Download backup",
   "kind": "text",
   "count": 2,
@@ -1380,20 +1220,11 @@
   ]
  },
  {
-  "en": "Drivers",
-  "kind": "attr:title",
+  "en": "Due date",
+  "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Drop-off location",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte",
-   "lib/components/segments/forms/ShuttleForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1406,30 +1237,12 @@
   ]
  },
  {
-  "en": "e.g. Hotel lobby, gate A12",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/StandardPlanForm.svelte"
-  ]
- },
- {
   "en": "e.g. Personal API key",
   "kind": "attr:placeholder",
   "count": 2,
   "files": [
    "routes/fare-providers/[id]/edit/+page.svelte",
    "routes/fare-providers/new/+page.svelte"
-  ]
- },
- {
-  "en": "e.g. Sapphire Reserve",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/cards/new/+page.svelte"
   ]
  },
  {
@@ -1459,12 +1272,12 @@
   ]
  },
  {
-  "en": "Eiffel Tower",
-  "kind": "attr:titlePlaceholder",
+  "en": "Edit trip",
+  "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/forms/PoiForm.svelte",
-   "routes/places/+page.svelte"
+   "routes/trips/[id]/+page.svelte",
+   "routes/trips/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -1477,92 +1290,12 @@
   ]
  },
  {
-  "en": "End",
+  "en": "Emergency contacts",
   "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
-  "en": "Enter booking phone",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter booking rate",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter booking reference",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter booking site",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter booking website",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter email",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter restrictions",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter website",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Expand all",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/profile/contacts/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1593,20 +1326,19 @@
   ]
  },
  {
-  "en": "File",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/places/import/+page.svelte",
-   "routes/trips/import/+page.svelte"
-  ]
- },
- {
   "en": "First visited",
   "kind": "text",
   "count": 2,
   "files": [
    "routes/profile/visited/VisitedPlacePage.svelte"
+  ]
+ },
+ {
+  "en": "found",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/search/+page.svelte"
   ]
  },
  {
@@ -1625,6 +1357,14 @@
   "files": [
    "routes/profile/calendar/+page.svelte",
    "routes/trips/[id]/share/+page.svelte"
+  ]
+ },
+ {
+  "en": "Going",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1689,6 +1429,14 @@
   ]
  },
  {
+  "en": "In progress",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Issuing authority",
   "kind": "attr:label",
   "count": 2,
@@ -1707,12 +1455,11 @@
   ]
  },
  {
-  "en": "Last 4",
-  "kind": "attr:label",
+  "en": "Label (optional)",
+  "kind": "attr:placeholder",
   "count": 2,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/cards/new/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1742,12 +1489,19 @@
   ]
  },
  {
-  "en": "MCP Clients",
+  "en": "match this filter.",
   "kind": "text",
   "count": 2,
   "files": [
-   "routes/general/+page.svelte",
-   "routes/profile/security/+page.svelte"
+   "routes/profile/visited/VisitedPlacePage.svelte"
+  ]
+ },
+ {
+  "en": "Maybe",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1777,12 +1531,11 @@
   ]
  },
  {
-  "en": "Network",
-  "kind": "attr:label",
+  "en": "Needed",
+  "kind": "text",
   "count": 2,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/cards/new/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1795,12 +1548,20 @@
   ]
  },
  {
-  "en": "Nickname",
-  "kind": "attr:label",
+  "en": "No",
+  "kind": "text",
   "count": 2,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte",
-   "routes/cards/new/+page.svelte"
+   "routes/profile/visited/VisitedPlacePage.svelte"
+  ]
+ },
+ {
+  "en": "No emergency contacts saved yet.",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/profile/contacts/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1810,6 +1571,22 @@
   "files": [
    "routes/insurance/[id]/edit/+page.svelte",
    "routes/insurance/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Not going",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Not needed",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -1882,23 +1659,6 @@
   ]
  },
  {
-  "en": "on",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/profile/api-keys/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Optional",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "or",
   "kind": "text",
   "count": 2,
@@ -1917,11 +1677,11 @@
   ]
  },
  {
-  "en": "Passengers",
-  "kind": "attr:title",
+  "en": "Phone",
+  "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/profile/contacts/+page.svelte"
   ]
  },
  {
@@ -1931,15 +1691,6 @@
   "files": [
    "routes/places/+page.svelte",
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Pickup location",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte",
-   "lib/components/segments/forms/ShuttleForm.svelte"
   ]
  },
  {
@@ -1956,6 +1707,15 @@
   "count": 2,
   "files": [
    "routes/places/+page.svelte"
+  ]
+ },
+ {
+  "en": "Primary",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/profile/contacts/+page.svelte",
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2020,14 +1780,6 @@
   ]
  },
  {
-  "en": "Read",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
   "en": "Regenerate feed URL",
   "kind": "text",
   "count": 2,
@@ -2054,12 +1806,12 @@
   ]
  },
  {
-  "en": "Restrictions",
+  "en": "Revoke feed URL",
   "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/BookingInfoSection.svelte",
-   "lib/components/segments/forms/EventForm.svelte"
+   "routes/profile/calendar/+page.svelte",
+   "routes/trips/[id]/share/+page.svelte"
   ]
  },
  {
@@ -2107,6 +1859,14 @@
   ]
  },
  {
+  "en": "Schedule",
+  "kind": "attr:placeholder",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Scopes",
   "kind": "text",
   "count": 2,
@@ -2151,12 +1911,29 @@
   ]
  },
  {
+  "en": "Select country",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/edit/+page.svelte",
+   "routes/trips/new/+page.svelte"
+  ]
+ },
+ {
   "en": "Send test email",
   "kind": "text",
   "count": 2,
   "files": [
    "routes/general/+page.svelte",
    "routes/profile/email_sender/+page.svelte"
+  ]
+ },
+ {
+  "en": "Serial number",
+  "kind": "attr:placeholder",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2178,46 +1955,12 @@
   ]
  },
  {
-  "en": "Start",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
-  "en": "Subscribe to all your trips with one calendar URL.",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/profile/calendar/+page.svelte"
-  ]
- },
- {
   "en": "Tags",
   "kind": "attr:label",
   "count": 2,
   "files": [
    "routes/trips/[id]/edit/+page.svelte",
    "routes/trips/new/+page.svelte"
-  ]
- },
- {
-  "en": "Temporary password:",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/users/+page.svelte",
-   "routes/users/new/+page.svelte"
-  ]
- },
- {
-  "en": "The user must change this password on first sign-in.",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/users/+page.svelte",
-   "routes/users/new/+page.svelte"
   ]
  },
  {
@@ -2229,11 +1972,19 @@
   ]
  },
  {
-  "en": "Title",
-  "kind": "attr:label",
+  "en": "Timezone",
+  "kind": "text",
   "count": 2,
   "files": [
-   "lib/components/segments/SegmentEditForm.svelte",
+   "routes/profile/+page.svelte",
+   "routes/setup/+page.svelte"
+  ]
+ },
+ {
+  "en": "Tracker ID",
+  "kind": "attr:placeholder",
+  "count": 2,
+  "files": [
    "routes/trips/[id]/+page.svelte"
   ]
  },
@@ -2256,6 +2007,14 @@
   ]
  },
  {
+  "en": "unconverted foreign expense",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "unread alert",
   "kind": "text",
   "count": 2,
@@ -2265,12 +2024,28 @@
   ]
  },
  {
+  "en": "Update",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/share/+page.svelte"
+  ]
+ },
+ {
   "en": "Update password",
   "kind": "text",
   "count": 2,
   "files": [
    "routes/profile/security/+page.svelte",
    "routes/reset-password/[token]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Upload file",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2309,15 +2084,6 @@
   ]
  },
  {
-  "en": "Website",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte",
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
   "en": "What's covered",
   "kind": "attr:placeholder",
   "count": 2,
@@ -2336,6 +2102,14 @@
   ]
  },
  {
+  "en": "Whole trip",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "work, summer, family",
   "kind": "attr:placeholder",
   "count": 2,
@@ -2345,11 +2119,11 @@
   ]
  },
  {
-  "en": "— Printable Itinerary",
+  "en": "— ok",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/print/+page.svelte"
+   "routes/database-maintenance/+page.svelte"
   ]
  },
  {
@@ -2409,6 +2183,14 @@
   ]
  },
  {
+  "en": ", quarantined",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/database-maintenance/+page.svelte"
+  ]
+ },
+ {
   "en": ", texture ready",
   "kind": "text",
   "count": 1,
@@ -2441,11 +2223,11 @@
   ]
  },
  {
-  "en": ". The saved status stays",
+  "en": ". Saving does not change the link.",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/edit/+page.svelte"
+   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -2497,14 +2279,6 @@
   ]
  },
  {
-  "en": "· revoked",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/api-keys/+page.svelte"
-  ]
- },
- {
   "en": "(downloaded",
   "kind": "text",
   "count": 1,
@@ -2526,6 +2300,14 @@
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "(optional prefill)",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -2585,14 +2367,6 @@
   ]
  },
  {
-  "en": "/share/",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
   "en": "&copy; Map data contributors",
   "kind": "attr:placeholder",
   "count": 1,
@@ -2601,19 +2375,19 @@
   ]
  },
  {
-  "en": "⚠ Needs re-authorization: Roamarr's OAuth scopes changed. Have the client re-run the consent flow to refresh its granted scopes, then tokens will work again.",
+  "en": "% chance of precipitation",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/profile/security/+page.svelte"
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {
-  "en": "🌐 Globe view",
+  "en": "0 results found",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/TripMap.svelte"
+   "routes/search/+page.svelte"
   ]
  },
  {
@@ -2641,8 +2415,24 @@
   ]
  },
  {
+  "en": "A .json or .csv export. Preview checks the file without saving; Import creates the trips.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/import/+page.svelte"
+  ]
+ },
+ {
   "en": "About",
   "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/about/+page.svelte"
+  ]
+ },
+ {
+  "en": "About sections",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
    "routes/about/+page.svelte"
@@ -2689,11 +2479,11 @@
   ]
  },
  {
-  "en": "Actions",
+  "en": "Action",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
+   "routes/profile/email_processing/+page.svelte"
   ]
  },
  {
@@ -2737,11 +2527,19 @@
   ]
  },
  {
-  "en": "Add a flight",
+  "en": "Add",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/groups/[id]/edit/+page.svelte"
+  ]
+ },
+ {
+  "en": "Add a home task",
+  "kind": "attr:placeholder",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2769,11 +2567,11 @@
   ]
  },
  {
-  "en": "Add benefit",
-  "kind": "text",
+  "en": "Add card",
+  "kind": "attr:addLabel",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/cards/+page.svelte"
   ]
  },
  {
@@ -2841,6 +2639,14 @@
   ]
  },
  {
+  "en": "Add important item",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Add item",
   "kind": "text",
   "count": 1,
@@ -2873,11 +2679,11 @@
   ]
  },
  {
-  "en": "Add mail hold",
+  "en": "Add medication",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/MailHoldsPanel.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2897,19 +2703,27 @@
   ]
  },
  {
-  "en": "Add photos",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
   "en": "Add place",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/places/+page.svelte"
+  ]
+ },
+ {
+  "en": "Add requirement",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Add task",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -2929,7 +2743,7 @@
   ]
  },
  {
-  "en": "Add Visit",
+  "en": "Add visit",
   "kind": "attr:addLabel",
   "count": 1,
   "files": [
@@ -2937,27 +2751,11 @@
   ]
  },
  {
-  "en": "Add your first place to build a reusable library.",
-  "kind": "text",
+  "en": "Address",
+  "kind": "attr:label",
   "count": 1,
   "files": [
    "routes/places/+page.svelte"
-  ]
- },
- {
-  "en": "Additional details",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
-  "en": "Additional details (optional)",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TodoForm.svelte"
   ]
  },
  {
@@ -2974,46 +2772,6 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Aircraft",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Aircraft and service info",
-  "kind": "attr:title",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Airline",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Airport or terminal",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Airport shuttle",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/ShuttleForm.svelte"
   ]
  },
  {
@@ -3105,14 +2863,6 @@
   ]
  },
  {
-  "en": "Amtrak 123",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
-  ]
- },
- {
   "en": "and paste the MCP URL above.",
   "kind": "text",
   "count": 1,
@@ -3142,6 +2892,14 @@
   "count": 1,
   "files": [
    "routes/profile/email_parsing/+page.svelte"
+  ]
+ },
+ {
+  "en": "API key name",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/profile/api-keys/+page.svelte"
   ]
  },
  {
@@ -3177,6 +2935,14 @@
   ]
  },
  {
+  "en": "Apply template",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Archive",
   "kind": "text",
   "count": 1,
@@ -3209,43 +2975,19 @@
   ]
  },
  {
-  "en": "Arrival airport",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Arrival date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Arrival time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Arrival timezone",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "Ascending",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/+page.svelte"
+  ]
+ },
+ {
+  "en": "Assign",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -3257,27 +2999,27 @@
   ]
  },
  {
-  "en": "Attach GPX track",
-  "kind": "attr:title",
+  "en": "Assigned to",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "routes/places/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "Attach PDFs or images such as QR codes, vouchers, or booking confirmations (JPEG, PNG, WebP, or PDF, max 10&nbsp;MB each).",
+  "en": "Attach policy",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "Attached files",
-  "kind": "text",
+  "en": "Attendance status",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -3385,11 +3127,11 @@
   ]
  },
  {
-  "en": "Away dates are not fully covered.",
+  "en": "Back to",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/MailHoldsPanel.svelte"
+   "routes/trips/[id]/segments/new/+page.svelte"
   ]
  },
  {
@@ -3417,19 +3159,19 @@
   ]
  },
  {
-  "en": "Back to trips",
+  "en": "Back to places",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
+   "routes/places/import/+page.svelte"
   ]
  },
  {
-  "en": "Back to users",
+  "en": "Back to sign in",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/users/new/+page.svelte"
+   "routes/reset-password/[token]/+page.svelte"
   ]
  },
  {
@@ -3473,35 +3215,11 @@
   ]
  },
  {
-  "en": "Benefits",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Boeing 787",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "Boot error:",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/boot-error/+page.svelte"
-  ]
- },
- {
-  "en": "Boston → New York",
-  "kind": "attr:locationPlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
   ]
  },
  {
@@ -3561,22 +3279,6 @@
   ]
  },
  {
-  "en": "Cabin / class",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Cafe address or landmark",
-  "kind": "attr:locationPlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
-  ]
- },
- {
   "en": "Calendar",
   "kind": "text",
   "count": 1,
@@ -3585,11 +3287,27 @@
   ]
  },
  {
-  "en": "Can edit",
+  "en": "Cancel pending restore",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
+  "en": "Cancel restore",
+  "kind": "attr:confirmLabel",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
+  "en": "Cancel the pending restore? The staged backup will be discarded and the database will stay unchanged.",
+  "kind": "attr:message",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -3601,35 +3319,11 @@
   ]
  },
  {
-  "en": "Caption",
-  "kind": "attr:placeholder",
+  "en": "Card travel benefits",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
-  "en": "Car 7, Seat 42",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
-  ]
- },
- {
-  "en": "Car details",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Car type",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -3686,6 +3380,30 @@
   "count": 1,
   "files": [
    "routes/profile/email_processing/+page.svelte"
+  ]
+ },
+ {
+  "en": "Check now",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Checklist item",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Checksum",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -3801,14 +3519,6 @@
   ]
  },
  {
-  "en": "Clear API key",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/general/+page.svelte"
-  ]
- },
- {
   "en": "Clear filters",
   "kind": "text",
   "count": 1,
@@ -3817,19 +3527,11 @@
   ]
  },
  {
-  "en": "Clear selection",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "lib/components/Autocomplete.svelte"
-  ]
- },
- {
-  "en": "Clear the stored password",
+  "en": "Clear linked city",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/general/+page.svelte"
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -3841,7 +3543,7 @@
   ]
  },
  {
-  "en": "Clear token",
+  "en": "Clear the stored token",
   "kind": "text",
   "count": 1,
   "files": [
@@ -3873,7 +3575,7 @@
   ]
  },
  {
-  "en": "Close globe",
+  "en": "Close",
   "kind": "attr:aria-label",
   "count": 1,
   "files": [
@@ -3905,14 +3607,6 @@
   ]
  },
  {
-  "en": "Coffee with Alex",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
-  ]
- },
- {
   "en": "Color",
   "kind": "text",
   "count": 1,
@@ -3937,27 +3631,11 @@
   ]
  },
  {
-  "en": "Concert, conference, etc.",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
   "en": "Confirm new email",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/profile/email/+page.svelte"
-  ]
- },
- {
-  "en": "Confirmation #",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
   ]
  },
  {
@@ -3974,6 +3652,14 @@
   "count": 1,
   "files": [
    "routes/fare-providers/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Connect an MCP client",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/security/+page.svelte"
   ]
  },
  {
@@ -4017,7 +3703,7 @@
   ]
  },
  {
-  "en": "Controls which OAuth clients may connect to Roamarr's MCP server. When the allow-list is empty, users can register and authorize any OAuth client. When it contains one or more client IDs, only those clients may be authorized.",
+  "en": "Controls which OAuth clients may connect to Roamarr's MCP server. When the allow-list is empty, users can register and authorize any OAuth client. When it contains one or more client IDs, only those clients may be authorized. SSO sign-in (OIDC) is configured in the card below.",
   "kind": "text",
   "count": 1,
   "files": [
@@ -4065,6 +3751,14 @@
   ]
  },
  {
+  "en": "Copy policy number",
+  "kind": "attr:label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Copy public link",
   "kind": "attr:label",
   "count": 1,
@@ -4090,7 +3784,7 @@
  },
  {
   "en": "Country (for city lookup)",
-  "kind": "text",
+  "kind": "attr:label",
   "count": 1,
   "files": [
    "routes/places/+page.svelte"
@@ -4177,14 +3871,6 @@
   ]
  },
  {
-  "en": "Create one",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/login/+page.svelte"
-  ]
- },
- {
   "en": "Create public link",
   "kind": "text",
   "count": 1,
@@ -4209,19 +3895,11 @@
   ]
  },
  {
-  "en": "Created by",
+  "en": "Created account for",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Cruise / ferry name",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/BoatForm.svelte"
+   "routes/users/new/+page.svelte"
   ]
  },
  {
@@ -4262,14 +3940,6 @@
   "count": 1,
   "files": [
    "routes/about/+page.svelte"
-  ]
- },
- {
-  "en": "Custom",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -4337,22 +4007,6 @@
   ]
  },
  {
-  "en": "Date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
-  ]
- },
- {
-  "en": "Dates in your timezone show this trip as",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "Day note icon",
   "kind": "attr:aria-label",
   "count": 1,
@@ -4366,6 +4020,14 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Default (STARTTLS)",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/general/+page.svelte"
   ]
  },
  {
@@ -4473,8 +4135,16 @@
   ]
  },
  {
-  "en": "Delete expense",
+  "en": "Delete day note",
   "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Delete item",
+  "kind": "attr:title",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
@@ -4497,14 +4167,6 @@
   ]
  },
  {
-  "en": "Delete photo",
-  "kind": "attr:title",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
   "en": "Delete place",
   "kind": "attr:title",
   "count": 1,
@@ -4521,11 +4183,11 @@
   ]
  },
  {
-  "en": "Delete this benefit?",
-  "kind": "attr:message",
+  "en": "Delete template",
+  "kind": "text",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -4537,8 +4199,8 @@
   ]
  },
  {
-  "en": "Delete this day note?",
-  "kind": "text",
+  "en": "Delete this day note? This cannot be undone.",
+  "kind": "attr:message",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
@@ -4585,38 +4247,6 @@
   ]
  },
  {
-  "en": "Departure airport",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Departure date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Departure time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Deposit paid",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
   "en": "Descending",
   "kind": "text",
   "count": 1,
@@ -4625,19 +4255,11 @@
   ]
  },
  {
-  "en": "Destination",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
-  ]
- },
- {
-  "en": "Details",
+  "en": "Detach",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/audit-logs/[id]/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -4657,32 +4279,8 @@
   ]
  },
  {
-  "en": "DFW Airport parking",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
-  ]
- },
- {
-  "en": "Dinner reservation",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FoodForm.svelte"
-  ]
- },
- {
-  "en": "Directions title",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
-  ]
- },
- {
-  "en": "Disable Maps",
-  "kind": "text",
+  "en": "Disable maps? The city database and Earth texture are kept.",
+  "kind": "attr:message",
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
@@ -4705,6 +4303,14 @@
   ]
  },
  {
+  "en": "Disabled provider",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "disabled.",
   "kind": "text",
   "count": 1,
@@ -4721,11 +4327,11 @@
   ]
  },
  {
-  "en": "Dismiss",
-  "kind": "attr:aria-label",
+  "en": "Doctor",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/Toast.svelte"
+   "routes/database-maintenance/+page.svelte"
   ]
  },
  {
@@ -4745,14 +4351,6 @@
   ]
  },
  {
-  "en": "Documents (optional)",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte"
-  ]
- },
- {
   "en": "Documents expiring soon",
   "kind": "text",
   "count": 1,
@@ -4766,6 +4364,14 @@
   "count": 1,
   "files": [
    "routes/trips/merge/+page.svelte"
+  ]
+ },
+ {
+  "en": "Download",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -4785,83 +4391,11 @@
   ]
  },
  {
-  "en": "Dress code",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Drive to hotel",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
-  ]
- },
- {
   "en": "Driver",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Driver names",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Drop-off address",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RideshareForm.svelte"
-  ]
- },
- {
-  "en": "Drop-off date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Drop-off time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Drop-off timezone",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Due date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TodoForm.svelte"
-  ]
- },
- {
-  "en": "Due time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TodoForm.svelte"
   ]
  },
  {
@@ -4905,14 +4439,6 @@
   ]
  },
  {
-  "en": "e.g. Rental counter, hotel lobby",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
   "en": "e.g. work",
   "kind": "attr:placeholder",
   "count": 1,
@@ -4929,19 +4455,11 @@
   ]
  },
  {
-  "en": "Economy, business, etc.",
-  "kind": "attr:placeholder",
+  "en": "Edit category",
+  "kind": "attr:title",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Edit card",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -5017,22 +4535,6 @@
   ]
  },
  {
-  "en": "Edit trip",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Edit Trip",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "Edit user",
   "kind": "text",
   "count": 1,
@@ -5041,11 +4543,19 @@
   ]
  },
  {
-  "en": "Email configuration",
-  "kind": "attr:aria-label",
+  "en": "Eiffel Tower",
+  "kind": "attr:placeholder",
   "count": 1,
   "files": [
-   "lib/components/AdminEmailTabs.svelte"
+   "routes/places/+page.svelte"
+  ]
+ },
+ {
+  "en": "Email itinerary",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -5065,27 +4575,11 @@
   ]
  },
  {
-  "en": "Email settings",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "lib/components/EmailProcessingTabs.svelte"
-  ]
- },
- {
   "en": "Embedding model",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Emergency Contacts",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/contacts/+page.svelte"
   ]
  },
  {
@@ -5153,11 +4647,11 @@
   ]
  },
  {
-  "en": "End time",
-  "kind": "attr:label",
+  "en": "Ends at",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -5185,99 +4679,11 @@
   ]
  },
  {
-  "en": "Enter airline",
+  "en": "Enter confirmation",
   "kind": "attr:placeholder",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Enter car details",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter car type",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter drop-off location",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter event name",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Enter flight number",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
-  "en": "Enter mileage charges",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter note",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
-  ]
- },
- {
-  "en": "Enter note title",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
-  ]
- },
- {
-  "en": "Enter pickup location",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter rental agency",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Enter seats",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "lib/components/segments/BookedRow.svelte"
   ]
  },
  {
@@ -5305,14 +4711,6 @@
   ]
  },
  {
-  "en": "Enter venue",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
   "en": "Enter your email and we’ll send you a reset link.",
   "kind": "text",
   "count": 1,
@@ -5329,19 +4727,19 @@
   ]
  },
  {
-  "en": "environment variable — a different secret cannot decrypt your data.",
+  "en": "Entry requirements",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "environment variable to decrypt your data.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/boot-error/+page.svelte"
-  ]
- },
- {
-  "en": "Event name",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
   ]
  },
  {
@@ -5409,6 +4807,30 @@
   ]
  },
  {
+  "en": "Fare provider",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Fare watch segment",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Fare watches",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Fare-watch providers",
   "kind": "text",
   "count": 1,
@@ -5441,19 +4863,19 @@
   ]
  },
  {
+  "en": "Filename",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
   "en": "Files",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Fill in the details below.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/AddSegmentFormShell.svelte"
   ]
  },
  {
@@ -5467,6 +4889,14 @@
  {
   "en": "Filter by package name or license...",
   "kind": "attr:placeholder",
+  "count": 1,
+  "files": [
+   "routes/about/credits/+page.svelte"
+  ]
+ },
+ {
+  "en": "Filter NPM packages",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
    "routes/about/credits/+page.svelte"
@@ -5505,7 +4935,7 @@
   ]
  },
  {
-  "en": "Find on OpenStreetMap (optional prefill)",
+  "en": "Find on",
   "kind": "text",
   "count": 1,
   "files": [
@@ -5521,27 +4951,11 @@
   ]
  },
  {
-  "en": "Flight",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "Flight check-in lead (hours)",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/profile/+page.svelte"
-  ]
- },
- {
-  "en": "Flight number",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
   ]
  },
  {
@@ -5561,35 +4975,11 @@
   ]
  },
  {
-  "en": "Forgot password?",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/login/+page.svelte"
-  ]
- },
- {
   "en": "Format",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/import/+page.svelte"
-  ]
- },
- {
-  "en": "found",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/search/+page.svelte"
-  ]
- },
- {
-  "en": "Frequent flyer #",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
   ]
  },
  {
@@ -5609,14 +4999,6 @@
   ]
  },
  {
-  "en": "From",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
-  ]
- },
- {
   "en": "From booking details (not linked as trip people).",
   "kind": "text",
   "count": 1,
@@ -5626,18 +5008,10 @@
  },
  {
   "en": "From places (optional)",
-  "kind": "text",
+  "kind": "attr:label",
   "count": 1,
   "files": [
    "routes/trips/[id]/segments/new/poi/+page.svelte"
-  ]
- },
- {
-  "en": "Fully paid",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
   ]
  },
  {
@@ -5713,6 +5087,14 @@
   ]
  },
  {
+  "en": "Globe view",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "lib/components/TripMap.svelte"
+  ]
+ },
+ {
   "en": "Go to places",
   "kind": "text",
   "count": 1,
@@ -5737,11 +5119,11 @@
   ]
  },
  {
-  "en": "Grand Hotel",
-  "kind": "attr:titlePlaceholder",
+  "en": "GPX",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/HotelForm.svelte"
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -5761,19 +5143,43 @@
   ]
  },
  {
-  "en": "Harbor ferry",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/BoatForm.svelte"
-  ]
- },
- {
   "en": "Has this plan been booked?",
   "kind": "text",
   "count": 1,
   "files": [
    "lib/components/segments/BookedCheckbox.svelte"
+  ]
+ },
+ {
+  "en": "High",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
+  ]
+ },
+ {
+  "en": "Historical averages",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
+  ]
+ },
+ {
+  "en": "Home task",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Home tasks",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -5790,22 +5196,6 @@
   "count": 1,
   "files": [
    "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Hotel name",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/HotelForm.svelte"
-  ]
- },
- {
-  "en": "Hotel phone",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/HotelForm.svelte"
   ]
  },
  {
@@ -5929,19 +5319,19 @@
   ]
  },
  {
+  "en": "I understand this replaces prior demo records and the demo.traveler@example.com sample account, and leaves my real trips and other real user accounts intact.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/seed/+page.svelte"
+  ]
+ },
+ {
   "en": "I understand this will overwrite the current database and requires a restart.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/backup/+page.svelte"
-  ]
- },
- {
-  "en": "I understand this will remove existing trips, segments, cards, insurance, and loyalty data owned by other users.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/seed/+page.svelte"
   ]
  },
  {
@@ -6014,6 +5404,22 @@
   "count": 1,
   "files": [
    "routes/trips/import/+page.svelte"
+  ]
+ },
+ {
+  "en": "Important item name",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Important items",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6102,6 +5508,14 @@
   "count": 1,
   "files": [
    "routes/insurance/+page.svelte"
+  ]
+ },
+ {
+  "en": "Insurance policy",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6209,7 +5623,15 @@
   ]
  },
  {
-  "en": "Itinerary view",
+  "en": "Item",
+  "kind": "attr:placeholder",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Item companion",
   "kind": "attr:aria-label",
   "count": 1,
   "files": [
@@ -6217,19 +5639,19 @@
   ]
  },
  {
-  "en": "JFK",
-  "kind": "attr:placeholder",
+  "en": "Item notes",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "JFK → LHR",
-  "kind": "attr:placeholder",
+  "en": "Itinerary view",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6257,27 +5679,11 @@
   ]
  },
  {
-  "en": "JPEG, PNG, or WebP. Up to 50 photos per gallery.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
   "en": "JSON",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/import/+page.svelte"
-  ]
- },
- {
-  "en": "Keep",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6369,14 +5775,6 @@
   ]
  },
  {
-  "en": "LHR",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "License documents",
   "kind": "attr:aria-label",
   "count": 1,
@@ -6465,11 +5863,11 @@
   ]
  },
  {
-  "en": "Lot / garage",
-  "kind": "attr:label",
+  "en": "Low",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {
@@ -6486,14 +5884,6 @@
   "count": 1,
   "files": [
    "routes/profile/+page.svelte"
-  ]
- },
- {
-  "en": "Mail holds",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
   ]
  },
  {
@@ -6521,11 +5911,11 @@
   ]
  },
  {
-  "en": "Manually edit flight",
-  "kind": "attr:title",
+  "en": "Manage contacts",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6601,7 +5991,7 @@
   ]
  },
  {
-  "en": "Mark Places Visited",
+  "en": "Mark places visited",
   "kind": "text",
   "count": 1,
   "files": [
@@ -6641,27 +6031,59 @@
   ]
  },
  {
+  "en": "MCP Clients",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Medication",
+  "kind": "attr:placeholder",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Medication companion",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Medication name",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Medication notes",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Medications",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Meet at:",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/print/+page.svelte"
-  ]
- },
- {
-  "en": "Meet up title",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
-  ]
- },
- {
-  "en": "Meeting place",
-  "kind": "attr:locationLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
   ]
  },
  {
@@ -6697,11 +6119,11 @@
   ]
  },
  {
-  "en": "Mileage charges",
-  "kind": "attr:label",
+  "en": "min",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/places/+page.svelte"
   ]
  },
  {
@@ -6761,11 +6183,11 @@
   ]
  },
  {
-  "en": "Move earlier",
-  "kind": "attr:title",
+  "en": "More weather dates (",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/Gallery.svelte"
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {
@@ -6774,14 +6196,6 @@
   "count": 1,
   "files": [
    "routes/trips/merge/+page.svelte"
-  ]
- },
- {
-  "en": "Move later",
-  "kind": "attr:title",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
   ]
  },
  {
@@ -6801,14 +6215,6 @@
   ]
  },
  {
-  "en": "Names or group",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
-  ]
- },
- {
   "en": "Native artifact version and source git SHA.",
   "kind": "text",
   "count": 1,
@@ -6817,11 +6223,19 @@
   ]
  },
  {
-  "en": "Need an account?",
+  "en": "Near limit",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/login/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Needs re-authorization: Roamarr's OAuth scopes changed. Have the client re-run the consent flow to refresh its granted scopes, then tokens will work again.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/security/+page.svelte"
   ]
  },
  {
@@ -6857,22 +6271,6 @@
   ]
  },
  {
-  "en": "Next 30 days",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
-  "en": "Next photo",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
   "en": "No active sessions.",
   "kind": "text",
   "count": 1,
@@ -6905,14 +6303,6 @@
   ]
  },
  {
-  "en": "No benefits added yet.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "No card",
   "kind": "text",
   "count": 1,
@@ -6929,11 +6319,11 @@
   ]
  },
  {
-  "en": "No emergency contacts saved yet.",
+  "en": "No entry requirements yet.",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/profile/contacts/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -6977,14 +6367,6 @@
   ]
  },
  {
-  "en": "No files yet.",
-  "kind": "attr:emptyMessage",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
   "en": "No groups found.",
   "kind": "attr:emptyMessage",
   "count": 1,
@@ -6993,7 +6375,31 @@
   ]
  },
  {
+  "en": "No home tasks yet.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "No icon",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "No important items yet.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "No insurance policies attached to this trip.",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7041,19 +6447,19 @@
   ]
  },
  {
-  "en": "No mail holds yet.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
   "en": "No MCP clients connected yet.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/profile/security/+page.svelte"
+  ]
+ },
+ {
+  "en": "No medications yet.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -7089,6 +6495,14 @@
   ]
  },
  {
+  "en": "No packing items yet.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "No payments due soon.",
   "kind": "text",
   "count": 1,
@@ -7121,11 +6535,19 @@
   ]
  },
  {
-  "en": "No prep items yet.",
+  "en": "No plans yet",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "No processed emails yet.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_processing/+page.svelte"
   ]
  },
  {
@@ -7158,14 +6580,6 @@
   "count": 1,
   "files": [
    "routes/profile/reminders/+page.svelte"
-  ]
- },
- {
-  "en": "No saved places yet.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/places/+page.svelte"
   ]
  },
  {
@@ -7241,7 +6655,7 @@
   ]
  },
  {
-  "en": "not downloaded — use “Re-import textures”",
+  "en": "Not downloaded. Use “Re-import textures”.",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7262,22 +6676,6 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
-  "en": "Note",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
-  ]
- },
- {
-  "en": "Note title",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
   ]
  },
  {
@@ -7313,7 +6711,7 @@
   ]
  },
  {
-  "en": "npm packages -",
+  "en": "npm packages ·",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7350,6 +6748,14 @@
   "count": 1,
   "files": [
    "routes/places/+page.svelte"
+  ]
+ },
+ {
+  "en": "on",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/api-keys/+page.svelte"
   ]
  },
  {
@@ -7401,6 +6807,14 @@
   ]
  },
  {
+  "en": "Open on map",
+  "kind": "attr:title",
+  "count": 1,
+  "files": [
+   "routes/places/+page.svelte"
+  ]
+ },
+ {
   "en": "Open WebUI",
   "kind": "text",
   "count": 1,
@@ -7449,27 +6863,11 @@
   ]
  },
  {
-  "en": "Optional dress code",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
   "en": "Optional local MiniLM embeddings via ONNX Runtime. When enabled, Roamarr downloads",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Optional loyalty number",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
   ]
  },
  {
@@ -7505,7 +6903,23 @@
   ]
  },
  {
+  "en": "Over budget",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Overview",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Pack all",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7521,7 +6935,7 @@
   ]
  },
  {
-  "en": "Paid segments",
+  "en": "packed",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7529,11 +6943,27 @@
   ]
  },
  {
-  "en": "Parking location",
-  "kind": "attr:label",
+  "en": "Packing checklist",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Packing template",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Paid segments",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -7553,22 +6983,6 @@
   ]
  },
  {
-  "en": "Party size",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FoodForm.svelte"
-  ]
- },
- {
-  "en": "Passenger names",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "Passkeys require the ORIGIN environment variable to be set.",
   "kind": "text",
   "count": 1,
@@ -7577,7 +6991,7 @@
   ]
  },
  {
-  "en": "Passports, licenses, visas, and trusted-traveler cards. Expiry highlighted when within 30 days.",
+  "en": "Passports, licenses, visas, and trusted-traveler cards. Expiry highlighted",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7601,6 +7015,14 @@
   ]
  },
  {
+  "en": "Pause",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Payment cards and their travel benefits.",
   "kind": "text",
   "count": 1,
@@ -7609,35 +7031,11 @@
   ]
  },
  {
-  "en": "Payment due",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
-  "en": "Payment status",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
   "en": "Payments due soon",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/+page.svelte"
-  ]
- },
- {
-  "en": "PDFs or images (JPEG, PNG, WebP) such as QR codes and vouchers, max 10&nbsp;MB each.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
   ]
  },
  {
@@ -7650,6 +7048,14 @@
  },
  {
   "en": "People",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "People to reach if something goes wrong on this trip.",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7705,46 +7111,6 @@
   ]
  },
  {
-  "en": "Pick-up date",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Pick-up time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Pickup address",
-  "kind": "attr:locationPlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RideshareForm.svelte"
-  ]
- },
- {
-  "en": "Pier 33",
-  "kind": "attr:locationPlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/BoatForm.svelte"
-  ]
- },
- {
-  "en": "Place name",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/PoiForm.svelte"
-  ]
- },
- {
   "en": "Place search",
   "kind": "text",
   "count": 1,
@@ -7785,7 +7151,7 @@
   ]
  },
  {
-  "en": "Point-in-time archive of the MongrelDB database directory and attachments. The GeoNames city catalog is omitted (re-import under Database settings if needed). Maps under",
+  "en": "Point-in-time archive of the MongrelDB database directory and attachments. The GeoNames city catalog is omitted (re-import under Configuration → Maps if needed). Maps under",
   "kind": "text",
   "count": 1,
   "files": [
@@ -7806,14 +7172,6 @@
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Port / pier",
-  "kind": "attr:locationLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/BoatForm.svelte"
   ]
  },
  {
@@ -7841,35 +7199,11 @@
   ]
  },
  {
-  "en": "Prefilled from “",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/segments/new/poi/+page.svelte"
-  ]
- },
- {
   "en": "prefix are never pruned.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/backup/+page.svelte"
-  ]
- },
- {
-  "en": "Prep",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Preview",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/import/+page.svelte"
   ]
  },
  {
@@ -7889,14 +7223,6 @@
   ]
  },
  {
-  "en": "Previous photo",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
   "en": "Price (e.g. 12.50)",
   "kind": "attr:label",
   "count": 1,
@@ -7905,11 +7231,11 @@
   ]
  },
  {
-  "en": "Primary",
+  "en": "Private details and confirmation numbers are never included on public links.",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/profile/contacts/+page.svelte"
+   "routes/trips/[id]/share/+page.svelte"
   ]
  },
  {
@@ -7969,14 +7295,6 @@
   ]
  },
  {
-  "en": "Quoted",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
-  ]
- },
- {
   "en": "Rally point:",
   "kind": "text",
   "count": 1,
@@ -8009,14 +7327,6 @@
   ]
  },
  {
-  "en": "Read only",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "ready",
   "kind": "text",
   "count": 1,
@@ -8030,6 +7340,14 @@
   "count": 1,
   "files": [
    "routes/+page.svelte"
+  ]
+ },
+ {
+  "en": "Recent emails",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_processing/+page.svelte"
   ]
  },
  {
@@ -8062,14 +7380,6 @@
   "count": 1,
   "files": [
    "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Refunded",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
   ]
  },
  {
@@ -8193,27 +7503,19 @@
   ]
  },
  {
+  "en": "Remove poster",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Remove share",
   "kind": "attr:aria-label",
   "count": 1,
   "files": [
    "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
-  "en": "Remove the stored access token.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Remove the stored Google Places API key.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/general/+page.svelte"
   ]
  },
  {
@@ -8233,6 +7535,14 @@
   ]
  },
  {
+  "en": "Remove this processed email record?",
+  "kind": "attr:message",
+  "count": 1,
+  "files": [
+   "routes/profile/email_processing/+page.svelte"
+  ]
+ },
+ {
   "en": "Remove this share?",
   "kind": "attr:message",
   "count": 1,
@@ -8241,27 +7551,19 @@
   ]
  },
  {
-  "en": "Renewal date",
-  "kind": "text",
+  "en": "Remove this trip's poster image?",
+  "kind": "attr:message",
   "count": 1,
   "files": [
-   "lib/components/MailHoldsPanel.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "Rental agency",
-  "kind": "attr:label",
+  "en": "Remove trip poster image",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Rental info",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -8278,6 +7580,22 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Replaces prior demo records and the demo.traveler@example.com sample account with a small dataset: a tagged demo trip, a shared sample trip, a demo card, an insurance policy, and a loyalty program. Real trips on this account and other real user accounts stay intact.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/seed/+page.svelte"
+  ]
+ },
+ {
+  "en": "reported",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/database-maintenance/+page.svelte"
   ]
  },
  {
@@ -8313,6 +7631,30 @@
   ]
  },
  {
+  "en": "Requirement notes",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Requirement status",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Requirement type",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Requires your account password and a valid TOTP code or backup code.",
   "kind": "text",
   "count": 1,
@@ -8337,22 +7679,6 @@
   ]
  },
  {
-  "en": "Restaurant",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FoodForm.svelte"
-  ]
- },
- {
-  "en": "Restaurant address",
-  "kind": "attr:locationPlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FoodForm.svelte"
-  ]
- },
- {
   "en": "Restore backup",
   "kind": "text",
   "count": 1,
@@ -8369,11 +7695,27 @@
   ]
  },
  {
+  "en": "Restore pending",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
   "en": "Result",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/database-maintenance/+page.svelte"
+  ]
+ },
+ {
+  "en": "Resume",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -8385,11 +7727,11 @@
   ]
  },
  {
-  "en": "Revoke feed URL",
+  "en": "Retry",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/share/+page.svelte"
+   "lib/components/GlobeModal.svelte"
   ]
  },
  {
@@ -8441,6 +7783,22 @@
   ]
  },
  {
+  "en": "Revoke your calendar feed URL? Calendar apps using it will stop receiving updates.",
+  "kind": "attr:message",
+  "count": 1,
+  "files": [
+   "routes/profile/calendar/+page.svelte"
+  ]
+ },
+ {
+  "en": "Revoked",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/api-keys/+page.svelte"
+  ]
+ },
+ {
   "en": "Roamarr",
   "kind": "text",
   "count": 1,
@@ -8454,14 +7812,6 @@
   "count": 1,
   "files": [
    "routes/setup/+page.svelte"
-  ]
- },
- {
-  "en": "Roamarr keeps booking-specific fields here. Usually no changes are needed.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
   ]
  },
  {
@@ -8505,22 +7855,6 @@
   ]
  },
  {
-  "en": "Route",
-  "kind": "attr:locationLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
-  ]
- },
- {
-  "en": "Route label",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "row",
   "kind": "text",
   "count": 1,
@@ -8542,6 +7876,14 @@
   "count": 1,
   "files": [
    "routes/trips/import/+page.svelte"
+  ]
+ },
+ {
+  "en": "Run backup now",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -8593,22 +7935,6 @@
   ]
  },
  {
-  "en": "Same as pickup location",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RentalCarForm.svelte"
-  ]
- },
- {
-  "en": "Save a payment card and track its travel benefits.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/cards/new/+page.svelte"
-  ]
- },
- {
   "en": "Save a travel insurance policy and link it to a trip.",
   "kind": "text",
   "count": 1,
@@ -8625,6 +7951,14 @@
   ]
  },
  {
+  "en": "Save as template",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Save auto-backup settings",
   "kind": "text",
   "count": 1,
@@ -8633,19 +7967,19 @@
   ]
  },
  {
-  "en": "Save caption",
-  "kind": "attr:title",
-  "count": 1,
-  "files": [
-   "lib/components/Gallery.svelte"
-  ]
- },
- {
-  "en": "Save card",
+  "en": "Save balance",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/profile/loyalty/+page.svelte"
+  ]
+ },
+ {
+  "en": "Save checklist as template…",
+  "kind": "attr:placeholder",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -8670,14 +8004,6 @@
   "count": 1,
   "files": [
    "routes/groups/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Save hold",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
   ]
  },
  {
@@ -8865,19 +8191,19 @@
   ]
  },
  {
+  "en": "Search license text",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/about/licenses/+page.svelte"
+  ]
+ },
+ {
   "en": "Search Results",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/search/+page.svelte"
-  ]
- },
- {
-  "en": "Search table",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "lib/components/GridTable.svelte"
   ]
  },
  {
@@ -8889,27 +8215,27 @@
   ]
  },
  {
-  "en": "Seat / car",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
-  ]
- },
- {
-  "en": "Seats",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
-  ]
- },
- {
   "en": "Security-relevant events across the instance.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/audit-logs/+page.svelte"
+  ]
+ },
+ {
+  "en": "Segment",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Segment status",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -8921,24 +8247,24 @@
   ]
  },
  {
-  "en": "Select a segment to see its details.",
+  "en": "Select all places",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/places/import/+page.svelte"
+  ]
+ },
+ {
+  "en": "selected",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
+   "routes/trips/+page.svelte"
   ]
  },
  {
   "en": "Selected segment",
   "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Selected segment details",
-  "kind": "attr:aria-label",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
@@ -9025,6 +8351,14 @@
   ]
  },
  {
+  "en": "Serial:",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Server logs for the full stack trace.",
   "kind": "text",
   "count": 1,
@@ -9038,14 +8372,6 @@
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Service",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RideshareForm.svelte"
   ]
  },
  {
@@ -9078,14 +8404,6 @@
   "count": 1,
   "files": [
    "routes/reset-password/[token]/+page.svelte"
-  ]
- },
- {
-  "en": "Set the trip start and end to check which days a hold covers.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
   ]
  },
  {
@@ -9177,14 +8495,6 @@
   ]
  },
  {
-  "en": "Show confirmation numbers and details",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/share/+page.svelte"
-  ]
- },
- {
   "en": "Shown on the login page as \"Sign in with …\". Defaults to SSO.",
   "kind": "text",
   "count": 1,
@@ -9193,27 +8503,11 @@
   ]
  },
  {
-  "en": "Shuttle service",
-  "kind": "attr:titleLabel",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/ShuttleForm.svelte"
-  ]
- },
- {
   "en": "Sign in and accept",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/invite/[token]/+page.svelte"
-  ]
- },
- {
-  "en": "Sign in with",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/login/+page.svelte"
   ]
  },
  {
@@ -9254,6 +8548,14 @@
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Size",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -9377,11 +8679,19 @@
   ]
  },
  {
-  "en": "stale",
+  "en": "Staged at",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/+page.svelte"
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
+  "en": "Stale forecast",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {
@@ -9417,15 +8727,7 @@
   ]
  },
  {
-  "en": "Start time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
-  ]
- },
- {
-  "en": "Start typing to search your trips.",
+  "en": "Start typing to search your trips and places.",
   "kind": "attr:message",
   "count": 1,
   "files": [
@@ -9433,11 +8735,11 @@
   ]
  },
  {
-  "en": "Starting point",
-  "kind": "attr:placeholder",
+  "en": "Starts at",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -9457,6 +8759,14 @@
   ]
  },
  {
+  "en": "Status for",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Status is set by the scheduler. Edits never re-arm a fired reminder.",
   "kind": "text",
   "count": 1,
@@ -9473,11 +8783,19 @@
   ]
  },
  {
-  "en": "Stored data",
+  "en": "Stays linked to this",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/SegmentEditForm.svelte"
+   "routes/profile/reminders/[id]/edit/+page.svelte"
+  ]
+ },
+ {
+  "en": "Stored automatic backups",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
   ]
  },
  {
@@ -9518,6 +8836,22 @@
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Subject",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_processing/+page.svelte"
+  ]
+ },
+ {
+  "en": "Subscribe to all your trips with one calendar URL.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/calendar/+page.svelte"
   ]
  },
  {
@@ -9601,19 +8935,27 @@
   ]
  },
  {
-  "en": "Template",
-  "kind": "text",
+  "en": "Template name",
+  "kind": "attr:aria-label",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
-  "en": "Terminal garage, level 3",
-  "kind": "attr:placeholder",
+  "en": "Temporary password:",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/ParkingForm.svelte"
+   "routes/users/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Test parser",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_parsing/+page.svelte"
   ]
  },
  {
@@ -9665,11 +9007,35 @@
   ]
  },
  {
+  "en": "The restore will be applied on the next restart.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/backup/+page.svelte"
+  ]
+ },
+ {
+  "en": "The saved parser processed the sample email.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_parsing/+page.svelte"
+  ]
+ },
+ {
   "en": "The sender address used for outgoing email.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "The user must change this password on first sign-in.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/users/new/+page.svelte"
   ]
  },
  {
@@ -9737,14 +9103,6 @@
   ]
  },
  {
-  "en": "This replaces all non-admin sample data with a small demo dataset: trips, segments, cards, insurance, and loyalty programs. It is useful for first-time evaluation and screenshots.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/seed/+page.svelte"
-  ]
- },
- {
   "en": "This trip is deleted after its contents move.",
   "kind": "text",
   "count": 1,
@@ -9793,14 +9151,6 @@
   ]
  },
  {
-  "en": "Time",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/NoteForm.svelte"
-  ]
- },
- {
   "en": "Time format",
   "kind": "text",
   "count": 1,
@@ -9809,19 +9159,19 @@
   ]
  },
  {
-  "en": "to",
+  "en": "Timestamp",
   "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/MailHoldsPanel.svelte"
+   "routes/backup/+page.svelte"
   ]
  },
  {
-  "en": "To",
-  "kind": "attr:label",
+  "en": "Title",
+  "kind": "attr:placeholder",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -9830,14 +9180,6 @@
   "count": 1,
   "files": [
    "routes/+page.svelte"
-  ]
- },
- {
-  "en": "Todo item",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TodoForm.svelte"
   ]
  },
  {
@@ -9913,11 +9255,11 @@
   ]
  },
  {
-  "en": "Train",
-  "kind": "attr:titleLabel",
+  "en": "Tracker:",
+  "kind": "text",
   "count": 1,
   "files": [
-   "lib/components/segments/forms/TrainForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -9945,11 +9287,27 @@
   ]
  },
  {
+  "en": "Travel insurance",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Travel insurance providers, coverage, and linked trips.",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/insurance/+page.svelte"
+  ]
+ },
+ {
+  "en": "Traveler",
+  "kind": "attr:aria-label",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -9977,14 +9335,6 @@
   ]
  },
  {
-  "en": "Trip date range",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "Trip reminder",
   "kind": "text",
   "count": 1,
@@ -10001,27 +9351,11 @@
   ]
  },
  {
-  "en": "Trip weather",
-  "kind": "attr:aria-label",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "Trip, destination, or segment",
   "kind": "attr:placeholder",
   "count": 1,
   "files": [
    "routes/trips/+page.svelte"
-  ]
- },
- {
-  "en": "Turn-by-turn notes",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/DirectionsForm.svelte"
   ]
  },
  {
@@ -10041,24 +9375,8 @@
   ]
  },
  {
-  "en": "Two-factor verification — Roamarr",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/login/verify/+page.svelte"
-  ]
- },
- {
   "en": "Type a name or choose a user",
   "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "typical",
-  "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
@@ -10089,27 +9407,11 @@
   ]
  },
  {
-  "en": "Uber / Lyft",
-  "kind": "attr:titlePlaceholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/RideshareForm.svelte"
-  ]
- },
- {
   "en": "Unarchive",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/+page.svelte"
-  ]
- },
- {
-  "en": "Unassigned",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -10137,11 +9439,11 @@
   ]
  },
  {
-  "en": "unless you change it here.",
+  "en": "Unpack all",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/trips/[id]/edit/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -10161,11 +9463,11 @@
   ]
  },
  {
-  "en": "Update",
+  "en": "Update status",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -10214,14 +9516,6 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "URL",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/places/+page.svelte"
   ]
  },
  {
@@ -10289,27 +9583,11 @@
   ]
  },
  {
-  "en": "Using",
+  "en": "Vaccination",
   "kind": "text",
   "count": 1,
   "files": [
-   "routes/cards/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "USPS Hold Mail",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "lib/components/MailHoldsPanel.svelte"
-  ]
- },
- {
-  "en": "Venue",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/FlightForm.svelte"
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -10337,6 +9615,22 @@
   ]
  },
  {
+  "en": "View trip",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/profile/email_processing/+page.svelte"
+  ]
+ },
+ {
+  "en": "Visa",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Visits",
   "kind": "text",
   "count": 1,
@@ -10345,11 +9639,27 @@
   ]
  },
  {
-  "en": "Weather",
+  "en": "Watch",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
+  "en": "Weather",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
+  ]
+ },
+ {
+  "en": "Weather data is unavailable for these dates.",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {
@@ -10385,14 +9695,6 @@
   ]
  },
  {
-  "en": "Welcome back to your travel HQ.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/login/+page.svelte"
-  ]
- },
- {
   "en": "Welcome back,",
   "kind": "text",
   "count": 1,
@@ -10406,14 +9708,6 @@
   "count": 1,
   "files": [
    "routes/setup/+page.svelte"
-  ]
- },
- {
-  "en": "What needs to be done?",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/TodoForm.svelte"
   ]
  },
  {
@@ -10433,35 +9727,19 @@
   ]
  },
  {
-  "en": "Who",
-  "kind": "attr:label",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/MeetupForm.svelte"
-  ]
- },
- {
-  "en": "Who is attending?",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "lib/components/segments/forms/EventForm.svelte"
-  ]
- },
- {
-  "en": "Whole trip",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "will not",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/profile/reminders/[id]/edit/+page.svelte"
+  ]
+ },
+ {
+  "en": "Wind up to",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/TripWeather.svelte"
   ]
  },
  {

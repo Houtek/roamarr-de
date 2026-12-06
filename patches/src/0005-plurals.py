@@ -54,6 +54,9 @@ edits = {
         (eng('segmentList.length', 'segment'), "{pl(segmentList.length, 'Abschnitt', 'Abschnitte')}"),
         (eng('group.segments.length', 'segment'), "{pl(group.segments.length, 'Abschnitt', 'Abschnitte')}"),
         # upstream >= 0.60: the prep item count is a bare number on the tab badge (no noun)
+        # upstream >= 0.60: budget panels (twice) count expenses without an exchange rate
+        ("+" + eng('budget.unconvertedCount', 'unconverted foreign expense'),
+         "+{pl(budget.unconvertedCount, 'nicht umgerechnete Fremdwährungsausgabe', 'nicht umgerechnete Fremdwährungsausgaben')}"),
     ],
     'routes/trips/[id]/print/+page.svelte': [
         (eng('days', 'day'), "{pl(days, 'Tag', 'Tage')}"),

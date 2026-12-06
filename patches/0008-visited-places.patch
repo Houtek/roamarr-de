@@ -1,5 +1,5 @@
 diff --git a/src/routes/profile/visited/VisitedPlacePage.svelte b/src/routes/profile/visited/VisitedPlacePage.svelte
-index 525ffe7..7e7279d 100644
+index 525ffe7..add2827 100644
 --- a/src/routes/profile/visited/VisitedPlacePage.svelte
 +++ b/src/routes/profile/visited/VisitedPlacePage.svelte
 @@ -19,10 +19,11 @@
@@ -73,3 +73,16 @@ index 525ffe7..7e7279d 100644
  						<span class="ml-2 font-mono">{group.visited} / {group.total}</span>
  					</h2>
  					<div class="grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+@@ -365,10 +366,10 @@
+ 					</div>
+ 				</div>
+ 			{:else}
+-				<p class="text-sm text-muted">No {plural} match this filter.</p>
++				<p class="text-sm text-muted">Keine {plural} passen zu diesem Filter.</p>
+ 			{/each}
+ 		{:else if filteredStates.length === 0}
+-			<p class="text-sm text-muted">No {plural} match this filter.</p>
++			<p class="text-sm text-muted">Keine {plural} passen zu diesem Filter.</p>
+ 		{:else}
+ 			<div class="grid grid-cols-3 gap-1 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9">
+ 				{#each filteredStates as s (s.code)}

@@ -17,16 +17,11 @@ Every script asserts that each exact upstream snippet it rewrites is still prese
 | Patch | Generator |
 |---|---|
 | 0001 nav labels | none yet: the diff is small (import + 5 render sites + `src/lib/navDe.ts`); edit by hand |
-| 0002 scope descriptions | `0002-scope-descriptions.py src/lib/oauthScopes.ts` (takes the file path) |
+| 0002 scope descriptions | `0002-scope-descriptions.py lib/oauthScopes.ts` (takes the file path, relative to `src/`; `regen-patch.sh` can't pass it, run it by hand) |
 | 0003 derived labels | none yet: 3 one-line edits in `src/routes/trips/[id]/+page.svelte` |
-| 0004 grid pagination | `0004-grid-pagination.py` |
 | 0005 plurals | `0005-plurals.py` |
 | 0007 country names | `0007-country-names.py` |
 | 0008 visited places | `0008-visited-places.py` |
 | 0009 German dates | `0009-german-dates.py` |
 | 0010 grid status labels | `0010-grid-status-labels.py` |
 | 0012 enum labels | `0012-enum-labels.py` |
-| 0013 default title | `0013-default-title.py` |
-| 0014 notice contrast | none: CSS-only (`src/app.css`, 4 places) plus a new test file; edit by hand, or drop once upstream ships it |
-| 0015 theme scheme | none: CSS-only (`src/app.css`, 6 `light-dark()` values + 2 light blocks) plus a new test file; edit by hand, or drop once upstream ships it |
-| 0016 actions menu | none: one CSS rule in `src/app.css` plus a test; edit by hand, or drop once upstream ships it |

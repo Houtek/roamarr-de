@@ -254,7 +254,10 @@
   "Favorite": "Favorisieren",
   "Unarchive": "Archivierung aufheben",
   "Archive": "Archivieren",
-  "Mail hold": "Postlagerung"
+  "Mail hold": "Postlagerung",
+  "this segment": "Diesen Abschnitt",
+  "this template": "diese Vorlage",
+  "fare watch": "Preisüberwachung"
  },
  "routes/trips/[id]/fare-watch/+page.server.ts": {
   "Check failed": "Prüfung fehlgeschlagen"

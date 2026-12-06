@@ -81,7 +81,15 @@
   "Remove the GPX track from ${0}?": "GPX-Track von ${0} entfernen?",
   "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden.",
   "Delete link ${0}?": "Link ${0} löschen?",
-  "Delete category ${0}? Places in it are kept but unlinked.": "Kategorie ${0} löschen? Orte darin bleiben erhalten, werden aber nicht mehr verknüpft."
+  "Delete category ${0}? Places in it are kept but unlinked.": "Kategorie ${0} löschen? Orte darin bleiben erhalten, werden aber nicht mehr verknüpft.",
+  "Category color for ${0}": "Kategoriefarbe für ${0}",
+  "Category name for ${0}": "Kategoriename für ${0}",
+  "Delete category ${0}": "Kategorie ${0} löschen",
+  "Delete link ${0}": "Link ${0} löschen",
+  "Download GPX track for ${0}": "GPX-Track für ${0} herunterladen",
+  "Edit category ${0}": "Kategorie ${0} bearbeiten",
+  "Edit link ${0}": "Link ${0} bearbeiten",
+  "Remove GPX track for ${0}": "GPX-Track für ${0} entfernen"
  },
  "routes/places/import/+page.server.ts": {
   "Imports are limited to ${0} rows": "Importe sind auf ${0} Zeilen begrenzt"
@@ -110,7 +118,29 @@
   "today at ${0}": "heute um ${0}",
   "${0} itinerary plans": "Reiseplan für ${0}",
   "Optimize stop order for ${0}": "Reihenfolge der Stopps für ${0} optimieren",
-  "Open ${0} in Google Maps": "${0} in Google Maps öffnen"
+  "Open ${0} in Google Maps": "${0} in Google Maps öffnen",
+  "Attendance for ${0}": "Teilnahme von ${0}",
+  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete comment by ${0}": "Kommentar von ${0} löschen",
+  "Delete expense ${0}": "Ausgabe ${0} löschen",
+  "Delete expense ${0}? This cannot be undone.": "Ausgabe ${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete journal entry ${0}": "Tagebucheintrag ${0} löschen",
+  "Delete journal entry “${0}”?": "Tagebucheintrag „${0}“ löschen?",
+  "Delete link ${0}": "Link ${0} löschen",
+  "Delete packing template “${0}”? This cannot be undone.": "Packvorlage „${0}“ löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete receipt ${0}": "Beleg ${0} löschen",
+  "Delete receipt “${0}”? This cannot be undone.": "Beleg „${0}“ löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete template ${0}": "Vorlage ${0} löschen",
+  "Delete the ${0} budget? This cannot be undone.": "Budget für ${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete the ${0} requirement? This cannot be undone.": "Einreisebestimmung für ${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete the link “${0}”?": "Link „${0}“ löschen?",
+  "Delete this comment by ${0}?": "Diesen Kommentar von ${0} löschen?",
+  "Detach the ${0} policy from this trip? This cannot be undone.": "Police von ${0} von dieser Reise lösen? Das kann nicht rückgängig gemacht werden.",
+  "Detach ${0} policy": "Police von ${0} lösen",
+  "Edit link ${0}": "Link ${0} bearbeiten",
+  "Upload receipt for ${0}": "Beleg für ${0} hochladen",
+  "Delete this fare watch? This cannot be undone.": "Diese Preisüberwachung löschen? Das kann nicht rückgängig gemacht werden.",
+  "Delete ${0}": "${0} löschen"
  },
  "routes/trips/shared.ts": {
   "Copy of ${0}": "Kopie von ${0}"
@@ -120,5 +150,17 @@
  },
  "lib/server/tripMetaActions.ts": {
   "Itinerary emailed to ${0}.": "Reiseplan an ${0} gesendet."
+ },
+ "routes/profile/contacts/+page.svelte": {
+  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
+ },
+ "routes/search/+page.svelte": {
+  "No results found for \"${0}\".": "Keine Ergebnisse für „${0}“ gefunden."
+ },
+ "routes/trips/[id]/edit/+page.svelte": {
+  "Dates in your timezone show this trip as ${0}. The saved status stays ${1} unless you change it here.": "Nach den Daten in deiner Zeitzone ist diese Reise ${0}. Der gespeicherte Status bleibt ${1}, solange du ihn hier nicht änderst."
+ },
+ "routes/trips/[id]/segments/new/poi/+page.svelte": {
+  "Prefilled from “${0}”.": "Vorausgefüllt aus „${0}“."
  }
 }

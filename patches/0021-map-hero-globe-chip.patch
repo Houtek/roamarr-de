@@ -1,0 +1,15 @@
+diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
+index 0d2cc19..5097165 100644
+--- a/src/routes/trips/[id]/+page.svelte
++++ b/src/routes/trips/[id]/+page.svelte
+@@ -922,8 +922,9 @@
+ 		{#if data.nextCity && data.tileConfig}
+ 			<div class="trip-hero-map-layer">
+ 				<TripMap fill lat={data.nextCity.lat} lng={data.nextCity.lng} cityName={data.nextCity.cityName} tileUrls={data.tileConfig.tileUrls} attribution={data.tileConfig.attribution} tracks={gpxTracks} onExpand={() => (globeOpen = true)} />
++				<!-- Kit (roamarr-de): scrim inside the map layer, so the map controls stack above it -->
++				<div class="trip-hero-map-scrim"></div>
+ 			</div>
+-			<div class="trip-hero-map-scrim"></div>
+ 		{/if}
+ 		<div class="trip-hero-scrim"></div>
+ 

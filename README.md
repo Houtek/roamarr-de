@@ -39,6 +39,7 @@ Behaviour fixes from the v0.60.0 test-instance click-through (2026-12-07; all lo
 - `0018-timestamps-user-timezone.patch`: event timestamps (notifications, sessions, audit log, backups, reminder and import times) are shown in the user's profile time zone instead of UTC. Upstream bug: `formatDateTime` fell back to UTC when the caller passed no zone.
 - `0019-admin1-german-names.patch`: German names for the states of Germany and Austria and the cantons of Switzerland (GeoNames lists them in English: Bavaria, Vienna, Zurich), display only; state field label "Bundesland / Region". Other countries keep the GeoNames names.
 - `0020-map-hero-actions-button.patch`: the trip "Aktionen" button stays readable over the map header (its theme background was a transparent tint, dark-on-near-black over the map; hover invisible). Upstream bug.
+- `0021-map-hero-globe-chip.patch`: the "Globusansicht" chip, the GPX toggle and the map controls are no longer dimmed by the map header's dark overlay (the overlay moves into the map layer, under the controls; the map itself stays darkened). Upstream bug.
 
 `scripts/check-label-compares.mjs` (run by `build-de.sh` after the patches) fails the build when code compares a string literal that `de.script.json` / `de.expr.json` translate, in any file. Allowed exceptions are listed in the script with their reason.
 

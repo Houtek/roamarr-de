@@ -14,7 +14,7 @@ index 0000000..6a46608
 +	return `https://www.google.com/maps/dir/?${params}`;
 +}
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index e57169e..d4aadc9 100644
+index e57169e..83fa36f 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
 @@ -26,6 +26,8 @@
@@ -92,6 +92,15 @@ index e57169e..d4aadc9 100644
  	const selectedPlaceLines = $derived(
  		selectedSegment ? segmentPlaceLines(selectedSegment) : { place: null as string | null, address: null as string | null }
  	);
+@@ -843,7 +868,7 @@
+ 		const hotel = segment.type === 'hotel';
+ 		const flight = segment.type === 'flight';
+ 		const pickupDropoff = usesPickupDropoff(segment.type);
+-		if (local && segment.startAt) rows.push({ icon: 'calendar', label: hotel ? 'Check-in' : flight ? 'Departure' : pickupDropoff ? 'Pick-up' : 'Date & time', value: `${formatDate(local.toISODate()!)} · ${formatTime(segment.startAt, segment.startTz ?? 'UTC')}` });
++		if (local && segment.startAt) rows.push({ icon: 'calendar', label: hotel ? 'Check-in' : flight ? 'Departure' : pickupDropoff ? 'Pick-up' : 'Date & time', value: hideUntimedTime(segment) ? formatDate(local.toISODate()!) : `${formatDate(local.toISODate()!)} · ${formatTime(segment.startAt, segment.startTz ?? 'UTC')}` });
+ 		else rows.push({ icon: 'calendar', label: hotel ? 'Check-in' : flight ? 'Departure' : pickupDropoff ? 'Pick-up' : 'Date & time', value: 'Unscheduled' });
+ 		if ((hotel || flight || pickupDropoff) && segment.endAt) {
+ 			const endTz = segment.endTz ?? segment.startTz ?? 'UTC';
 @@ -856,7 +881,7 @@
  		if (duration) rows.push({ icon: 'reminder', label: 'Duration', value: duration });
  		if (segment.confirmationNumber) rows.push({ icon: 'document', label: 'Booking ref', value: segment.confirmationNumber });

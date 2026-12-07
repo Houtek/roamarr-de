@@ -73,6 +73,9 @@ edits = {P: [
     # 3: time column
     ("<div class=\"trip-modern-time-main\">{formatTime(s.startAt, s.startTz ?? 'UTC')}</div>",
      "<div class=\"trip-modern-time-main\">{hideUntimedTime(s) ? '' : formatTime(s.startAt, s.startTz ?? 'UTC')}</div>"),
+    # 3: details tab date row: date only for an untimed note/to-do (user report 2026-12-07: showed "· 00:00")
+    ("value: `${formatDate(local.toISODate()!)} · ${formatTime(segment.startAt, segment.startTz ?? 'UTC')}` });",
+     "value: hideUntimedTime(segment) ? formatDate(local.toISODate()!) : `${formatDate(local.toISODate()!)} · ${formatTime(segment.startAt, segment.startTz ?? 'UTC')}` });"),
     # 4: check-out / drop-off on the timeline row
     ("\t\tif (card) items.push({ icon: 'card', value: `${card.nickname}${card.last4 ? ` ····${card.last4}` : ''}` });\n\t\treturn items;",
      "\t\tif (card) items.push({ icon: 'card', value: `${card.nickname}${card.last4 ? ` ····${card.last4}` : ''}` });\n"

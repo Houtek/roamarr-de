@@ -800,7 +800,7 @@
  "Subscribe to this trip from a calendar app using a private feed URL.": "Abonniere diese Reise über eine private Feed-URL in einer Kalender-App.",
  "Summer in Lisbon": "Sommer in Lissabon",
  "System check": "Systemprüfung",
- "System-managed link (from a": "Systemverwaltete Verknüpfung (von einem",
+ "System-managed link (from a": "Systemverwaltete Verknüpfung (Quelle:",
  "table(s) listed under issues (of": "Tabelle(n) unter Problemen aufgeführt (von",
  "table(s) with issues of": "Tabelle(n) mit Problemen von",
  "tables and no integrity issues.": "Tabellen und keine Integritätsprobleme.",
@@ -1065,7 +1065,7 @@
  "Start typing to search your trips and places.": "Tippe, um deine Reisen und Orte zu durchsuchen.",
  "Starts at": "Beginnt um",
  "Status for": "Status für",
- "Stays linked to this": "Bleibt verknüpft mit diesem",
+ "Stays linked to this": "Verknüpft mit:",
  "Stored automatic backups": "Gespeicherte automatische Backups",
  "Subject": "Betreff",
  "Template name": "Name der Vorlage",
@@ -1091,5 +1091,6 @@
  "packed": "gepackt",
  "selected": "ausgewählt",
  "Point-in-time archive of the MongrelDB database directory and attachments. The GeoNames city catalog is omitted (re-import under Configuration → Maps if needed). Maps under": "Zeitpunktgenaues Archiv des MongrelDB-Datenbankverzeichnisses und der Anhänge. Der GeoNames-Städtekatalog ist nicht enthalten (bei Bedarf unter Konfiguration → Karten neu importieren). Karten unter",
- "routes/trips/[id]/+page.svelte::Duplicate": "Duplizieren"
+ "routes/trips/[id]/+page.svelte::Duplicate": "Duplizieren",
+ "Plan route in Google Maps": "Route in Google Maps planen"
 }

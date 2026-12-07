@@ -1,0 +1,111 @@
+diff --git a/src/lib/components/segments/SegmentEditForm.svelte b/src/lib/components/segments/SegmentEditForm.svelte
+index 0932304..81c4a80 100644
+--- a/src/lib/components/segments/SegmentEditForm.svelte
++++ b/src/lib/components/segments/SegmentEditForm.svelte
+@@ -52,7 +52,8 @@
+ 		errors = {},
+ 		cards = [],
+ 		documents = [],
+-		onCancel
++		onCancel,
++		onSaved
+ 	}: {
+ 		segment: SegmentEdit;
+ 		tripId: number;
+@@ -60,6 +61,7 @@
+ 		cards?: { id: number; nickname: string; network: string; last4: string | null }[];
+ 		documents?: SegmentDocument[];
+ 		onCancel: () => void;
++		onSaved?: () => void;
+ 	} = $props();
+ 
+ 	const fid = (k: string) => `${k}-${s.id ?? ''}`;
+@@ -71,17 +73,56 @@
+ 	let admin1Code = $derived(s.admin1Code ?? '');
+ 	let isDirty = $state(false);
+ 	let submitting = $state(false);
++
++	// kit: stored detail keys that get real fields (merged into detailsJson at submit)
++	function detailValue(key: string): string {
++		try {
++			const parsed = JSON.parse(s.detailsJson ?? '');
++			const value = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed[key] : undefined;
++			return typeof value === 'string' ? value : '';
++		} catch {
++			return '';
++		}
++	}
++
++	function mergeDetailFields(formData: FormData, formElement: HTMLFormElement) {
++		const fields = formElement.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-detail-key]');
++		if (!fields.length) return;
++		let details: Record<string, unknown> = {};
++		const raw = String(formData.get('detailsJson') ?? '').trim();
++		if (raw) {
++			try {
++				const parsed = JSON.parse(raw);
++				if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
++				details = parsed;
++			} catch {
++				return; // invalid JSON: leave it to the server's validation message
++			}
++		}
++		for (const field of fields) {
++			const key = field.dataset.detailKey!;
++			const value = field.value.trim();
++			if (value) details[key] = value;
++			else delete details[key];
++		}
++		formData.set('detailsJson', Object.keys(details).length ? JSON.stringify(details) : '');
++	}
+ </script>
+ 
+ <form
+ 	method="POST"
+ 	action={`/trips/${tripId}/segments?/update`}
+ 	class="trip-timeline-card grid gap-4 sm:grid-cols-2"
+-	use:enhance={() => {
++	use:enhance={({ formData, formElement }) => {
+ 		submitting = true;
+-		return async ({ update }) => {
++		mergeDetailFields(formData, formElement);
++		return async ({ update, result }) => {
+ 			await update();
+ 			submitting = false;
++			if (result.type === 'redirect' || result.type === 'success') {
++				isDirty = false;
++				onSaved?.();
++			}
+ 		};
+ 	}}
+ 	aria-busy={submitting}
+@@ -133,6 +174,7 @@
+ 		{errors}
+ 	/>
+ 	<TextField name="venue" id={fid('venue')} label={hotel ? m.hotel_address_label() : m.plan_location_label()} value={s.venue ?? ''} class="sm:col-span-2" {errors} />
++	{#if s.type === 'directions'}<TextField name="" id={fid('detail-from')} label={m.directions_from_label()} value={detailValue('from')} data-detail-key="from" class="sm:col-span-2" />{/if}
+ 	<TextField
+ 		name="location"
+ 		id={fid('location')}
+@@ -197,6 +239,8 @@
+ 			</div>
+ 		</details>
+ 	{/if}
++	{#if hotel}<TextField name="" id={fid('detail-phone')} label={m.hotel_phone_label()} value={detailValue('phone')} data-detail-key="phone" class="sm:col-span-2" />{/if}
++	<TextAreaField name="" id={fid('detail-notes')} label={m.plan_notes_label()} value={detailValue('notes')} rows={3} data-detail-key="notes" class="sm:col-span-2" />
+ 	<details class="subpanel sm:col-span-2" open={Boolean(errors.detailsJson)}>
+ 		<summary class="cursor-pointer font-semibold">{m.segment_edit_more_details_section()}</summary>
+ 		<TextAreaField
+diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
+index 022d295..92b6988 100644
+--- a/src/routes/trips/[id]/+page.svelte
++++ b/src/routes/trips/[id]/+page.svelte
+@@ -1047,7 +1047,7 @@
+ 										{@const metaItems = segmentMetaItems(s)}
+ 										{#if isEditor && editingId === s.id}
+ 											{@const editDocs = s.id != null ? (data.documentsBySegment?.get(s.id) ?? (data.tripDocuments ?? []).filter((d) => d.segmentId === s.id)) : []}
+-											<SegmentEditForm segment={s} tripId={trip.id} errors={form?.errors ?? {}} cards={data.cards ?? []} documents={editDocs} onCancel={() => (editingId = null)} />
++											<SegmentEditForm segment={s} tripId={trip.id} errors={form?.errors ?? {}} cards={data.cards ?? []} documents={editDocs} onCancel={() => (editingId = null)} onSaved={() => (editingId = null)} />
+ 										{:else}
+ 											<button type="button" class="trip-modern-segment {segmentTypeClass(s.type)} {selectedSegment?.id != null && selectedSegment.id === s.id ? 'trip-modern-segment-active' : ''} {draggingSegmentId === s.id ? 'trip-modern-segment-dragging' : ''}" onclick={(e) => handleSegmentCardClick(s, e)} onkeydown={(e) => handleSegmentKeydown(s, e)} draggable={isEditor && s.id != null} ondragstart={(e) => s.id != null && startSegmentDrag(s.id, group.key, e)} ondragend={endSegmentDrag}>
+ 												<div class="trip-modern-time">

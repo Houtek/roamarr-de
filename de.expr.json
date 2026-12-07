@@ -205,8 +205,8 @@
   "Flight check-in": "Flug-Check-in",
   "Document expiry": "Ablauf eines Dokuments",
   "Custom": "Benutzerdefiniert",
-  "segment": "diesem Abschnitt",
-  "mail hold": "dieser Postlagerung"
+  "segment": "Abschnitt",
+  "mail hold": "Postlagerung"
  },
  "routes/profile/security/+page.server.ts": {
   "Password update failed": "Passwort konnte nicht aktualisiert werden",

@@ -16,6 +16,8 @@ for p in "$kit"/patches/*.patch; do
 	git -C "$up" apply --verbose "$p"
 done
 node "$kit/scripts/check-nav.mjs" "$up"
+# 2b. no code comparison against a literal the script tables translate (patched tree, before the tables)
+node "$kit/scripts/check-label-compares.mjs" "$up/src" "$kit"
 node "$kit/scripts/apply.mjs" "$up/src" "$kit/de.json"
 # 4. reviewed display-only string literals in script code (atomic: all or nothing)
 if [ -f "$kit/de.script.json" ]; then

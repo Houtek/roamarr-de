@@ -1,0 +1,103 @@
+diff --git a/src/lib/components/segments/DateTimeRangeFields.svelte b/src/lib/components/segments/DateTimeRangeFields.svelte
+index ca1c89e..ba7590b 100644
+--- a/src/lib/components/segments/DateTimeRangeFields.svelte
++++ b/src/lib/components/segments/DateTimeRangeFields.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
+ 	import { getContext } from 'svelte';
+ 	import TimezoneSelect from '$lib/components/TimezoneSelect.svelte';
++	import { followStartDate } from '$lib/dateFollowDe';
+ 	import { m } from '$lib/paraglide/messages';
+ 	import { SEGMENT_CITY_DEFAULTS_KEY, type SegmentCityDefaults } from './segmentCityDefaults';
+ 
+@@ -65,6 +66,7 @@
+ 			id="{idPrefix}-endDate"
+ 			name="endDate"
+ 			type="date"
++			use:followStartDate={{ prefill: true }}
+ 			class="input {errors.endDate || errors.endAt ? 'input-error' : ''}"
+ 			required={requireEnd}
+ 		/>
+diff --git a/src/lib/dateFollowDe.ts b/src/lib/dateFollowDe.ts
+new file mode 100644
+index 0000000..b4d3073
+--- /dev/null
++++ b/src/lib/dateFollowDe.ts
+@@ -0,0 +1,25 @@
++/**
++ * Kit (roamarr-de): keep an end-date input in step with its start date.
++ * - `min` of the end date = the start date (the picker opens there; earlier dates are refused).
++ * - When the start date changes and the end date is empty or earlier, the end date becomes the start date.
++ * - `prefill`: also fill an empty end date on mount (segment forms).
++ * Put it on the end-date <input>, or on a <form> holding inputs named startDate and endDate.
++ */
++export function followStartDate(node: HTMLElement, opts: { prefill?: boolean } = {}) {
++	const form = node instanceof HTMLFormElement ? node : (node as HTMLInputElement).form;
++	const end = node instanceof HTMLInputElement ? node : form?.querySelector<HTMLInputElement>('input[name="endDate"]');
++	const start = form?.querySelector<HTMLInputElement>('input[name="startDate"]');
++	if (!start || !end) return {};
++	const sync = (fill: boolean) => {
++		end.min = start.value;
++		if (fill && start.value && (!end.value || end.value < start.value)) end.value = start.value;
++	};
++	sync(Boolean(opts.prefill));
++	const onChange = () => sync(true);
++	start.addEventListener('change', onChange);
++	return {
++		destroy() {
++			start.removeEventListener('change', onChange);
++		}
++	};
++}
+diff --git a/src/lib/server/segmentAdd.ts b/src/lib/server/segmentAdd.ts
+index 413258c..48694bd 100644
+--- a/src/lib/server/segmentAdd.ts
++++ b/src/lib/server/segmentAdd.ts
+@@ -34,6 +34,9 @@ function readEndAt(v: Validator, f: FormData): string | undefined {
+ 	const endTimeRaw = f.get('endTime');
+ 	const endTime = typeof endTimeRaw === 'string' ? endTimeRaw.trim() : '';
+ 	if (!endDate) return undefined;
++	// kit: the form pre-fills the end date with the start date; same day without an end time = no end
++	const startDateRaw = f.get('startDate');
++	if (!endTime && typeof startDateRaw === 'string' && startDateRaw.trim() === endDate) return undefined;
+ 	return v.dateTime(combineDateTime(endDate, endTime), 'endAt');
+ }
+ 
+diff --git a/src/routes/trips/[id]/edit/+page.svelte b/src/routes/trips/[id]/edit/+page.svelte
+index a3dd421..f528a98 100644
+--- a/src/routes/trips/[id]/edit/+page.svelte
++++ b/src/routes/trips/[id]/edit/+page.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { followStartDate } from '$lib/dateFollowDe';
+ 	import { goto } from '$app/navigation';
+ 	import { enhance } from '$app/forms';
+ 	import CancelButton from '$lib/components/CancelButton.svelte';
+@@ -51,7 +52,7 @@
+ </header>
+ 
+ <section class="card mt-6 p-5 sm:p-6">
+-	<form method="POST" action="?/save" class="grid gap-4 sm:grid-cols-2" use:enhance={() => { submitting = true; return async ({ update }) => { await update(); submitting = false; }; }} aria-busy={submitting} oninput={() => (isDirty = true)}>
++	<form method="POST" action="?/save" class="grid gap-4 sm:grid-cols-2" use:followStartDate use:enhance={() => { submitting = true; return async ({ update }) => { await update(); submitting = false; }; }} aria-busy={submitting} oninput={() => (isDirty = true)}>
+ 		{#if form?.error}<p class="notice notice-error sm:col-span-2" role="alert">{form.error}</p>{/if}
+ 
+ 		<TextField name="name" label="Trip name" value={data.trip.name} required disabled={submitting} errors={form?.errors ?? {}} />
+diff --git a/src/routes/trips/new/+page.svelte b/src/routes/trips/new/+page.svelte
+index 45db895..20d5456 100644
+--- a/src/routes/trips/new/+page.svelte
++++ b/src/routes/trips/new/+page.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++	import { followStartDate } from '$lib/dateFollowDe';
+ 	import { goto } from '$app/navigation';
+ 	import { enhance } from '$app/forms';
+ 	import { COUNTRIES } from '$lib/countries';
+@@ -70,7 +71,7 @@
+ </header>
+ 
+ <section class="card mt-6 p-5 sm:p-6">
+-	<form method="POST" class="grid gap-4 sm:grid-cols-2" use:enhance={() => { submitting = true; return async ({ update }) => { await update(); submitting = false; }; }} aria-busy={submitting} oninput={() => (isDirty = true)}>
++	<form method="POST" class="grid gap-4 sm:grid-cols-2" use:followStartDate use:enhance={() => { submitting = true; return async ({ update }) => { await update(); submitting = false; }; }} aria-busy={submitting} oninput={() => (isDirty = true)}>
+ 		{#if form?.error}<p class="notice notice-error sm:col-span-2" role="alert">{form.error}</p>{/if}
+ 
+ 		{#if data.tripTemplates.length}

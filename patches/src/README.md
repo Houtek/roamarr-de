@@ -26,3 +26,7 @@ Every script asserts that each exact upstream snippet it rewrites is still prese
 | 0010 grid status labels | `0010-grid-status-labels.py` |
 | 0012 enum labels | `0012-enum-labels.py` |
 | 0013 label keys + display fixes | `0013-label-keys-and-display.py` |
+| 0014 date defaults | `0014-date-defaults.py` |
+| 0015 trip page display | `0015-trip-page-display.py` |
+| 0016 segment edit form | `0016-segment-edit-form.py` |
+| 0017 fresh-install defaults | `0017-fresh-install-defaults.py` |

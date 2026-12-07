@@ -28,6 +28,17 @@ Patches form a **series**: each one is generated on top of the previous ones, so
 
 - `0012-enum-labels.patch`: stored enum keys that upstream prints raw and styles with CSS `capitalize` (`lodging`, `adult`, `private`, `not_going` …): budget/expense categories, traveller categories, visibility badges, document types, attendee and reminder status (mail-hold status is Paraglide since upstream v0.60). A `deEnum(kind, key)` lookup renders German; keys stay unchanged. The patch also drops `capitalize` from every element that renders `deEnum()`: the German names are already cased, and `capitalize` would upper-case each word and the letter after a gender star ("Erwachsene*R"); the generator asserts none is left.
 
+- `0013-label-keys-and-display.patch`: comparisons that must survive translation (the segment notes row was matched by its label `'Notes'`, which the kit translates, so notes never rendered Markdown; the payment-card row likewise), missing detail labels, view switcher names, small display fixes.
+
+Behaviour fixes from the v0.60.0 test-instance click-through (2026-12-07; all locales, upstream candidates):
+
+- `0014-date-defaults.patch`: the end date follows the start date (`src/lib/dateFollowDe.ts`); a same-day end date without an end time means no end.
+- `0015-trip-page-display.patch`: no payment badge on cost-free segment types, the booked checkbox counts as confirmed, notes/to-dos without place or time, hotel check-out / rental drop-off on the timeline row, Google Maps route link for drives.
+- `0016-segment-edit-form.patch`: the inline edit form closes after saving; phone, from and notes as real fields.
+- `0017-fresh-install-defaults.patch`: new instances start with EUR and German date formats, and switch maps on after setup (same steps as the admin button, in the background, with an admin notification either way).
+
+`scripts/check-label-compares.mjs` (run by `build-de.sh` after the patches) fails the build when code compares a string literal that `de.script.json` / `de.expr.json` translate, in any file. Allowed exceptions are listed in the script with their reason.
+
 Retired at the v0.60.0 rebase (2026-12-06): `0004` grid footer (upstream localizes it via Paraglide `m.grid_table_*`) and the behaviour fixes `0013`-`0016` (default/per-page titles, notice contrast, theme scheme, actions menu), which upstream merged as visorcraft/Roamarr#13-#19.
 
 ## Paraglide messages (`messages.de.json`)

@@ -4,8 +4,8 @@ Run inside src/ with 0001-0014 applied. Every anchor must occur exactly once, or
 Display only: no stored data changes.
 
 1. Payment badge: every segment is stored with payment status `quoted` (DB default), so drives, notes, to-dos
-   and meetups all showed "quote received". No badge for those types (timeline side badge and the selected-
-   segment header). Hotel/flight/POI/food etc. keep it (user decision 2026-12-07: POI and food can cost money).
+   and meetups all showed "quote received". No badge for those types (timeline side badge, the selected-
+   segment header and the Payment row of its details tab; user report 2026-12-07). Hotel/flight/POI/food etc. keep it (user decision 2026-12-07: POI and food can cost money).
 2. The add forms' "Has this plan been booked?" checkbox stores details.booked, which nothing read: the badge
    now treats it like a confirmation number ("Confirmed").
 3. Notes and to-dos: no "Location not set" line when no place was given, and no 00:00 when no time was
@@ -57,6 +57,8 @@ edits = {P: [
      "\t\treturn segmentBooked(segment) ? 'badge-slate' : paymentStatusBadgeClass(segment.paymentStatus);"),
     ("{#if selectedSegment.paymentStatus}<span class=\"badge badge-compact {paymentStatusBadgeClass(selectedSegment.paymentStatus)}\">",
      "{#if selectedSegment.paymentStatus && !NO_PAYMENT_BADGE_TYPES.has(selectedSegment.type)}<span class=\"badge badge-compact {paymentStatusBadgeClass(selectedSegment.paymentStatus)}\">"),
+    ("\t\tif (segment.paymentStatus) rows.push({ icon: 'budget', label: 'Payment',",
+     "\t\tif (segment.paymentStatus && !NO_PAYMENT_BADGE_TYPES.has(segment.type)) rows.push({ icon: 'budget', label: 'Payment',"),
     # 3: location line for notes/to-dos
     ("\t\tconst { place, address } = segmentPlaceLines(segment);\n\t\tif (place && address) return `${place} · ${address}`;",
      "\t\tconst { place, address } = segmentPlaceLines(segment);\n"

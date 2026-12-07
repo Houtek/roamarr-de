@@ -97,7 +97,7 @@ index 0932304..81c4a80 100644
  		<summary class="cursor-pointer font-semibold">{m.segment_edit_more_details_section()}</summary>
  		<TextAreaField
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index 022d295..92b6988 100644
+index d4aadc9..52f8c04 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
 @@ -1047,7 +1047,7 @@

@@ -14,7 +14,7 @@ index 0000000..6a46608
 +	return `https://www.google.com/maps/dir/?${params}`;
 +}
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index e57169e..022d295 100644
+index e57169e..d4aadc9 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
 @@ -26,6 +26,8 @@
@@ -92,6 +92,15 @@ index e57169e..022d295 100644
  	const selectedPlaceLines = $derived(
  		selectedSegment ? segmentPlaceLines(selectedSegment) : { place: null as string | null, address: null as string | null }
  	);
+@@ -856,7 +881,7 @@
+ 		if (duration) rows.push({ icon: 'reminder', label: 'Duration', value: duration });
+ 		if (segment.confirmationNumber) rows.push({ icon: 'document', label: 'Booking ref', value: segment.confirmationNumber });
+ 		if (segment.meetingPoint) rows.push({ icon: 'location', label: 'Meeting point', value: segment.meetingPoint });
+-		if (segment.paymentStatus) rows.push({ icon: 'budget', label: 'Payment', value: paymentStatusLabel(segment.paymentStatus) ?? segment.paymentStatus });
++		if (segment.paymentStatus && !NO_PAYMENT_BADGE_TYPES.has(segment.type)) rows.push({ icon: 'budget', label: 'Payment', value: paymentStatusLabel(segment.paymentStatus) ?? segment.paymentStatus });
+ 		const card = segment.cardId ? cardMap.get(segment.cardId) : null;
+ 		if (card) rows.push({ icon: 'card', label: 'Payment card', value: `${card.nickname}${card.last4 ? ` ····${card.last4}` : ''}` });
+ 		return rows;
 @@ -1027,7 +1052,7 @@
  											<button type="button" class="trip-modern-segment {segmentTypeClass(s.type)} {selectedSegment?.id != null && selectedSegment.id === s.id ? 'trip-modern-segment-active' : ''} {draggingSegmentId === s.id ? 'trip-modern-segment-dragging' : ''}" onclick={(e) => handleSegmentCardClick(s, e)} onkeydown={(e) => handleSegmentKeydown(s, e)} draggable={isEditor && s.id != null} ondragstart={(e) => s.id != null && startSegmentDrag(s.id, group.key, e)} ondragend={endSegmentDrag}>
  												<div class="trip-modern-time">

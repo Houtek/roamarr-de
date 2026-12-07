@@ -16,6 +16,7 @@ migration adds, and changing them would touch the migrations.
    configured): success; cities ok but globe texture failed (maps stay on, the texture is optional; the message names
    the retry button); or cities failed (maps stay off). The reason includes the network cause, not only "fetch failed".
    User requirement 2026-12-07: no silent failure. Skipped under vitest (no downloads in the test suite).
+3. Globe texture URL: NASA's old image host is gone; same file from assets.science.nasa.gov (see the edit).
 """
 import sys
 
@@ -89,6 +90,14 @@ edits = {
     'lib/server/repositories/settingsRepo.ts': [
         ("\tdefault_currency: 'USD',\n\tdefault_date_format: 'yyyy-MM-dd',\n\tdefault_datetime_format: 'yyyy-MM-dd h:mm a',\n",
          "\tdefault_currency: 'EUR',\n\tdefault_date_format: 'dd.MM.yyyy',\n\tdefault_datetime_format: 'dd.MM.yyyy HH:mm',\n"),
+    ],
+    'lib/server/mapsAssets.ts': [
+        # 3. NASA moved Earth Observatory's image archive: eoimages.gsfc.nasa.gov times out (A and AAAA, from
+        #    dockerhost, container and workstation, since at least 2026-11-16), visibleearth.nasa.gov record 73909
+        #    redirects to science.nasa.gov, which serves the SAME file (same name, 5400x2700, 2,566,770 bytes) from
+        #    assets.science.nasa.gov. Verified 2026-12-07 from the roamarr-test container: HTTP 200, JPEG magic ok.
+        ("\t'https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg';\n",
+         "\t'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg';\n"),
     ],
     'routes/setup/+page.server.ts': [
         # 1b. The initial DB migration (mongrelMigrations/0001_initial.ts) creates the settings row on the very

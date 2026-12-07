@@ -106,7 +106,7 @@
   "Test notification sent.": "Testbenachrichtigung gesendet.",
   "Settings saved.": "Einstellungen gespeichert.",
   "Maps disabled. Downloaded data was kept; re-enable to re-check and resume.": "Karten deaktiviert. Die heruntergeladenen Daten bleiben erhalten; beim erneuten Aktivieren wird geprüft und fortgesetzt.",
-  "Earth texture re-imported.": "Erdtextur neu importiert."
+  "Earth texture re-imported.": "Erdtextur erneut importiert."
  },
  "routes/general/+page.svelte": {
   "No error.": "Kein Fehler."

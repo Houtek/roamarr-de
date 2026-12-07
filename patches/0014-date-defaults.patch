@@ -49,6 +49,32 @@ index 0000000..b4d3073
 +		}
 +	};
 +}
+diff --git a/src/lib/pickerInput.ts b/src/lib/pickerInput.ts
+index 19bddcc..5c02c7f 100644
+--- a/src/lib/pickerInput.ts
++++ b/src/lib/pickerInput.ts
+@@ -1,4 +1,7 @@
+ const PICKER_TYPES = new Set(['date', 'datetime-local', 'time']);
++// kit: Firefox's own calendar icon (right edge of date fields) opens the picker natively
++const FIREFOX_ICON_ZONE_PX = 40;
++const isFirefox = () => typeof navigator !== 'undefined' && navigator.userAgent.includes('Firefox');
+ 
+ export function installPickerInputs(root: Document | HTMLElement = document) {
+ 	const handler = (event: Event) => {
+@@ -6,6 +9,13 @@ export function installPickerInputs(root: Document | HTMLElement = document) {
+ 		if (!(target instanceof HTMLInputElement)) return;
+ 		if (!PICKER_TYPES.has(target.type)) return;
+ 		if (target.disabled || target.readOnly) return;
++		if (
++			isFirefox() &&
++			target.type !== 'time' &&
++			event instanceof MouseEvent &&
++			event.clientX >= target.getBoundingClientRect().right - FIREFOX_ICON_ZONE_PX
++		)
++			return;
+ 		if (typeof target.showPicker !== 'function') return;
+ 		try {
+ 			target.showPicker();
 diff --git a/src/lib/server/segmentAdd.ts b/src/lib/server/segmentAdd.ts
 index 413258c..48694bd 100644
 --- a/src/lib/server/segmentAdd.ts

@@ -380,3 +380,8 @@ src/routes/trips/[id]/edit/edit.test.ts > edit action updates a trip with valid 
 src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats hours with and without remaining minutes
 src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats multi-day durations in days with and without remaining hours
 src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats sub-hour durations in minutes
+# release 2 (2026-12-07), INTENDED changes, not wording (CI run 47821258201): the edit-form message-key inventory
+# gains 3 keys (patch 0016 fields); settings repair falls back to the new hardcoded currency EUR (patch 0017)
+src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm source reads its strings from the catalog
+src/lib/server/repositories/settingsRepo.test.ts > getSettings rolls back a failed repair and preserves valid fields when retried
+src/lib/server/repositories/settingsRepo.test.ts > updateSettings repairs stored corruption and validates the caller patch together

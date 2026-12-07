@@ -1,0 +1,57 @@
+diff --git a/src/lib/dateFormatContext.svelte.ts b/src/lib/dateFormatContext.svelte.ts
+index 3cb6695..ba4962e 100644
+--- a/src/lib/dateFormatContext.svelte.ts
++++ b/src/lib/dateFormatContext.svelte.ts
+@@ -12,6 +12,8 @@ export interface DateFormatContext {
+ 	readonly datetimeFormat: string;
+ 	/** Per-user time-of-day preference; drives `formatTime`. */
+ 	readonly timeFormat: '12h' | '24h';
++	/** Kit: zone for event timestamps when the caller passes none (user's profile zone). */
++	readonly timeZone?: string;
+ }
+ 
+ const KEY = Symbol('dateFormat');
+@@ -59,7 +61,7 @@ export function useDateFormat() {
+ 				format: opts?.format ?? ((opts?.dateStyle || opts?.timeStyle) ? undefined : ctx.datetimeFormat),
+ 				dateStyle: opts?.dateStyle,
+ 				timeStyle: opts?.timeStyle,
+-				timeZone: opts?.timeZone
++				timeZone: opts?.timeZone ?? ctx.timeZone
+ 			}),
+ 		formatTime: (iso: string | null | undefined, timeZone = 'UTC') =>
+ 			formatTimeBase(iso, timeZone, ctx.timeFormat === '12h' ? 'h:mm a' : 'HH:mm')
+diff --git a/src/routes/+layout.server.ts b/src/routes/+layout.server.ts
+index 2885143..f5241c4 100644
+--- a/src/routes/+layout.server.ts
++++ b/src/routes/+layout.server.ts
+@@ -19,6 +19,7 @@ export const load: LayoutServerLoad = ({ locals }) => {
+ 			dateFormat: DEFAULT_DATE_FORMAT,
+ 			datetimeFormat: DEFAULT_DATETIME_FORMAT,
+ 			timeFormat: '24h' as const,
++			timeZone: 'UTC',
+ 			flash: locals.flash,
+ 			unreadCount: 0
+ 		};
+@@ -41,6 +42,8 @@ export const load: LayoutServerLoad = ({ locals }) => {
+ 		dateFormat: s.defaultDateFormat || 'yyyy-MM-dd',
+ 		datetimeFormat: s.defaultDatetimeFormat || 'yyyy-MM-dd h:mm a',
+ 		timeFormat: locals.user?.timeFormat ?? '24h',
++		// kit: event timestamps are UTC instants; show them in the user's zone (else the instance default)
++		timeZone: locals.user?.timezone || s.defaultTimezone || 'UTC',
+ 		flash: locals.flash,
+ 		unreadCount
+ 	};
+diff --git a/src/routes/+layout.svelte b/src/routes/+layout.svelte
+index 651170a..9b72fef 100644
+--- a/src/routes/+layout.svelte
++++ b/src/routes/+layout.svelte
+@@ -31,6 +31,9 @@
+ 		},
+ 		get timeFormat() {
+ 			return data.timeFormat;
++		},
++		get timeZone() {
++			return data.timeZone;
+ 		}
+ 	});
+ 	let open = $state(false);

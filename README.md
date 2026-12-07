@@ -36,6 +36,7 @@ Behaviour fixes from the v0.60.0 test-instance click-through (2026-12-07; all lo
 - `0015-trip-page-display.patch`: no payment badge on cost-free segment types, the booked checkbox counts as confirmed, notes/to-dos without place or time, hotel check-out / rental drop-off on the timeline row, Google Maps route link for drives.
 - `0016-segment-edit-form.patch`: the inline edit form closes after saving; phone, from and notes as real fields.
 - `0017-fresh-install-defaults.patch`: new instances start with EUR and German date formats, and switch maps on after setup (same steps as the admin button, in the background, with an admin notification either way).
+- `0018-timestamps-user-timezone.patch`: event timestamps (notifications, sessions, audit log, backups, reminder and import times) are shown in the user's profile time zone instead of UTC. Upstream bug: `formatDateTime` fell back to UTC when the caller passed no zone.
 
 `scripts/check-label-compares.mjs` (run by `build-de.sh` after the patches) fails the build when code compares a string literal that `de.script.json` / `de.expr.json` translate, in any file. Allowed exceptions are listed in the script with their reason.
 

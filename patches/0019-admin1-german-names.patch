@@ -1,0 +1,87 @@
+diff --git a/src/lib/admin1De.ts b/src/lib/admin1De.ts
+new file mode 100644
+index 0000000..e03269d
+--- /dev/null
++++ b/src/lib/admin1De.ts
+@@ -0,0 +1,27 @@
++/**
++ * Kit (roamarr-de): German display names for GeoNames admin1 regions of DE, AT and CH.
++ * GeoNames' admin1CodesASCII.txt has English names (Bavaria, Vienna, Zurich). Keyed by country + admin1 code
++ * as stored; display only, the stored codes are unchanged. Other countries keep the GeoNames name.
++ */
++const ADMIN1_DE: Record<string, Record<string, string>> = {
++	DE: {
++		'01': 'Baden-Württemberg', '02': 'Bayern', '03': 'Bremen', '04': 'Hamburg', '05': 'Hessen',
++		'06': 'Niedersachsen', '07': 'Nordrhein-Westfalen', '08': 'Rheinland-Pfalz', '09': 'Saarland',
++		'10': 'Schleswig-Holstein', '11': 'Brandenburg', '12': 'Mecklenburg-Vorpommern', '13': 'Sachsen',
++		'14': 'Sachsen-Anhalt', '15': 'Thüringen', '16': 'Berlin'
++	},
++	AT: {
++		'01': 'Burgenland', '02': 'Kärnten', '03': 'Niederösterreich', '04': 'Oberösterreich', '05': 'Salzburg',
++		'06': 'Steiermark', '07': 'Tirol', '08': 'Vorarlberg', '09': 'Wien'
++	},
++	CH: {
++		AG: 'Aargau', AI: 'Appenzell Innerrhoden', AR: 'Appenzell Ausserrhoden', BE: 'Bern', BL: 'Basel-Landschaft',
++		BS: 'Basel-Stadt', FR: 'Freiburg', GE: 'Genf', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Luzern',
++		NE: 'Neuenburg', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn',
++		SZ: 'Schwyz', TG: 'Thurgau', TI: 'Tessin', UR: 'Uri', VD: 'Waadt', VS: 'Wallis', ZG: 'Zug', ZH: 'Zürich'
++	}
++};
++
++export function admin1NameDe(countryCode: string, admin1Code: string, fallback: string): string {
++	return ADMIN1_DE[countryCode.toUpperCase()]?.[admin1Code] ?? fallback;
++}
+diff --git a/src/lib/components/Admin1Select.svelte b/src/lib/components/Admin1Select.svelte
+index 560c8f6..c6cb4aa 100644
+--- a/src/lib/components/Admin1Select.svelte
++++ b/src/lib/components/Admin1Select.svelte
+@@ -18,7 +18,7 @@
+ 		required = false,
+ 		id = name,
+ 		hint = '',
+-		label = 'State / province / territory',
++		label = 'Bundesland / Region',
+ 		...rest
+ 	}: {
+ 		countryCode?: string;
+@@ -101,7 +101,7 @@
+ 			aria-invalid={aria.invalid ? 'true' : undefined}
+ 			aria-describedby={aria.describedBy}
+ 		>
+-			<option value="">Select {label.toLowerCase()}</option>
++			<option value="">Bitte auswählen</option>
+ 			{#each options as o (o.code)}
+ 				<option value={o.code}>{o.name}</option>
+ 			{/each}
+diff --git a/src/lib/server/repositories/travelDataRepo.ts b/src/lib/server/repositories/travelDataRepo.ts
+index f13143c..6d5416f 100644
+--- a/src/lib/server/repositories/travelDataRepo.ts
++++ b/src/lib/server/repositories/travelDataRepo.ts
+@@ -1,3 +1,4 @@
++import { admin1NameDe } from '$lib/admin1De';
+ import { and, or, eq, gte, lte, desc, type Row, type Insert } from '@visorcraft/mongreldb-kit';
+ import { kit } from '$lib/server/db';
+ import { geonamesCities, geonamesAdmin1 } from '$lib/server/db/mongrelSchema';
+@@ -138,7 +139,7 @@ export function listAdmin1LabelsForCountry(countryCode: string): Map<string, str
+ 		.selectFrom(geonamesAdmin1)
+ 		.where(eq(geonamesAdmin1.country_code, countryCode.toUpperCase()))
+ 		.executeSync();
+-	return new Map(rows.map((r) => [r.admin1_code, r.name]));
++	return new Map(rows.map((r) => [r.admin1_code, admin1NameDe(r.country_code, r.admin1_code, r.name)]));
+ }
+ 
+ export function listAdmin1ForCountry(countryCode: string): GeonamesAdmin1Row[] {
+@@ -150,11 +151,11 @@ export function listAdmin1ForCountry(countryCode: string): GeonamesAdmin1Row[] {
+ 		.map((r) => ({
+ 			countryCode: r.country_code,
+ 			admin1Code: r.admin1_code,
+-			name: r.name,
++			name: admin1NameDe(r.country_code, r.admin1_code, r.name),
+ 			asciiName: r.ascii_name
+ 		}));
+ 	if (labeled.length > 0) {
+-		return labeled.sort((a, b) => a.name.localeCompare(b.name));
++		return labeled.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+ 	}
+ 	// Fallback: unique codes from cities when labels not imported yet
+ 	const codes = new Set<string>();

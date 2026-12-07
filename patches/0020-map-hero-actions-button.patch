@@ -1,0 +1,21 @@
+diff --git a/src/app.css b/src/app.css
+index 13f41dc..c0ddb2f 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -1703,6 +1703,16 @@ button.card:hover,
+ 		--trip-readable-strong: var(--theme-strong, #ffffff);
+ 		text-shadow: none;
+ 	}
++	/* Kit (roamarr-de): the actions button's theme background is a transparent brand tint, which turns into
++	   dark-on-near-black over the map. Same tint on the opaque panel colour, as on the plain page. */
++	.trip-hero--map .app-user-summary.btn-primary {
++		background: color-mix(in oklab, var(--theme-brand) 18%, var(--theme-panel));
++		color: var(--theme-strong);
++		text-shadow: none;
++	}
++	.trip-hero--map .app-user-summary.btn-primary:hover {
++		background: color-mix(in oklab, var(--theme-brand) 28%, var(--theme-panel));
++	}
+ 	.trip-hero--map .trip-hero-content :where(.back-link, .app-user-menu, .trip-poster-form) {
+ 		pointer-events: auto;
+ 	}

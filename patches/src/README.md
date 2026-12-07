@@ -32,3 +32,4 @@ Every script asserts that each exact upstream snippet it rewrites is still prese
 | 0017 fresh-install defaults | `0017-fresh-install-defaults.py` |
 | 0018 timestamps in the user time zone | `0018-timestamps-user-timezone.py` |
 | 0019 German state/canton names | `0019-admin1-german-names.py` |
+| 0020 readable actions button over the trip map | `0020-map-hero-actions-button.py` |

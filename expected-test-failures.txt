@@ -362,3 +362,21 @@ src/routes/trips/import/import-page.test.ts > an import result uses the success 
 src/routes/trips/import/import-page.test.ts > import form is enhanced, idle, and describes its file hint
 src/routes/trips/segments.test.ts > submitAddSegment keeps both the upload failure and the overlap warning
 src/routes/users/[id]/edit/users-edit-page.test.ts > 2FA reset control is a confirm trigger with a dialog
+# release 1 (2026-12-07): setFlash/showStatusNotice messages, duration units, new-segment heading casing; each read in CI run 47813141341
+src/lib/components/segments/AddSegmentFormShell.test.ts > shell lower-cases the label in the title
+src/lib/components/segments/AddSegmentFormShell.test.ts > shell renders catalog strings and preserves attributes
+src/routes/api/mobile/calendar/+server.test.ts > profile revokeCalendarToken revokes, audits, and redirects
+src/routes/backup/backup.test.ts > cancelling a restore removes the marker and its wrapper and audits one removal
+src/routes/general/general.test.ts > disable maps stays on the Maps tab
+src/routes/general/general.test.ts > save action sets a flash cookie and redirects
+src/routes/notifications/notifications.test.ts > markAllRead action sets a flash cookie and redirects
+src/routes/profile/profile.test.ts > addEmergencyContact action creates a contact and redirects
+src/routes/profile/profile.test.ts > changeEmail action sets a flash cookie and redirects
+src/routes/profile/profile.test.ts > regenerateCalendarToken action sets a flash cookie and redirects
+src/routes/profile/profile.test.ts > updatePassword action sets a flash cookie and redirects
+src/routes/profile/profile.test.ts > updateProfile action sets a flash cookie and redirects
+src/routes/profile/security/security.test.ts > updatePassword action changes password and redirects
+src/routes/trips/[id]/edit/edit.test.ts > edit action updates a trip with valid data
+src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats hours with and without remaining minutes
+src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats multi-day durations in days with and without remaining hours
+src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats sub-hour durations in minutes

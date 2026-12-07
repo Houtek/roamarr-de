@@ -16,7 +16,7 @@ index 0000000..4bd9d8a
 +	// items
 +	Dashboard: 'Übersicht',
 +	Trips: 'Reisen',
-+	Places: 'Orte',
++	Places: 'Meine Orte',
 +	Notifications: 'Benachrichtigungen',
 +	Profile: 'Profil',
 +	Account: 'Konto',

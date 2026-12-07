@@ -93,7 +93,20 @@
   "Failed to save webhook settings.": "Die Webhook-Einstellungen konnten nicht gespeichert werden.",
   "Failed to save MCP client settings.": "Die MCP-Client-Einstellungen konnten nicht gespeichert werden.",
   "Failed to save SSO settings.": "Die SSO-Einstellungen konnten nicht gespeichert werden.",
-  "Failed to save settings.": "Die Einstellungen konnten nicht gespeichert werden."
+  "Failed to save settings.": "Die Einstellungen konnten nicht gespeichert werden.",
+  "General settings saved.": "Allgemeine Einstellungen gespeichert.",
+  "Semantic search enabled. Model ready and index rebuilt.": "Semantische Suche aktiviert. Modell bereit, Index neu aufgebaut.",
+  "Semantic search disabled.": "Semantische Suche deaktiviert.",
+  "Search index rebuilt.": "Suchindex neu aufgebaut.",
+  "Map settings saved.": "Karteneinstellungen gespeichert.",
+  "Email settings saved.": "E-Mail-Einstellungen gespeichert.",
+  "Webhook settings saved.": "Webhook-Einstellungen gespeichert.",
+  "MCP client settings saved.": "MCP-Client-Einstellungen gespeichert.",
+  "SSO settings saved.": "SSO-Einstellungen gespeichert.",
+  "Test notification sent.": "Testbenachrichtigung gesendet.",
+  "Settings saved.": "Einstellungen gespeichert.",
+  "Maps disabled. Downloaded data was kept; re-enable to re-check and resume.": "Karten deaktiviert. Die heruntergeladenen Daten bleiben erhalten; beim erneuten Aktivieren wird geprüft und fortgesetzt.",
+  "Earth texture re-imported.": "Erdtextur neu importiert."
  },
  "routes/general/+page.svelte": {
   "No error.": "Kein Fehler."
@@ -104,7 +117,8 @@
  "routes/insurance/+page.svelte": {
   "Delete failed.": "Löschen fehlgeschlagen.",
   "No policy number saved for this policy.": "Für diese Police ist keine Policennummer gespeichert.",
-  "Could not copy policy number to clipboard.": "Die Policennummer konnte nicht in die Zwischenablage kopiert werden."
+  "Could not copy policy number to clipboard.": "Die Policennummer konnte nicht in die Zwischenablage kopiert werden.",
+  "Policy number copied.": "Policennummer kopiert."
  },
  "routes/invite/[token]/+page.server.ts": {
   "Could not create account.": "Konto konnte nicht erstellt werden."
@@ -131,32 +145,42 @@
   "Could not parse the import.": "Der Import konnte nicht verarbeitet werden."
  },
  "routes/profile/+page.server.ts": {
-  "Update failed": "Aktualisierung fehlgeschlagen"
+  "Update failed": "Aktualisierung fehlgeschlagen",
+  "Profile updated.": "Profil aktualisiert."
  },
  "routes/profile/api-keys/+page.server.ts": {
-  "Failed to create API key": "API-Schlüssel konnte nicht erstellt werden"
+  "Failed to create API key": "API-Schlüssel konnte nicht erstellt werden",
+  "API key renamed.": "API-Schlüssel umbenannt.",
+  "API key revoked.": "API-Schlüssel widerrufen."
  },
  "routes/profile/change-password/+page.server.ts": {
-  "Password update failed.": "Passwort konnte nicht aktualisiert werden."
+  "Password update failed.": "Passwort konnte nicht aktualisiert werden.",
+  "Password updated.": "Passwort aktualisiert."
  },
  "routes/profile/contacts/+page.server.ts": {
   "Failed to add contact": "Kontakt konnte nicht hinzugefügt werden",
   "Failed to update contact": "Kontakt konnte nicht aktualisiert werden",
-  "Failed to delete contact": "Kontakt konnte nicht gelöscht werden"
+  "Failed to delete contact": "Kontakt konnte nicht gelöscht werden",
+  "Emergency contact added.": "Notfallkontakt hinzugefügt.",
+  "Emergency contact updated.": "Notfallkontakt aktualisiert.",
+  "Emergency contact deleted.": "Notfallkontakt gelöscht."
  },
  "routes/profile/documents/+page.svelte": {
   "Delete failed.": "Löschen fehlgeschlagen.",
   "Could not copy document number to clipboard.": "Die Dokumentnummer konnte nicht in die Zwischenablage kopiert werden."
  },
  "routes/profile/email/+page.server.ts": {
-  "Email change failed": "E-Mail-Änderung fehlgeschlagen"
+  "Email change failed": "E-Mail-Änderung fehlgeschlagen",
+  "Email changed.": "E-Mail-Adresse geändert."
  },
  "routes/profile/email_processing/+page.server.ts": {
   "Invalid settings": "Ungültige Einstellungen",
   "Inbox check failed": "Posteingangsprüfung fehlgeschlagen",
   "Test email sent.": "Test-E-Mail gesendet.",
   "Notification email is not configured.": "Benachrichtigungs-E-Mail ist nicht konfiguriert.",
-  "Test email failed": "Test-E-Mail fehlgeschlagen"
+  "Test email failed": "Test-E-Mail fehlgeschlagen",
+  "Email settings saved.": "E-Mail-Einstellungen gespeichert.",
+  "Email record removed.": "E-Mail-Eintrag entfernt."
  },
  "routes/profile/email_processing/+page.svelte": {
   "No error.": "Kein Fehler."
@@ -166,7 +190,9 @@
   "No membership number saved for this program.": "Für dieses Programm ist keine Mitgliedsnummer gespeichert.",
   "Could not copy membership number to clipboard.": "Die Mitgliedsnummer konnte nicht in die Zwischenablage kopiert werden.",
   "Balance must be a non-negative integer.": "Der Punktestand muss eine nicht negative ganze Zahl sein.",
-  "Failed to update balance.": "Der Punktestand konnte nicht aktualisiert werden."
+  "Failed to update balance.": "Der Punktestand konnte nicht aktualisiert werden.",
+  "Membership number copied.": "Mitgliedsnummer kopiert.",
+  "Balance updated.": "Punktestand aktualisiert."
  },
  "routes/profile/loyalty/[id]/edit/+page.svelte": {
   "Never": "Nie"
@@ -187,7 +213,15 @@
   "Failed to create client": "Client konnte nicht erstellt werden",
   "Enter your current password.": "Gib dein aktuelles Passwort ein.",
   "Password is too long.": "Das Passwort ist zu lang.",
-  "Passwords do not match.": "Die Passwörter stimmen nicht überein."
+  "Passwords do not match.": "Die Passwörter stimmen nicht überein.",
+  "Password changed.": "Passwort geändert.",
+  "Two-factor authentication enabled. Save your backup codes.": "Zwei-Faktor-Authentifizierung aktiviert. Speichere deine Backup-Codes.",
+  "Two-factor authentication disabled.": "Zwei-Faktor-Authentifizierung deaktiviert.",
+  "Backup codes regenerated. Save the new codes.": "Backup-Codes neu generiert. Speichere die neuen Codes.",
+  "Passkey renamed.": "Passkey umbenannt.",
+  "Passkey deleted.": "Passkey gelöscht.",
+  "Client and all its tokens deleted.": "Client und alle zugehörigen Tokens gelöscht.",
+  "Token revoked.": "Token widerrufen."
  },
  "routes/profile/security/+page.svelte": {
   "Passkey": "Passkey",
@@ -206,7 +240,8 @@
   "This session": "Diese Sitzung"
  },
  "routes/profile/theme/+page.server.ts": {
-  "Update failed": "Aktualisierung fehlgeschlagen"
+  "Update failed": "Aktualisierung fehlgeschlagen",
+  "Theme updated.": "Design aktualisiert."
  },
  "routes/profile/visited/VisitedPlacePage.svelte": {
   "Country": "Land",
@@ -220,7 +255,8 @@
   "Auto-mark enabled.": "Automatisches Markieren aktiviert.",
   "Auto-mark disabled.": "Automatisches Markieren deaktiviert.",
   "First visited": "Erster Besuch",
-  "Last visited": "Letzter Besuch"
+  "Last visited": "Letzter Besuch",
+  "Visit dates updated.": "Besuchsdaten aktualisiert."
  },
  "routes/trips/+page.svelte": {
   "No archived trips.": "Keine archivierten Reisen.",
@@ -266,7 +302,9 @@
   "Invitation sent.": "Einladung gesendet.",
   "Trip shared and email sent.": "Reise geteilt und E-Mail gesendet.",
   "Invitation created, but SMTP is not configured or delivery failed.": "Einladung erstellt, aber SMTP ist nicht konfiguriert oder der Versand ist fehlgeschlagen.",
-  "Trip shared, but SMTP is not configured or delivery failed.": "Reise geteilt, aber SMTP ist nicht konfiguriert oder der Versand ist fehlgeschlagen."
+  "Trip shared, but SMTP is not configured or delivery failed.": "Reise geteilt, aber SMTP ist nicht konfiguriert oder der Versand ist fehlgeschlagen.",
+  "Calendar feed URL generated.": "Kalender-Feed-URL generiert.",
+  "Calendar feed URL revoked.": "Kalender-Feed-URL widerrufen."
  },
  "routes/trips/[id]/share/+page.svelte": {
   "Hide details": "Details ausblenden",
@@ -276,7 +314,8 @@
   "Invalid file.": "Ungültige Datei."
  },
  "routes/trips/merge/+page.server.ts": {
-  "Merge failed": "Zusammenführen fehlgeschlagen"
+  "Merge failed": "Zusammenführen fehlgeschlagen",
+  "Trips merged.": "Reisen zusammengeführt."
  },
  "routes/users/+page.svelte": {
   "Delete failed.": "Löschen fehlgeschlagen."
@@ -284,7 +323,10 @@
  "routes/users/[id]/edit/+page.server.ts": {
   "Update failed.": "Aktualisierung fehlgeschlagen.",
   "Could not send reset link.": "Reset-Link konnte nicht gesendet werden.",
-  "Could not disable 2FA.": "2FA konnte nicht deaktiviert werden."
+  "Could not disable 2FA.": "2FA konnte nicht deaktiviert werden.",
+  "User updated.": "Benutzer*in aktualisiert.",
+  "Password reset link sent.": "Link zum Zurücksetzen des Passworts gesendet.",
+  "Two-factor authentication disabled for user.": "Zwei-Faktor-Authentifizierung für Benutzer*in deaktiviert."
  },
  "routes/users/new/+page.server.ts": {
   "Could not create user.": "Benutzer*in konnte nicht erstellt werden."
@@ -305,7 +347,8 @@
   "End time must not be before the start time": "Die Endzeit darf nicht vor der Startzeit liegen"
  },
  "lib/server/tripMetaActions.ts": {
-  "Email could not be sent because SMTP is not configured.": "Die E-Mail konnte nicht gesendet werden, weil SMTP nicht konfiguriert ist."
+  "Email could not be sent because SMTP is not configured.": "Die E-Mail konnte nicht gesendet werden, weil SMTP nicht konfiguriert ist.",
+  "Saved to your places.": "Zu „Meine Orte“ hinzugefügt."
  },
  "routes/cards/[id]/edit/+page.server.ts": {
   "Coverage amount must be a number with up to two decimal places": "Die Deckungssumme muss eine Zahl mit höchstens zwei Nachkommastellen sein",
@@ -327,5 +370,31 @@
  },
  "lib/server/users.ts": {
   "Passwords do not match.": "Die Passwörter stimmen nicht überein."
+ },
+ "lib/server/packingTemplates.ts": {
+  "Packing template saved.": "Packlisten-Vorlage gespeichert.",
+  "Packing template deleted.": "Packlisten-Vorlage gelöscht."
+ },
+ "routes/backup/+page.server.ts": {
+  "Auto-backup settings saved.": "Auto-Backup-Einstellungen gespeichert.",
+  "Pending restore cancelled.": "Ausstehende Wiederherstellung abgebrochen.",
+  "No pending restore to cancel.": "Keine ausstehende Wiederherstellung zum Abbrechen.",
+  "Restore pending. Restart the app to complete.": "Wiederherstellung vorgemerkt. Starte die App neu, um sie abzuschließen."
+ },
+ "routes/notifications/+page.server.ts": {
+  "All notifications marked read.": "Alle Benachrichtigungen als gelesen markiert."
+ },
+ "routes/profile/calendar/+page.server.ts": {
+  "Calendar feed URL regenerated.": "Kalender-Feed-URL neu generiert.",
+  "Calendar feed URL revoked.": "Kalender-Feed-URL widerrufen."
+ },
+ "routes/profile/sessions/+page.server.ts": {
+  "Session revoked.": "Sitzung widerrufen."
+ },
+ "routes/seed/+page.server.ts": {
+  "Demo data seeded.": "Demodaten eingespielt."
+ },
+ "routes/trips/[id]/edit/+page.server.ts": {
+  "Trip updated.": "Reise aktualisiert."
  }
 }

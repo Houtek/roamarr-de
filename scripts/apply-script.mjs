@@ -41,7 +41,9 @@ function programs(file, src) {
 // `x.addError(field, 'msg')`, SvelteKit `error(status, 'msg')`, `saveSettingsOrFail(id, input, 'msg')` and
 // `new <Name>Error('msg')`. Anything else in a call stays out of reach, whatever the table says.
 // parseDate(value, label): the label only ever appears inside the error message (profile/visited/shared.server.ts).
-const CALL_MSG_ARG = { addError: 1, error: 1, saveSettingsOrFail: 2, parseDate: 1 };
+// setFlash(cookies, 'msg'): the one-shot success banner after a form action (lib/server/flash.ts).
+// showStatusNotice('msg'): page-local status toast (loyalty, insurance pages).
+const CALL_MSG_ARG = { addError: 1, error: 1, saveSettingsOrFail: 2, parseDate: 1, setFlash: 1, showStatusNotice: 0 };
 function calleeName(c) {
 	return c.type === 'Identifier' ? c.name : c.type === 'MemberExpression' && !c.computed ? c.property.name : null;
 }

@@ -55,7 +55,9 @@
   "${0} matching lines": "${0} passende Zeilen"
  },
  "routes/backup/+page.server.ts": {
-  "Backup file must be ${0} bytes or smaller": "Backup-Datei darf höchstens ${0} Byte groß sein"
+  "Backup file must be ${0} bytes or smaller": "Backup-Datei darf höchstens ${0} Byte groß sein",
+  "Automatic backup created (${0}).": "Automatisches Backup erstellt (${0}).",
+  "Deleted automatic backup ${0}.": "Automatisches Backup ${0} gelöscht."
  },
  "routes/cards/+page.svelte": {
   "Delete ${0}? This will also remove all its benefits.": "${0} löschen? Damit werden auch alle zugehörigen Leistungen entfernt."
@@ -99,7 +101,12 @@
  },
  "routes/profile/loyalty/+page.svelte": {
   "${0}mo ago": "vor ${0} Mon.",
-  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
+  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "${0}m ago": "vor ${0} Min.",
+  "${0}h ago": "vor ${0} Std.",
+  "${0}d ago": "vor ${0} Tg.",
+  "${0}y ago": "vor ${0} J.",
+  "Update balance — ${0}": "Punktestand aktualisieren — ${0}"
  },
  "routes/profile/security/+page.server.ts": {
   "Client created. Save the secret — it won't be shown again.": "Client erstellt. Speichere das Secret — es wird nicht erneut angezeigt."
@@ -112,7 +119,8 @@
  "routes/profile/visited/shared.server.ts": {
   "${0} must be a valid date.": "${0} muss ein gültiges Datum sein.",
   "Marked ${0} as visited.": "${0} als besucht markiert.",
-  "${0} was already marked.": "${0} war bereits markiert."
+  "${0} was already marked.": "${0} war bereits markiert.",
+  "Removed ${0}.": "${0} entfernt."
  },
  "routes/trips/[id]/+page.svelte": {
   "today at ${0}": "heute um ${0}",
@@ -162,5 +170,12 @@
  },
  "routes/trips/[id]/segments/new/poi/+page.svelte": {
   "Prefilled from “${0}”.": "Vorausgefüllt aus „${0}“."
+ },
+ "routes/trips/[id]/tripDetailHelpers.ts": {
+  "${0}m": "${0} Min.",
+  "${0}h ${1}m": "${0} Std. ${1} Min.",
+  "${0}h": "${0} Std.",
+  "${0}d ${1}h": "${0} Tg. ${1} Std.",
+  "${0}d": "${0} Tg."
  }
 }

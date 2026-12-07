@@ -33,7 +33,14 @@
   "Arrival airport": "Ankunftsflughafen",
   "Frequent flyer #": "Vielfliegernummer",
   "Dress code": "Kleiderordnung",
-  "Meeting point": "Treffpunkt"
+  "Meeting point": "Treffpunkt",
+  "From": "Von",
+  "Aircraft": "Flugzeug",
+  "Cabin": "Beförderungsklasse",
+  "Category": "Kategorie",
+  "Drop-off": "Abgabe",
+  "Passengers": "Mitreisende",
+  "Seat": "Sitzplatz"
  },
  "lib/segmentLabels.ts": {
   "Flight": "Flug",
@@ -45,7 +52,7 @@
   "Parking": "Parken",
   "Boat": "Boot",
   "Train": "Zug",
-  "Directions": "Wegbeschreibung",
+  "Directions": "Fahrt",
   "Food": "Essen",
   "Point of interest": "Sehenswürdigkeit",
   "Meet Up": "Treffen",
@@ -87,7 +94,7 @@
   "Parking": "Parken",
   "Boat": "Boot",
   "Train": "Zug",
-  "Directions": "Wegbeschreibung",
+  "Directions": "Fahrt",
   "Food": "Essen",
   "Meetup": "Treffen",
   "Rideshare": "Mitfahrgelegenheit",
@@ -533,7 +540,10 @@
   "Edit": "Bearbeiten",
   "Delete": "Löschen",
   "Delete failed.": "Löschen fehlgeschlagen.",
-  "Delete program": "Programm löschen"
+  "Delete program": "Programm löschen",
+  "Last updated": "Zuletzt aktualisiert",
+  "Copy membership number": "Mitgliedsnummer kopieren",
+  "Update balance": "Punktestand aktualisieren"
  },
  "routes/profile/loyalty/[id]/edit/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."

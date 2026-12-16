@@ -385,3 +385,15 @@ src/routes/trips/[id]/tripDetailHelpers.test.ts > formatSegmentDuration formats 
 src/lib/components/segments/SegmentEditForm.test.ts > SegmentEditForm source reads its strings from the catalog
 src/lib/server/repositories/settingsRepo.test.ts > getSettings rolls back a failed repair and preserves valid fields when retried
 src/lib/server/repositories/settingsRepo.test.ts > updateSettings repairs stored corruption and validates the caller patch together
+
+# v0.61.0 (2026-12-16), each confirmed wording-only from its CI failure message:
+# segmentPayment.test.ts asserts the badge labels "Quoted" / "Booked" / "Fully Paid" (kit: German via 0003 + de.expr.json)
+src/lib/segmentPayment.test.ts > segment side badge lets the booked checkbox take effect ahead of a quote
+src/lib/segmentPayment.test.ts > segment side badge prefers a real payment state, then a confirmation number
+src/lib/segmentPayment.test.ts > segment side badge shows a quote only when the stored status is quoted
+# segments.test.ts asserts the error "End must not be before the start"
+src/routes/trips/segments.test.ts > add action rejects an end before the start and ignores a same-day end with no time
+src/routes/trips/segments.test.ts > update action clears payment status and persists the booked checkbox
+# regexes on English words (/ready \(downloaded \S/, /Enabled since \S/); the German source keeps the {' '} before "(heruntergeladen" / "seit"
+src/routes/general/general.test.ts > Maps keeps the space between a ready texture and its download time
+src/routes/profile/security/security-page.test.ts > enabled 2FA keeps the space before "since"

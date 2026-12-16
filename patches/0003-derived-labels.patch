@@ -1,14 +1,31 @@
+diff --git a/src/lib/segmentPayment.ts b/src/lib/segmentPayment.ts
+index 58e1111..cf5a7bb 100644
+--- a/src/lib/segmentPayment.ts
++++ b/src/lib/segmentPayment.ts
+@@ -20,9 +20,12 @@ export type SegmentBadgeInput = {
+ 	detailsJson?: string | null;
+ };
+ 
++// roamarr-de: German display names; the keys stay the stored values
++const PAYMENT_STATUS_DE: Record<string, string> = { quoted: 'Angebot erhalten', deposit_paid: 'Anzahlung geleistet', fully_paid: 'Vollständig bezahlt', refunded: 'Erstattet' };
++
+ export function paymentStatusLabel(statusValue: string | null | undefined): string | null {
+ 	if (!statusValue) return null;
+-	return statusValue.replaceAll('_', ' ').replace(/\b\w/g, (m) => m.toUpperCase());
++	return PAYMENT_STATUS_DE[statusValue] ?? statusValue.replaceAll('_', ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+ }
+ 
+ export function paymentStatusBadgeClass(statusValue: string | null | undefined): string {
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index 56b74cd..d9d05dd 100644
+index ac1c582..bd54072 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
-@@ -667,12 +667,15 @@
+@@ -672,12 +672,14 @@
  		] satisfies TripTabLink[]).filter((tab) => tab.visible)
  	);
  	const EXPENSE_CATEGORIES = ['lodging', 'transport', 'food', 'activities', 'other'] as const;
 +	// roamarr-de: German display names; the keys stay the stored values
 +	const EXPENSE_CATEGORY_DE: Record<string, string> = { lodging: 'Unterkunft', transport: 'Transport', food: 'Essen', activities: 'Aktivitäten', other: 'Sonstiges' };
-+	const PAYMENT_STATUS_DE: Record<string, string> = { quoted: 'Angebot erhalten', deposit_paid: 'Anzahlung geleistet', fully_paid: 'Vollständig bezahlt', refunded: 'Erstattet' };
  	const categorySpending = $derived(
  		EXPENSE_CATEGORIES.map((cat) => {
  			const amount = (data.expenses ?? [])
@@ -19,12 +36,3 @@ index 56b74cd..d9d05dd 100644
  		})
  			.filter((c) => c.amount > 0)
  			.sort((a, b) => b.amount - a.amount)
-@@ -720,7 +723,7 @@
- 
- 	function paymentStatusLabel(statusValue: string | null | undefined) {
- 		if (!statusValue) return null;
--		return statusValue.replaceAll('_', ' ').replace(/\b\w/g, (m) => m.toUpperCase());
-+		return PAYMENT_STATUS_DE[statusValue] ?? statusValue.replaceAll('_', ' ').replace(/\b\w/g, (m) => m.toUpperCase());
- 	}
- 
- 	function paymentStatusBadgeClass(statusValue: string | null | undefined) {

@@ -8,16 +8,16 @@ index c7edf79..4ae26e6 100644
  import { redirect, error, isRedirect, type Redirect } from '@sveltejs/kit';
  import { dev } from '$app/env';
 diff --git a/src/lib/dateFormat.ts b/src/lib/dateFormat.ts
-index 136351e..3fb14f9 100644
+index f0c299a..755b956 100644
 --- a/src/lib/dateFormat.ts
 +++ b/src/lib/dateFormat.ts
 @@ -1,4 +1,5 @@
  import { DateTime } from 'luxon';
 +import './luxonDe';
+ import { parseForDisplay } from './wallTime';
  
  export const DEFAULT_DATE_FORMAT = 'yyyy-MM-dd';
- export const DEFAULT_DATETIME_FORMAT = 'yyyy-MM-dd h:mm a';
-@@ -11,9 +12,13 @@ export const DATE_FORMAT_OPTIONS: Array<{ value: string; label: string }> = [
+@@ -12,9 +13,13 @@ export const DATE_FORMAT_OPTIONS: Array<{ value: string; label: string }> = [
  	{ value: 'yyyy-MM-dd', label: '2026-07-29' },
  	{ value: 'MM/dd/yyyy', label: '07/29/2026' },
  	{ value: 'dd/MM/yyyy', label: '29/07/2026' },
@@ -34,7 +34,7 @@ index 136351e..3fb14f9 100644
  ];
  
  export const DATETIME_FORMAT_OPTIONS: Array<{ value: string; label: string }> = [
-@@ -23,10 +28,13 @@ export const DATETIME_FORMAT_OPTIONS: Array<{ value: string; label: string }> =
+@@ -24,10 +29,13 @@ export const DATETIME_FORMAT_OPTIONS: Array<{ value: string; label: string }> =
  	{ value: 'MM/dd/yyyy HH:mm', label: '07/29/2026 12:34' },
  	{ value: 'dd/MM/yyyy h:mm a', label: '29/07/2026 12:34 PM' },
  	{ value: 'dd/MM/yyyy HH:mm', label: '29/07/2026 12:34' },
@@ -52,15 +52,15 @@ index 136351e..3fb14f9 100644
  ];
  
  interface FormatOptions {
-@@ -48,7 +56,7 @@ export function formatDateTime(iso: string | null | undefined, opts: FormatOptio
- 			return dt.toFormat(opts.format);
- 		}
+@@ -50,7 +58,7 @@ export function formatDateTime(iso: string | null | undefined, opts: FormatOptio
+ 		if (!dt.isValid) return iso;
+ 		if (opts.format) return dt.toFormat(opts.format);
  		if (opts.dateStyle || opts.timeStyle) {
 -			return new Intl.DateTimeFormat('en-US', {
 +			return new Intl.DateTimeFormat('de-DE', {
  				dateStyle: opts.dateStyle ?? 'medium',
  				timeStyle: opts.timeStyle ?? 'short',
- 				...(opts.timeZone ? { timeZone: opts.timeZone } : {})
+ 				timeZone: zone
 @@ -74,7 +82,7 @@ export function formatDate(
  			return dt.toFormat(opts.format);
  		}
@@ -81,7 +81,7 @@ index 0000000..a92a230
 +
 +Settings.defaultLocale = 'de';
 diff --git a/src/routes/+layout.svelte b/src/routes/+layout.svelte
-index 9a8055d..651170a 100644
+index b553959..9b72fef 100644
 --- a/src/routes/+layout.svelte
 +++ b/src/routes/+layout.svelte
 @@ -1,4 +1,5 @@
@@ -91,10 +91,10 @@ index 9a8055d..651170a 100644
  	import { navLabel } from '$lib/navDe';
  	import { onMount, onDestroy, untrack } from 'svelte';
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index 01bf86c..dcb0140 100644
+index f92a7f9..0e012f4 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
-@@ -699,13 +699,13 @@
+@@ -703,13 +703,13 @@
  		const s = start ? DateTime.fromISO(start) : null;
  		const e = end ? DateTime.fromISO(end) : null;
  		if (s?.isValid && e?.isValid) {
@@ -113,7 +113,7 @@ index 01bf86c..dcb0140 100644
  	}
  
  	function groupWeekday(key: string) {
-@@ -875,7 +875,7 @@
+@@ -856,7 +856,7 @@
  	function formatUpdatedDate(value: string) {
  		const dt = DateTime.fromISO(value);
  		if (!dt.isValid) return value;

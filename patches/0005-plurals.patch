@@ -190,7 +190,7 @@ index fdac46e..619366e 100644
  		throw redirect(303, '/profile/email_processing');
  	},
 diff --git a/src/routes/profile/security/+page.svelte b/src/routes/profile/security/+page.svelte
-index 10e8bff..080dc12 100644
+index 18e3571..0c5fc48 100644
 --- a/src/routes/profile/security/+page.svelte
 +++ b/src/routes/profile/security/+page.svelte
 @@ -1,4 +1,5 @@
@@ -201,7 +201,7 @@ index 10e8bff..080dc12 100644
  	import { page } from '$app/state';
 @@ -169,7 +170,7 @@
  				<span class="inline-block h-2 w-2 rounded-full bg-brand"></span>
- 				Enabled{#if tfa.enabledAt} since {formatDate(tfa.enabledAt)}{/if}
+ 				Enabled{#if tfa.enabledAt}{' '}since {formatDate(tfa.enabledAt)}{/if}
  			</div>
 -			<p class="meta mt-1">{tfa.backupCodesRemaining} backup code{tfa.backupCodesRemaining === 1 ? '' : 's'} remaining.</p>
 +			<p class="meta mt-1">Noch {pl(tfa.backupCodesRemaining, 'Backup-Code', 'Backup-Codes')} übrig.</p>
@@ -298,7 +298,7 @@ index ed0670d..dbad1b0 100644
  	</div>
  	<div class="flex flex-wrap gap-2">
 diff --git a/src/routes/trips/[id]/+page.svelte b/src/routes/trips/[id]/+page.svelte
-index d9d05dd..b6a2a65 100644
+index bd54072..f92a7f9 100644
 --- a/src/routes/trips/[id]/+page.svelte
 +++ b/src/routes/trips/[id]/+page.svelte
 @@ -1,4 +1,5 @@
@@ -307,7 +307,7 @@ index d9d05dd..b6a2a65 100644
  	import './trip-detail-modern.css';
  	import './trip-detail-modern-fixes.css';
  	import { applyAction, enhance } from '$app/forms';
-@@ -930,9 +931,9 @@
+@@ -912,9 +913,9 @@
  					<div class="mt-3 flex flex-wrap gap-2">
  						{#if destinationLabel}<span class="badge badge-brand"><Icon name="location" class="h-3.5 w-3.5" />{destinationLabel}</span>{/if}
  						{#if trip.startDate || trip.endDate}<span class="badge badge-brand"><span class="font-mono leading-none">{trip.startDate ? formatDate(trip.startDate) : '—'}</span><Icon name="arrow-right" class="h-3.5 w-3.5" /><span class="font-mono leading-none">{trip.endDate ? formatDate(trip.endDate) : '—'}</span></span>{/if}
@@ -320,7 +320,7 @@ index d9d05dd..b6a2a65 100644
  					</div>
  				</div>
  				<div class="flex justify-end sm:self-end">
-@@ -976,7 +977,7 @@
+@@ -958,7 +959,7 @@
  							{@const connectsBefore = viewMode === 'timeline' && groupIndex > 0 && sameFlightBooking(dayGroups[groupIndex - 1]?.segments.at(-1), group.segments[0])}
  							{@const connectsAfter = viewMode === 'timeline' && groupIndex < dayGroups.length - 1 && sameFlightBooking(group.segments.at(-1), dayGroups[groupIndex + 1]?.segments[0])}
  							<section class="trip-modern-day-card {connectsBefore ? 'trip-modern-day-card-connects-before' : ''} {connectsAfter ? 'trip-modern-day-card-connects-after' : ''} {dragOverDate === group.key ? 'trip-modern-drop-target' : ''}" aria-label={`${group.label} itinerary plans`} ondragover={(e) => allowDayDrop(e, group.key)} ondragenter={(e) => allowDayDrop(e, group.key)} ondragleave={(e) => leaveDayDrop(e, group.key)} ondrop={(e) => dropSegmentOnDay(e, group.key)}>
@@ -329,7 +329,7 @@ index d9d05dd..b6a2a65 100644
  								{#if group.key !== 'unscheduled' && showDayNotes}
  									{@const note = dayNotesByDate.get(group.key)}
  									{#if isEditor && editingDayNoteDate === group.key}
-@@ -1255,7 +1256,7 @@
+@@ -1237,7 +1238,7 @@
  									<p class="trip-modern-panel-muted text-sm">{formatCents(budget.remaining ?? 0, budget.currency)} remaining</p>
  									<div class="progress-track"><div class="progress-fill" style="width: {budgetPercent(budget.spent, budget.amount)}%;"></div></div>
  									{#if budget.unconvertedCount > 0}
@@ -338,7 +338,7 @@ index d9d05dd..b6a2a65 100644
  									{/if}
  									{#if isEditor}
  										{#if editingBudgetCategory === budget.category}
-@@ -1281,7 +1282,7 @@
+@@ -1263,7 +1264,7 @@
  									{/if}
  								{:else}
  									{#if budget.unconvertedCount > 0}
@@ -370,7 +370,7 @@ index cb9d283..8e38437 100644
  	</header>
  
 diff --git a/src/routes/trips/import/+page.svelte b/src/routes/trips/import/+page.svelte
-index 4d151c9..628931d 100644
+index ca80a87..fbf8b6c 100644
 --- a/src/routes/trips/import/+page.svelte
 +++ b/src/routes/trips/import/+page.svelte
 @@ -1,4 +1,5 @@
@@ -391,7 +391,7 @@ index 4d151c9..628931d 100644
  				<ul class="mt-3 list-inside list-disc text-sm">
  					{#each form.result.preview as p}
  						<li>
- 							<strong>{p.name}</strong>{#if p.startDate} ({formatDate(p.startDate)}){/if}
+ 							<strong>{p.name}</strong>{#if p.startDate}{' '}({formatDate(p.startDate)}){/if}
 -							{#if p.segments.length} — {p.segments.length} segment{p.segments.length === 1 ? '' : 's'}{/if}
 +							{#if p.segments.length} — {pl(p.segments.length, 'Abschnitt', 'Abschnitte')}{/if}
  						</li>

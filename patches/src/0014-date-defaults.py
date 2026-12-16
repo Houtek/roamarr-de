@@ -15,7 +15,7 @@ Server side (lib/server/segmentAdd.ts): an end date without an end time becomes 
 refuses an end before the start, so a pre-filled same-day end date with no time would break every save. Rule:
 end date == start date and no end time -> no end (exactly what an empty end date meant before).
 
-Also: Firefox calendar icon fix in lib/pickerInput.ts (see the entry below).
+(The Firefox calendar icon fix that was part of this patch is upstream since v0.61.0, visorcraft/Roamarr#24.)
 """
 import sys
 
@@ -61,25 +61,6 @@ edits = {
     'routes/trips/[id]/edit/+page.svelte': [
         ('<form method="POST" action="?/save" class="grid gap-4 sm:grid-cols-2" use:enhance=',
          '<form method="POST" action="?/save" class="grid gap-4 sm:grid-cols-2" use:followStartDate use:enhance='),
-    ],
-    # Firefox calendar icon (user test 2026-12-07 on roamarr-test: with this handler blocked, the icon opens
-    # Firefox's picker). Firefox opens its own picker from the icon and showPicker() on the same click closed
-    # it again, so the icon did nothing. Leave icon clicks to Firefox; clicks elsewhere still call showPicker().
-    'lib/pickerInput.ts': [
-        ("const PICKER_TYPES = new Set(['date', 'datetime-local', 'time']);\n",
-         "const PICKER_TYPES = new Set(['date', 'datetime-local', 'time']);\n"
-         "// kit: Firefox's own calendar icon (right edge of date fields) opens the picker natively\n"
-         "const FIREFOX_ICON_ZONE_PX = 40;\n"
-         "const isFirefox = () => typeof navigator !== 'undefined' && navigator.userAgent.includes('Firefox');\n"),
-        ("\t\tif (target.disabled || target.readOnly) return;\n",
-         "\t\tif (target.disabled || target.readOnly) return;\n"
-         "\t\tif (\n"
-         "\t\t\tisFirefox() &&\n"
-         "\t\t\ttarget.type !== 'time' &&\n"
-         "\t\t\tevent instanceof MouseEvent &&\n"
-         "\t\t\tevent.clientX >= target.getBoundingClientRect().right - FIREFOX_ICON_ZONE_PX\n"
-         "\t\t)\n"
-         "\t\t\treturn;\n"),
     ],
     'lib/server/segmentAdd.ts': [
         ("\tif (!endDate) return undefined;\n\treturn v.dateTime(combineDateTime(endDate, endTime), 'endAt');",

@@ -1,13 +1,11 @@
 """Build patch 0015: trip page display fixes (behaviour, all locales; release 2, 2026-12-07).
 
-Run inside src/ with 0001-0014 applied. Every anchor must occur exactly once, or this exits non-zero.
+Run inside src/ with 0001-0013 applied. Every anchor must occur exactly once, or this exits non-zero.
 Display only: no stored data changes.
 
-1. Payment badge: every segment is stored with payment status `quoted` (DB default), so drives, notes, to-dos
-   and meetups all showed "quote received". No badge for those types (timeline side badge, the selected-
-   segment header and the Payment row of its details tab; user report 2026-12-07). Hotel/flight/POI/food etc. keep it (user decision 2026-12-07: POI and food can cost money).
-2. The add forms' "Has this plan been booked?" checkbox stores details.booked, which nothing read: the badge
-   now treats it like a confirmation number ("Confirmed").
+1.-2. (retired at the v0.61.0 rebase) Payment badge on cost-free segments and the ignored booked checkbox:
+   upstream v0.61.0 fixed both. Migration 0019 drops the `quoted` column default and clears legacy default quotes
+   (no due date, no card), and lib/segmentPayment.ts `segmentSideLabel` reads the booked checkbox ("Booked").
 3. Notes and to-dos: no "Location not set" line when no place was given, and no 00:00 when no time was
    entered (upstream stores an untimed segment as local midnight, see isUntimedSegment).
 4. Hotel check-out / rental car drop-off appears on the timeline row (was only in the details panel).
@@ -37,28 +35,12 @@ edits = {P: [
      "\timport { DateTime } from 'luxon';\n"
      "\timport { isUntimedSegment } from '$lib/segmentDay';\n"
      "\timport { googleMapsRouteUrl } from '$lib/routeLinkDe';\n"),
-    # 1 + 2: badge
-    ("\tfunction segmentSideLabel(segment: SegmentRow) {\n"
-     "\t\tif (segment.paymentStatus && segment.paymentStatus !== 'quoted') return paymentStatusLabel(segment.paymentStatus);\n"
-     "\t\tif (segment.confirmationNumber) return 'Confirmed';",
-     "\t// kit: segment types without a cost get no payment badge; the booked checkbox counts as confirmed\n"
-     "\tconst NO_PAYMENT_BADGE_TYPES = new Set(['directions', 'note', 'todo', 'meetup']);\n"
-     "\tfunction segmentBooked(segment: SegmentRow) {\n"
-     "\t\treturn Boolean(segment.confirmationNumber) || readDetailsJson(segment).booked === true;\n"
-     "\t}\n"
+    # 3: helper for the untimed notes/to-dos below (the payment-badge edits of points 1-2 are gone, see the docstring)
+    ("\tfunction segmentSubtitle(segment: SegmentRow) {\n",
      "\tfunction hideUntimedTime(segment: SegmentRow) {\n"
      "\t\treturn (segment.type === 'note' || segment.type === 'todo') && isUntimedSegment(segment.startAt ?? null, segment.startTz);\n"
      "\t}\n\n"
-     "\tfunction segmentSideLabel(segment: SegmentRow) {\n"
-     "\t\tif (NO_PAYMENT_BADGE_TYPES.has(segment.type)) return '';\n"
-     "\t\tif (segment.paymentStatus && segment.paymentStatus !== 'quoted') return paymentStatusLabel(segment.paymentStatus);\n"
-     "\t\tif (segmentBooked(segment)) return 'Confirmed';"),
-    ("\t\treturn segment.confirmationNumber ? 'badge-slate' : paymentStatusBadgeClass(segment.paymentStatus);",
-     "\t\treturn segmentBooked(segment) ? 'badge-slate' : paymentStatusBadgeClass(segment.paymentStatus);"),
-    ("{#if selectedSegment.paymentStatus}<span class=\"badge badge-compact {paymentStatusBadgeClass(selectedSegment.paymentStatus)}\">",
-     "{#if selectedSegment.paymentStatus && !NO_PAYMENT_BADGE_TYPES.has(selectedSegment.type)}<span class=\"badge badge-compact {paymentStatusBadgeClass(selectedSegment.paymentStatus)}\">"),
-    ("\t\tif (segment.paymentStatus) rows.push({ icon: 'budget', label: 'Payment',",
-     "\t\tif (segment.paymentStatus && !NO_PAYMENT_BADGE_TYPES.has(segment.type)) rows.push({ icon: 'budget', label: 'Payment',"),
+     "\tfunction segmentSubtitle(segment: SegmentRow) {\n"),
     # 3: location line for notes/to-dos
     ("\t\tconst { place, address } = segmentPlaceLines(segment);\n\t\tif (place && address) return `${place} · ${address}`;",
      "\t\tconst { place, address } = segmentPlaceLines(segment);\n"

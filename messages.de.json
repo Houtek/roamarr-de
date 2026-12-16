@@ -356,6 +356,7 @@
 	"segment_edit_ends_label": "Endet",
 	"segment_edit_confirmation_label": "Bestätigungsnummer",
 	"segment_edit_payment_status_label": "Zahlungsstatus",
+	"segment_edit_payment_status_none": "Keine Angabe",
 	"segment_edit_payment_status_quoted": "Angebot erhalten",
 	"segment_edit_payment_status_deposit_paid": "Anzahlung geleistet",
 	"segment_edit_payment_status_fully_paid": "Vollständig bezahlt",

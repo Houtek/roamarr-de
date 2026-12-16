@@ -66,6 +66,8 @@ function matches(node, parent) {
 		parent.type === 'ExpressionTag' ||
 		// upstream >= 0.60: `deleteError = 'msg'`, `errors.oldPassword = 'msg'` (plain assignment only)
 		(parent.type === 'AssignmentExpression' && parent.operator === '=' && parent.right === node) ||
+		// upstream >= 0.61: `const message = 'msg'` before `v.addError(field, message)` (variable initializer)
+		(parent.type === 'VariableDeclarator' && parent.init === node) ||
 		isMessageArg(node, parent)
 	);
 }

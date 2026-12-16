@@ -27,6 +27,7 @@
   "Unknown error": "Unbekannter Fehler"
  },
  "lib/server/segmentAdd.ts": {
+  "End must not be before the start": "Das Ende darf nicht vor dem Start liegen",
   "Segment saved, but one or more documents failed to upload.": "Reiseabschnitt gespeichert, aber mindestens ein Dokument konnte nicht hochgeladen werden."
  },
  "lib/server/tripCompanions.ts": {
@@ -266,11 +267,17 @@
   "No trips match that search.": "Keine Reisen passen zu dieser Suche.",
   "No trips yet — plan your first one.": "Noch keine Reisen — plane deine erste."
  },
+ "lib/segmentPayment.ts": {
+  "Confirmed": "Bestätigt",
+  "Booked": "Gebucht"
+ },
+ "routes/trips/[id]/segments/+page.server.ts": {
+  "End must not be before the start": "Das Ende darf nicht vor dem Start liegen"
+ },
  "routes/trips/[id]/+page.svelte": {
   "You": "Du",
   "Unknown": "Unbekannt",
   "Flexible dates": "Flexible Termine",
-  "Confirmed": "Bestätigt",
   "Location not set": "Kein Ort angegeben",
   "Check-in": "Check-in",
   "Departure": "Abflug",

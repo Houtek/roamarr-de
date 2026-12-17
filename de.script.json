@@ -277,7 +277,9 @@
   "Time": "Zeit",
   "User": "Benutzer*in",
   "View": "Anzeigen",
-  "To": "Bis"
+  "To": "Bis",
+  "e.g. login": "z. B. login",
+  "e.g. trip": "z. B. trip"
  },
  "routes/backup/+page.server.ts": {
   "Backup interval must be an integer between 1 and 720 hours": "Backup-Intervall muss eine Ganzzahl zwischen 1 und 720 Stunden sein",

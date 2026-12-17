@@ -140,7 +140,12 @@
   "Search": "Suchen",
   "Save changes": "Änderungen speichern",
   "No places match these filters.": "Keine Orte passen zu diesen Filtern.",
-  "No saved places yet.": "Noch keine gespeicherten Orte."
+  "No saved places yet.": "Noch keine gespeicherten Orte.",
+  "Clear filters": "Filter zurücksetzen",
+  "Visited": "Besucht",
+  "Planned": "Geplant",
+  "Free": "Kostenlos",
+  "Searching…": "Suche läuft…"
  },
  "routes/places/import/+page.server.ts": {
   "Could not parse the import.": "Der Import konnte nicht verarbeitet werden."
@@ -191,7 +196,8 @@
   "Email record removed.": "E-Mail-Eintrag entfernt."
  },
  "routes/profile/email_processing/+page.svelte": {
-  "No error.": "Kein Fehler."
+  "No error.": "Kein Fehler.",
+  "(No subject)": "(Kein Betreff)"
  },
  "routes/profile/loyalty/+page.svelte": {
   "Delete failed.": "Löschen fehlgeschlagen.",
@@ -214,7 +220,9 @@
   "Document expiry": "Ablauf eines Dokuments",
   "Custom": "Benutzerdefiniert",
   "segment": "Abschnitt",
-  "mail hold": "Postlagerung"
+  "mail hold": "Postlagerung",
+  "Mail hold": "Postlagerung",
+  "Segment": "Abschnitt"
  },
  "routes/profile/security/+page.server.ts": {
   "Password update failed": "Passwort konnte nicht aktualisiert werden",
@@ -242,10 +250,13 @@
   "Unnamed passkey": "Unbenannter Passkey",
   "Unknown device": "Unbekanntes Gerät",
   "Connect Claude Desktop": "Claude Desktop verbinden",
-  "Connect Open WebUI": "Open WebUI verbinden"
+  "Connect Open WebUI": "Open WebUI verbinden",
+  "Waiting…": "Warte…"
  },
  "routes/profile/sessions/+page.svelte": {
-  "This session": "Diese Sitzung"
+  "This session": "Diese Sitzung",
+  "Revoke your current session? You will be signed out immediately.": "Deine aktuelle Sitzung widerrufen? Du wirst sofort abgemeldet.",
+  "Revoke this session? That device will be signed out.": "Diese Sitzung widerrufen? Das Gerät wird abgemeldet."
  },
  "routes/profile/theme/+page.server.ts": {
   "Update failed": "Aktualisierung fehlgeschlagen",
@@ -255,7 +266,8 @@
   "Country": "Land",
   "State": "Bundesstaat",
   "Remove": "Entfernen",
-  "Update": "Aktualisieren"
+  "Update": "Aktualisieren",
+  "U.S. state": "US-Bundesstaat"
  },
  "routes/profile/visited/shared.server.ts": {
   "Invalid visit dates.": "Ungültige Besuchsdaten.",
@@ -272,7 +284,9 @@
   "No trips with that status.": "Keine Reisen mit diesem Status.",
   "No current trips. Completed trips are under the Completed status.": "Keine aktuellen Reisen. Abgeschlossene Reisen findest du unter dem Status „Abgeschlossen“.",
   "No trips match that search.": "Keine Reisen passen zu dieser Suche.",
-  "No trips yet — plan your first one.": "Noch keine Reisen — plane deine erste."
+  "No trips yet — plan your first one.": "Noch keine Reisen — plane deine erste.",
+  "Clear": "Auswahl aufheben",
+  "Select all": "Alle auswählen"
  },
  "lib/segmentPayment.ts": {
   "Confirmed": "Bestätigt",
@@ -307,7 +321,10 @@
   "Mail hold": "Postlagerung",
   "this segment": "Diesen Abschnitt",
   "this template": "diese Vorlage",
-  "fare watch": "Preisüberwachung"
+  "fare watch": "Preisüberwachung",
+  "Unknown provider": "Unbekannter Anbieter",
+  "Not checked yet": "Noch nicht geprüft",
+  "Add an email address to email this itinerary": "Füge eine E-Mail-Adresse hinzu, um diesen Reiseplan per E-Mail zu senden"
  },
  "routes/trips/[id]/fare-watch/+page.server.ts": {
   "Check failed": "Prüfung fehlgeschlagen"
@@ -322,7 +339,10 @@
  },
  "routes/trips/[id]/share/+page.svelte": {
   "Hide details": "Details ausblenden",
-  "Show details": "Details anzeigen"
+  "Show details": "Details anzeigen",
+  "Expired": "Abgelaufen",
+  "Expires": "Läuft ab",
+  "Active": "Aktiv"
  },
  "routes/trips/import/+page.server.ts": {
   "Invalid file.": "Ungültige Datei."
@@ -413,5 +433,33 @@
  },
  "routes/job-history/+page.svelte": {
   "Auto-backup OK": "Auto-Backup OK"
+ },
+ "routes/profile/reminders/new/+page.svelte": {
+  "e.g. Pack for Tokyo": "z. B. Für Tokio packen",
+  "e.g. Renew passport": "z. B. Reisepass verlängern"
+ },
+ "routes/backup/+page.svelte": {
+  "never": "nie",
+  "on the next scheduler tick": "beim nächsten Scheduler-Lauf",
+  "Attachments included.": "Anhänge enthalten.",
+  "Database only.": "Nur Datenbank."
+ },
+ "routes/setup/+page.svelte": {
+  "is set": "ist gesetzt",
+  "is missing": "fehlt",
+  "verified": "bestätigt",
+  "not verified": "nicht bestätigt",
+  "writable": "beschreibbar",
+  "not writable": "nicht beschreibbar"
+ },
+ "routes/trips/[id]/TripWeather.svelte": {
+  "Daily forecast": "Tägliche Prognose",
+  "Historical averages": "Historische Durchschnittswerte"
+ },
+ "routes/trips/import/+page.svelte": {
+  "Previewing…": "Vorschau wird erstellt…",
+  "Preview": "Vorschau",
+  "Importing…": "Wird importiert…",
+  "Import": "Importieren"
  }
 }

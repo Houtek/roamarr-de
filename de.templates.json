@@ -148,7 +148,10 @@
   "Edit link ${0}": "Link ${0} bearbeiten",
   "Upload receipt for ${0}": "Beleg für ${0} hochladen",
   "Delete this fare watch? This cannot be undone.": "Diese Preisüberwachung löschen? Das kann nicht rückgängig gemacht werden.",
-  "Delete ${0}": "${0} löschen"
+  "Delete ${0}": "${0} löschen",
+  "Seat(s) ${0}": "Sitzplatz ${0}",
+  "${0} · Confirmation ${1}": "${0} · Bestätigung ${1}",
+  "Confirmation ${0}": "Bestätigung ${0}"
  },
  "routes/trips/shared.ts": {
   "Copy of ${0}": "Kopie von ${0}"

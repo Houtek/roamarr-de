@@ -425,7 +425,8 @@
   "Delete": "Löschen",
   "Delete failed.": "Löschen fehlgeschlagen.",
   "Delete policy": "Police löschen",
-  "To": "Bis"
+  "To": "Bis",
+  "Copy policy number": "Policennummer kopieren"
  },
  "routes/insurance/[id]/edit/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."

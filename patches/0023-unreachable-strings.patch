@@ -1,0 +1,39 @@
+diff --git a/src/routes/backup/+page.svelte b/src/routes/backup/+page.svelte
+index 872d936..82c578c 100644
+--- a/src/routes/backup/+page.svelte
++++ b/src/routes/backup/+page.svelte
+@@ -136,7 +136,7 @@
+ 									<a href={`/backup/stored?file=${encodeURIComponent(backup.name)}`} download class="btn btn-secondary btn-sm" aria-label={`Download ${backup.name}`}>Download</a>
+ 									<form method="POST" action="?/deleteAutoBackup">
+ 										<input type="hidden" name="file" value={backup.name} />
+-										<ConfirmButton type="submit" class="btn btn-danger btn-sm" message="Delete {backup.name}? This removes the stored archive permanently." confirmLabel="Delete" aria-label={`Delete ${backup.name}`}>Delete</ConfirmButton>
++										<ConfirmButton type="submit" class="btn btn-danger btn-sm" message="{backup.name} löschen? Das gespeicherte Archiv wird endgültig entfernt." confirmLabel="Delete" aria-label={`Delete ${backup.name}`}>Delete</ConfirmButton>
+ 									</form>
+ 								</div>
+ 							</td>
+diff --git a/src/routes/job-history/+page.svelte b/src/routes/job-history/+page.svelte
+index d59967d..c9d25eb 100644
+--- a/src/routes/job-history/+page.svelte
++++ b/src/routes/job-history/+page.svelte
+@@ -54,7 +54,7 @@
+ 				const pruned = s.autoBackup.pruned ?? 0;
+ 				parts.push(pruned > 0 ? `Auto-backup OK (pruned ${pruned})` : 'Auto-backup OK');
+ 			} else if (s.autoBackup.reason === 'backoff') {
+-				parts.push('Auto-backup paused (backoff)');
++				parts.push('Auto-Backup pausiert (Backoff)');
+ 			} else if (s.autoBackup.error) {
+ 				parts.push(`Auto-backup failed: ${s.autoBackup.error}`);
+ 			}
+diff --git a/src/routes/profile/reminders/+page.svelte b/src/routes/profile/reminders/+page.svelte
+index 130a973..45c5a56 100644
+--- a/src/routes/profile/reminders/+page.svelte
++++ b/src/routes/profile/reminders/+page.svelte
+@@ -104,7 +104,7 @@
+ 			confirm: true,
+ 			confirmTitle: 'Delete reminder',
+ 			confirmMessage: (row: Record<string, unknown>) =>
+-				`Delete ${row.name ? `"${row.name}"` : 'this reminder'}? This cannot be undone.`,
++				`${row.name ? `„${row.name}“` : 'Diese Erinnerung'} löschen? Das kann nicht rückgängig gemacht werden.`,
+ 			confirmLabel: 'Delete'
+ 		}
+ 	];

@@ -30,3 +30,4 @@ Every script asserts that each exact upstream snippet it rewrites is still prese
 | 0016 segment edit form | `0016-segment-edit-form.py` |
 | 0017 fresh-install defaults | `0017-fresh-install-defaults.py` |
 | 0019 German state/canton names | `0019-admin1-german-names.py` |
+| 0023 unreachable strings | `0023-unreachable-strings.py` |

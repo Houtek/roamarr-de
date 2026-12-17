@@ -36,6 +36,7 @@ Behaviour fixes from the v0.60.0 test-instance click-through (2026-12-07; all lo
 - `0016-segment-edit-form.patch`: the inline edit form closes after saving; phone, from and notes as real fields.
 - `0017-fresh-install-defaults.patch`: new instances start with EUR and German date formats, and switch maps on after setup (same steps as the admin button, in the background, with an admin notification either way).
 - `0019-admin1-german-names.patch`: German names for the states of Germany and Austria and the cantons of Switzerland (GeoNames lists them in English: Bavaria, Vienna, Zurich), display only; state field label "Bundesland / Region". Other countries keep the GeoNames names.
+- `0023-unreachable-strings.patch`: three display strings no table can reach: the job-history "Auto-backup paused (backoff)" (a plain `push` argument), the backup delete confirm (a `message` attribute mixing text and `{backup.name}`), the reminders delete confirm (a template nested in a template; retire this hunk once upstream visorcraft/Roamarr#34 is released).
 
 `scripts/check-label-compares.mjs` (run by `build-de.sh` after the patches) fails the build when code compares a string literal that `de.script.json` / `de.expr.json` translate, in any file. Allowed exceptions are listed in the script with their reason.
 

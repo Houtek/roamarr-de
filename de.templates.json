@@ -223,5 +223,8 @@
  },
  "routes/profile/email_processing/+page.svelte": {
   "Error: ${0}": "Fehler: ${0}"
+ },
+ "routes/profile/sessions/+page.svelte": {
+  "Session ${0}": "Sitzung ${0}"
  }
 }

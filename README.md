@@ -61,7 +61,7 @@ String literals in script code (`label: 'Notes'`, `fail(400, { error: '…' })`,
 
 ## Template literals (`de.templates.json`)
 
-Template literals with interpolations (`` `Delete category ${c.name}?` ``) are translated by `scripts/templates.mjs` (72 reviewed entries). Keys replace each `${expr}` with `${0}`, `${1}`, … in source order; the German text must use every placeholder exactly once and may reorder them. Covers Svelte `<script>` blocks, markup expressions and `.ts` modules. Applied last by `build-de.sh`; like the other appliers it is atomic and re-parses each file. `node scripts/templates.mjs extract <src>` lists candidates.
+Template literals with interpolations (`` `Delete category ${c.name}?` ``) are translated by `scripts/templates.mjs` (150 reviewed entries). Keys replace each `${expr}` with `${0}`, `${1}`, … in source order; the German text must use every placeholder exactly once and may reorder them. Covers Svelte `<script>` blocks, markup expressions and `.ts` modules. Applied last by `build-de.sh`; like the other appliers it is atomic and re-parses each file. `node scripts/templates.mjs extract <src>` lists candidates, but skips short literals (`` `Weather ${n}` ``, `` `${n} sessions` ``) and can't parse raw upstream TypeScript. After every build, run `scripts/scan-template-en.py <patched>/src` as well: it lists template literals in Svelte files whose text still looks English (URL paths, element ids and grid.js load errors filtered out). Check each hit in context before adding it.
 
 ## Usage
 

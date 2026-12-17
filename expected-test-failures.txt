@@ -406,3 +406,5 @@ src/routes/places/places-page.test.ts > photos and links buttons carry accessibl
 src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) closes the editor on a successful submit
 # asserts the badge text "Expiring soon"
 src/routes/profile/profile.test.ts > expiry formatting uses the configured lead and keeps passport advice subtle
+# Markup branches (2026-12-17, PR #10): asserts the weather subheading text "Historical averages"
+src/routes/trips/[id]/tripWeather.test.ts > previews historical averages when the trip is outside the forecast window

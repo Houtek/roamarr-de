@@ -397,3 +397,12 @@ src/routes/trips/segments.test.ts > update action clears payment status and pers
 # regexes on English words (/ready \(downloaded \S/, /Enabled since \S/); the German source keeps the {' '} before "(heruntergeladen" / "seit"
 src/routes/general/general.test.ts > Maps keeps the space between a ready texture and its download time
 src/routes/profile/security/security-page.test.ts > enabled 2FA keeps the space before "since"
+# Remaining script templates (2026-12-17, PR #7), each checked against its CI assertion message:
+# regexes on the English aria-labels "Photos (n) for …" / "Links (n) for …" / "Edit …" / "Delete …"
+src/routes/places/places-page.test.ts > edit and delete controls carry accessible names
+src/routes/places/places-page.test.ts > photos and links buttons carry accessible names with counts
+src/routes/places/places-page.test.ts > photos and links buttons carry accessible names with zero counts
+# finds the edit button by aria-label="Edit Ada Lovelace"
+src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client) closes the editor on a successful submit
+# asserts the badge text "Expiring soon"
+src/routes/profile/profile.test.ts > expiry formatting uses the configured lead and keeps passport advice subtle

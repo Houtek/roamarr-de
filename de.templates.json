@@ -73,11 +73,23 @@
   "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
  },
  "routes/insurance/+page.svelte": {
-  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
+  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "${0}<span class=\"badge badge-red badge-compact ml-1.5\">Expired</span>": "${0}<span class=\"badge badge-red badge-compact ml-1.5\">Abgelaufen</span>",
+  "${0}<span class=\"badge badge-amber badge-compact ml-1.5\">Expiring soon</span>": "${0}<span class=\"badge badge-amber badge-compact ml-1.5\">Läuft bald ab</span>"
  },
  "routes/job-history/+page.svelte": {
   "Fare checks ${0}": "Tarifprüfungen ${0}",
-  "Auto-backup failed: ${0}": "Auto-Backup fehlgeschlagen: ${0}"
+  "Auto-backup failed: ${0}": "Auto-Backup fehlgeschlagen: ${0}",
+  "Reminders ${0}/${1}": "Erinnerungen ${0}/${1}",
+  "Weather ${0}": "Wetter ${0}",
+  "Email ${0} users/${1} imported": "E-Mail: ${0} Benutzer*innen/${1} importiert",
+  "${0} sessions": "${0} Sitzungen",
+  "${0} challenges": "${0} Challenges",
+  "${0} invitations": "${0} Einladungen",
+  "${0} reset tokens": "${0} Reset-Tokens",
+  "Purged ${0}": "Bereinigt: ${0}",
+  "Auto-backup OK (pruned ${0})": "Auto-Backup OK (${0} entfernt)",
+  "Errors: ${0}": "Fehler: ${0}"
  },
  "routes/places/+page.svelte": {
   "Remove the GPX track from ${0}?": "GPX-Track von ${0} entfernen?",
@@ -91,13 +103,22 @@
   "Download GPX track for ${0}": "GPX-Track für ${0} herunterladen",
   "Edit category ${0}": "Kategorie ${0} bearbeiten",
   "Edit link ${0}": "Link ${0} bearbeiten",
-  "Remove GPX track for ${0}": "GPX-Track für ${0} entfernen"
+  "Remove GPX track for ${0}": "GPX-Track für ${0} entfernen",
+  "Open ${0} on map": "${0} auf der Karte öffnen",
+  "Photos (${0}) for ${1}": "Fotos (${0}) für ${1}",
+  "Links (${0}) for ${1}": "Links (${0}) für ${1}",
+  "Edit ${0}": "${0} bearbeiten",
+  "Delete ${0}": "${0} löschen"
  },
  "routes/places/import/+page.server.ts": {
   "Imports are limited to ${0} rows": "Importe sind auf ${0} Zeilen begrenzt"
  },
  "routes/profile/documents/+page.svelte": {
-  "Delete this ${0}? This cannot be undone.": "„${0}“ löschen? Das kann nicht rückgängig gemacht werden."
+  "Delete this ${0}? This cannot be undone.": "„${0}“ löschen? Das kann nicht rückgängig gemacht werden.",
+  "${0}<span class=\"badge badge-red badge-compact ml-1.5\">Expired</span>": "${0}<span class=\"badge badge-red badge-compact ml-1.5\">Abgelaufen</span>",
+  "${0}<span class=\"badge badge-amber badge-compact ml-1.5\">Expiring soon</span>${1}": "${0}<span class=\"badge badge-amber badge-compact ml-1.5\">Läuft bald ab</span>${1}",
+  "when within ${0} ${1}": "bei Ablauf innerhalb von ${0} ${1}",
+  "<span class=\"inline-flex flex-wrap items-center gap-1\"> <span data-doc-number-text=\"true\" data-row-id=\"${0}\" class=\"font-mono text-sm\" style=\"color: var(--theme-readable-muted)\">${1}</span> <button type=\"button\" class=\"btn btn-ghost btn-xs\" data-doc-toggle=\"true\" data-row-id=\"${2}\" aria-pressed=\"${3}\" aria-label=\"${4} document number\">${5}</button> <button type=\"button\" class=\"btn btn-ghost btn-xs\" data-doc-copy=\"true\" data-row-id=\"${6}\" aria-label=\"Copy document number\">Copy</button> </span>": "<span class=\"inline-flex flex-wrap items-center gap-1\"> <span data-doc-number-text=\"true\" data-row-id=\"${0}\" class=\"font-mono text-sm\" style=\"color: var(--theme-readable-muted)\">${1}</span> <button type=\"button\" class=\"btn btn-ghost btn-xs\" data-doc-toggle=\"true\" data-row-id=\"${2}\" aria-pressed=\"${3}\" aria-label=\"Dokumentnummer: ${4}\">${5}</button> <button type=\"button\" class=\"btn btn-ghost btn-xs\" data-doc-copy=\"true\" data-row-id=\"${6}\" aria-label=\"Dokumentnummer kopieren\">Kopieren</button> </span>"
  },
  "routes/profile/loyalty/+page.svelte": {
   "${0}mo ago": "vor ${0} Mon.",
@@ -114,7 +135,9 @@
  "routes/profile/visited/VisitedPlacePage.svelte": {
   "Remove visited ${0}": "${0} als besucht entfernen",
   "No visited ${0} found.": "Keine besuchten ${0} gefunden.",
-  "Clear all visited ${0}?": "Alle besuchten ${0} löschen?"
+  "Clear all visited ${0}?": "Alle besuchten ${0} löschen?",
+  "Remove ${0}?": "${0} als besucht entfernen?",
+  "${0} failed.": "${0} fehlgeschlagen."
  },
  "routes/profile/visited/shared.server.ts": {
   "${0} must be a valid date.": "${0} muss ein gültiges Datum sein.",
@@ -151,7 +174,12 @@
   "Delete ${0}": "${0} löschen",
   "Seat(s) ${0}": "Sitzplatz ${0}",
   "${0} · Confirmation ${1}": "${0} · Bestätigung ${1}",
-  "Confirmation ${0}": "Bestätigung ${0}"
+  "Confirmation ${0}": "Bestätigung ${0}",
+  "Delete ${0} requirement": "Einreisebestimmung für ${0} löschen",
+  "${0} budget amount": "Budgetbetrag für ${0}",
+  "Delete ${0} budget": "Budget für ${0} löschen",
+  "Remove ${0}": "${0} entfernen",
+  "Edit ${0}": "${0} bearbeiten"
  },
  "routes/trips/shared.ts": {
   "Copy of ${0}": "Kopie von ${0}"
@@ -163,7 +191,9 @@
   "Itinerary emailed to ${0}.": "Reiseplan an ${0} gesendet."
  },
  "routes/profile/contacts/+page.svelte": {
-  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden."
+  "Delete ${0}? This cannot be undone.": "${0} löschen? Das kann nicht rückgängig gemacht werden.",
+  "Edit ${0}": "${0} bearbeiten",
+  "Delete ${0}": "${0} löschen"
  },
  "routes/search/+page.svelte": {
   "No results found for \"${0}\".": "Keine Ergebnisse für „${0}“ gefunden."
@@ -180,5 +210,18 @@
   "${0}h": "${0} Std.",
   "${0}d ${1}h": "${0} Tg. ${1} Std.",
   "${0}d": "${0} Tg."
+ },
+ "routes/backup/+page.svelte": {
+  "Delete ${0}": "${0} löschen"
+ },
+ "routes/fare-providers/+page.svelte": {
+  "Delete ${0}?": "${0} löschen?",
+  "Failed: ${0}": "Fehlgeschlagen: ${0}"
+ },
+ "routes/general/+page.svelte": {
+  "Error: ${0}": "Fehler: ${0}"
+ },
+ "routes/profile/email_processing/+page.svelte": {
+  "Error: ${0}": "Fehler: ${0}"
  }
 }

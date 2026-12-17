@@ -168,7 +168,14 @@
  },
  "routes/profile/documents/+page.svelte": {
   "Delete failed.": "Löschen fehlgeschlagen.",
-  "Could not copy document number to clipboard.": "Die Dokumentnummer konnte nicht in die Zwischenablage kopiert werden."
+  "Could not copy document number to clipboard.": "Die Dokumentnummer konnte nicht in die Zwischenablage kopiert werden.",
+  "when expired": "nach Ablauf",
+  "day": "Tag",
+  "days": "Tagen",
+  "Hide": "Ausblenden",
+  "Reveal": "Anzeigen",
+  "Hide document number": "Dokumentnummer ausblenden",
+  "Reveal document number": "Dokumentnummer anzeigen"
  },
  "routes/profile/email/+page.server.ts": {
   "Email change failed": "E-Mail-Änderung fehlgeschlagen",
@@ -403,5 +410,8 @@
  },
  "routes/trips/[id]/edit/+page.server.ts": {
   "Trip updated.": "Reise aktualisiert."
+ },
+ "routes/job-history/+page.svelte": {
+  "Auto-backup OK": "Auto-Backup OK"
  }
 }

@@ -3,6 +3,8 @@
 `html('<span …>Active</span>')` puts English text inside an HTML string passed to a function, a position none
 of the tables cover. Each label is display-only (only rendered in a grid cell; the logic branches on the raw
 value before it, e.g. `status === 'sent'`). Run inside src/ with 0001-0009 applied.
+The reminders status badges moved to the message catalog upstream (visorcraft/Roamarr#34, v0.62.0);
+their German is in messages.de.json.
 """
 edits = {
     'routes/users/+page.svelte': [
@@ -26,11 +28,6 @@ edits = {
     ],
     'routes/profile/loyalty/+page.svelte': [
         ('var(--theme-readable-faint)">Never</span>', 'var(--theme-readable-faint)">Nie</span>'),
-    ],
-    'routes/profile/reminders/+page.svelte': [
-        ('var(--theme-readable)">Sent</span>', 'var(--theme-readable)">Gesendet</span>'),
-        ('#b45309)">Sending</span>', '#b45309)">Wird gesendet</span>'),
-        ('var(--theme-readable-muted)">Pending</span>', 'var(--theme-readable-muted)">Ausstehend</span>'),
     ],
 }
 n = 0

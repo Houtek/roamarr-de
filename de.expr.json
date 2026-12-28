@@ -211,19 +211,6 @@
  "routes/profile/loyalty/[id]/edit/+page.svelte": {
   "Never": "Nie"
  },
- "routes/profile/reminders/+page.svelte": {
-  "Custom": "Benutzerdefiniert",
-  "Delete failed.": "Löschen fehlgeschlagen."
- },
- "routes/profile/reminders/[id]/edit/+page.svelte": {
-  "Flight check-in": "Flug-Check-in",
-  "Document expiry": "Ablauf eines Dokuments",
-  "Custom": "Benutzerdefiniert",
-  "segment": "Abschnitt",
-  "mail hold": "Postlagerung",
-  "Mail hold": "Postlagerung",
-  "Segment": "Abschnitt"
- },
  "routes/profile/security/+page.server.ts": {
   "Password update failed": "Passwort konnte nicht aktualisiert werden",
   "Failed to create client": "Client konnte nicht erstellt werden",
@@ -433,10 +420,6 @@
  },
  "routes/job-history/+page.svelte": {
   "Auto-backup OK": "Auto-Backup OK"
- },
- "routes/profile/reminders/new/+page.svelte": {
-  "e.g. Pack for Tokyo": "z. B. Für Tokio packen",
-  "e.g. Renew passport": "z. B. Reisepass verlängern"
  },
  "routes/backup/+page.svelte": {
   "never": "nie",

@@ -24,16 +24,3 @@ index d59967d..c9d25eb 100644
  			} else if (s.autoBackup.error) {
  				parts.push(`Auto-backup failed: ${s.autoBackup.error}`);
  			}
-diff --git a/src/routes/profile/reminders/+page.svelte b/src/routes/profile/reminders/+page.svelte
-index 130a973..45c5a56 100644
---- a/src/routes/profile/reminders/+page.svelte
-+++ b/src/routes/profile/reminders/+page.svelte
-@@ -104,7 +104,7 @@
- 			confirm: true,
- 			confirmTitle: 'Delete reminder',
- 			confirmMessage: (row: Record<string, unknown>) =>
--				`Delete ${row.name ? `"${row.name}"` : 'this reminder'}? This cannot be undone.`,
-+				`${row.name ? `„${row.name}“` : 'Diese Erinnerung'} löschen? Das kann nicht rückgängig gemacht werden.`,
- 			confirmLabel: 'Delete'
- 		}
- 	];

@@ -177,7 +177,6 @@
   "ROAMARR_SECRET is not set.": "ROAMARR_SECRET ist nicht gesetzt."
  },
  "lib/server/tripCompanions.ts": {
-  "Please fix the highlighted fields.": "Bitte korrigiere die markierten Felder.",
   "Choose an active Roamarr user.": "Wähle eine*n aktive*n Roamarr-Benutzer*in aus.",
   "Guides and drivers cannot be invited to a trip.": "Guides und Fahrer*innen können nicht zu einer Reise eingeladen werden.",
   "Invalid permission": "Ungültige Berechtigung",
@@ -552,31 +551,6 @@
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."
  },
  "routes/profile/loyalty/new/+page.server.ts": {
-  "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."
- },
- "routes/profile/reminders/+page.svelte": {
-  "From": "Von",
-  "Reminder": "Erinnerung",
-  "For": "Für",
-  "Type": "Typ",
-  "Status": "Status",
-  "When": "Wann",
-  "Edit": "Bearbeiten",
-  "Delete": "Löschen",
-  "Delete failed.": "Löschen fehlgeschlagen.",
-  "Flight check-in": "Flug-Check-in",
-  "Document expiry": "Dokumentablauf",
-  "Custom": "Benutzerdefiniert",
-  "Trip": "Reise",
-  "Segment": "Abschnitt",
-  "Document": "Dokument",
-  "Delete reminder": "Erinnerung löschen",
-  "To": "Bis"
- },
- "routes/profile/reminders/[id]/edit/+page.server.ts": {
-  "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."
- },
- "routes/profile/reminders/new/+page.server.ts": {
   "Too many attempts. Try again later.": "Zu viele Versuche. Bitte später erneut versuchen."
  },
  "routes/profile/security/+page.server.ts": {

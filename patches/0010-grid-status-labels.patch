@@ -55,23 +55,6 @@ index 0449641..4afd083 100644
  		},
  		{
  			id: 'notes',
-diff --git a/src/routes/profile/reminders/+page.svelte b/src/routes/profile/reminders/+page.svelte
-index 1bb9059..130a973 100644
---- a/src/routes/profile/reminders/+page.svelte
-+++ b/src/routes/profile/reminders/+page.svelte
-@@ -30,9 +30,9 @@
- 	};
- 
- 	function statusText(status: string): string {
--		if (status === 'sent') return '<span class="badge badge-green badge-compact">Sent</span>';
--		if (status === 'sending') return '<span class="badge badge-amber badge-compact">Sending</span>';
--		return '<span class="badge badge-slate badge-compact">Pending</span>';
-+		if (status === 'sent') return '<span class="badge badge-green badge-compact">Gesendet</span>';
-+		if (status === 'sending') return '<span class="badge badge-amber badge-compact">Wird gesendet</span>';
-+		return '<span class="badge badge-slate badge-compact">Ausstehend</span>';
- 	}
- 
- 	const columns = [
 diff --git a/src/routes/users/+page.svelte b/src/routes/users/+page.svelte
 index 5b1c9f0..5d26f60 100644
 --- a/src/routes/users/+page.svelte

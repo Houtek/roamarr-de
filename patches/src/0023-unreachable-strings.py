@@ -4,11 +4,10 @@
   covers branches, fallbacks and a few named calls, not `push`).
 - backup list: the ConfirmButton `message` attribute mixes text with `{backup.name}`; the markup
   table only matches attributes without expressions. confirmLabel / button text stay for de.json.
-- reminders list: the delete confirm nests a template in a template
-  (`Delete ${row.name ? `"${row.name}"` : 'this reminder'}? …`). Upstream PR visorcraft/Roamarr#34
-  moves it to the message catalog; retire this hunk once that is released.
+- (retired with v0.62.2) the reminders delete confirm: upstream PR visorcraft/Roamarr#34 moved it to
+  the message catalog; its German is in messages.de.json.
 
-All three are display-only: shown in the page or a confirm dialog, never compared or stored.
+Both are display-only: shown in the page or a confirm dialog, never compared or stored.
 Run inside src/ with 0001-0022 applied.
 """
 edits = {
@@ -19,10 +18,6 @@ edits = {
     'routes/backup/+page.svelte': [
         ('message="Delete {backup.name}? This removes the stored archive permanently."',
          'message="{backup.name} löschen? Das gespeicherte Archiv wird endgültig entfernt."'),
-    ],
-    'routes/profile/reminders/+page.svelte': [
-        ("`Delete ${row.name ? `\"${row.name}\"` : 'this reminder'}? This cannot be undone.`",
-         "`${row.name ? `„${row.name}“` : 'Diese Erinnerung'} löschen? Das kann nicht rückgängig gemacht werden.`"),
     ],
 }
 n = 0

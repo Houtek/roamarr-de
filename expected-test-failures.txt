@@ -408,3 +408,7 @@ src/routes/profile/contacts/contacts-page.dom.test.ts > profile/contacts (client
 src/routes/profile/profile.test.ts > expiry formatting uses the configured lead and keeps passport advice subtle
 # Markup branches (2026-12-17, PR #10): asserts the weather subheading text "Historical averages"
 src/routes/trips/[id]/tripWeather.test.ts > previews historical averages when the trip is outside the forecast window
+# Upstream v0.62.2 (2026-12-28): asserts failMessage() is 'Please fix the highlighted fields.' (line 22). de.expr.json
+# keeps translating that literal because ~15 page-level `throw error(400, failMessage())` sites still use it;
+# formMessage() is German from messages.de.json. Its errors/formErrors assertions before line 22 pass.
+src/lib/server/validation-catalog.test.ts > Validator messages for forms vs API keeps English in errors and renders the same form errors from the catalog

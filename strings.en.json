@@ -2,7 +2,7 @@
  {
   "en": "Cancel",
   "kind": "text",
-  "count": 30,
+  "count": 28,
   "files": [
    "routes/fare-providers/[id]/edit/+page.svelte",
    "routes/fare-providers/new/+page.svelte",
@@ -32,7 +32,7 @@
  {
   "en": "Name",
   "kind": "text",
-  "count": 14,
+  "count": 12,
   "files": [
    "routes/about/+page.svelte",
    "routes/places/+page.svelte",
@@ -80,16 +80,6 @@
   ]
  },
  {
-  "en": "Optional notes",
-  "kind": "attr:placeholder",
-  "count": 8,
-  "files": [
-   "routes/insurance/[id]/edit/+page.svelte",
-   "routes/insurance/new/+page.svelte",
-   "routes/profile/documents/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "Label",
   "kind": "attr:label",
   "count": 7,
@@ -107,6 +97,16 @@
    "routes/fare-providers/[id]/edit/+page.svelte",
    "routes/fare-providers/new/+page.svelte",
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Optional notes",
+  "kind": "attr:placeholder",
+  "count": 6,
+  "files": [
+   "routes/insurance/[id]/edit/+page.svelte",
+   "routes/insurance/new/+page.svelte",
+   "routes/profile/documents/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -226,26 +226,6 @@
   ]
  },
  {
-  "en": "Status",
-  "kind": "text",
-  "count": 5,
-  "files": [
-   "routes/places/+page.svelte",
-   "routes/profile/email_processing/+page.svelte",
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Add reminder",
-  "kind": "attr:addLabel",
-  "count": 4,
-  "files": [
-   "routes/profile/reminders/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "API/Subscription Key",
   "kind": "text",
   "count": 4,
@@ -271,16 +251,6 @@
   "files": [
    "routes/profile/email_processing/+page.svelte",
    "routes/profile/email_sender/+page.svelte"
-  ]
- },
- {
-  "en": "Description",
-  "kind": "attr:label",
-  "count": 4,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -374,6 +344,16 @@
   "count": 4,
   "files": [
    "routes/general/+page.svelte"
+  ]
+ },
+ {
+  "en": "Status",
+  "kind": "text",
+  "count": 4,
+  "files": [
+   "routes/places/+page.svelte",
+   "routes/profile/email_processing/+page.svelte",
+   "routes/trips/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -749,16 +729,6 @@
    "routes/+page.svelte",
    "routes/insurance/[id]/edit/+page.svelte",
    "routes/insurance/new/+page.svelte"
-  ]
- },
- {
-  "en": "Type",
-  "kind": "attr:label",
-  "count": 3,
-  "files": [
-   "routes/profile/documents/[id]/edit/+page.svelte",
-   "routes/profile/documents/new/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
   ]
  },
  {
@@ -1161,6 +1131,14 @@
   ]
  },
  {
+  "en": "Description",
+  "kind": "text",
+  "count": 2,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Destination country",
   "kind": "text",
   "count": 2,
@@ -1192,15 +1170,6 @@
   "count": 2,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": "Document (optional)",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
   ]
  },
  {
@@ -1842,15 +1811,6 @@
   ]
  },
  {
-  "en": "Save reminder",
-  "kind": "text",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
   "en": "Save these backup codes",
   "kind": "text",
   "count": 2,
@@ -1873,24 +1833,6 @@
   "files": [
    "routes/profile/api-keys/+page.svelte",
    "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Search documents by type",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
-  ]
- },
- {
-  "en": "Search trips by name or destination",
-  "kind": "attr:placeholder",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
   ]
  },
  {
@@ -1989,21 +1931,21 @@
   ]
  },
  {
-  "en": "Trip (optional)",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
-  ]
- },
- {
   "en": "Trip name",
   "kind": "attr:label",
   "count": 2,
   "files": [
    "routes/trips/[id]/edit/+page.svelte",
    "routes/trips/new/+page.svelte"
+  ]
+ },
+ {
+  "en": "Type",
+  "kind": "attr:label",
+  "count": 2,
+  "files": [
+   "routes/profile/documents/[id]/edit/+page.svelte",
+   "routes/profile/documents/new/+page.svelte"
   ]
  },
  {
@@ -2090,15 +2032,6 @@
   "files": [
    "routes/insurance/[id]/edit/+page.svelte",
    "routes/insurance/new/+page.svelte"
-  ]
- },
- {
-  "en": "When",
-  "kind": "attr:label",
-  "count": 2,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte",
-   "routes/profile/reminders/new/+page.svelte"
   ]
  },
  {
@@ -2207,27 +2140,11 @@
   ]
  },
  {
-  "en": ". Editing it",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": ". Example:",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/general/+page.svelte"
-  ]
- },
- {
-  "en": ". Saving does not change the link.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -2311,27 +2228,11 @@
   ]
  },
  {
-  "en": "(unnamed)",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": ") and restart the app:",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/setup/+page.svelte"
-  ]
- },
- {
-  "en": "). Cannot be re-pointed.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -2708,6 +2609,14 @@
   "count": 1,
   "files": [
    "routes/places/+page.svelte"
+  ]
+ },
+ {
+  "en": "Add reminder",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
   ]
  },
  {
@@ -4343,14 +4252,6 @@
   ]
  },
  {
-  "en": "Document reminder",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/new/+page.svelte"
-  ]
- },
- {
   "en": "Documents expiring soon",
   "kind": "text",
   "count": 1,
@@ -4516,14 +4417,6 @@
   "count": 1,
   "files": [
    "routes/insurance/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Edit reminder",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -5887,14 +5780,6 @@
   ]
  },
  {
-  "en": "make it fire again — only future-scheduled reminders fire. To fire again, delete this one and create a new reminder.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "Manage",
   "kind": "text",
   "count": 1,
@@ -6572,14 +6457,6 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "No reminders scheduled.",
-  "kind": "attr:emptyMessage",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/+page.svelte"
   ]
  },
  {
@@ -7463,22 +7340,6 @@
   ]
  },
  {
-  "en": "Reminder name",
-  "kind": "attr:placeholder",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
-  "en": "Reminders",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/+page.svelte"
-  ]
- },
- {
   "en": "Remote connectors require a Claude Pro, Max, Team, or Enterprise plan. Do not add this remote server through",
   "kind": "text",
   "count": 1,
@@ -8055,6 +7916,14 @@
   ]
  },
  {
+  "en": "Save reminder",
+  "kind": "text",
+  "count": 1,
+  "files": [
+   "routes/trips/[id]/+page.svelte"
+  ]
+ },
+ {
   "en": "Save semantic search",
   "kind": "text",
   "count": 1,
@@ -8140,22 +8009,6 @@
   "count": 1,
   "files": [
    "routes/profile/security/+page.svelte"
-  ]
- },
- {
-  "en": "Schedule an alert for a trip or an expiring document.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/new/+page.svelte"
-  ]
- },
- {
-  "en": "Scheduled alerts for trips, flights, and travel documents.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/+page.svelte"
   ]
  },
  {
@@ -8767,27 +8620,11 @@
   ]
  },
  {
-  "en": "Status is set by the scheduler. Edits never re-arm a fired reminder.",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
-  ]
- },
- {
   "en": "Status:",
   "kind": "text",
   "count": 1,
   "files": [
    "routes/backup/+page.svelte"
-  ]
- },
- {
-  "en": "Stays linked to this",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -8876,14 +8713,6 @@
   "count": 1,
   "files": [
    "routes/setup/+page.svelte"
-  ]
- },
- {
-  "en": "System-managed link (from a",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -9092,14 +8921,6 @@
   "count": 1,
   "files": [
    "routes/boot-error/+page.svelte"
-  ]
- },
- {
-  "en": "This reminder already fired on",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
@@ -9332,14 +9153,6 @@
   "count": 1,
   "files": [
    "routes/trips/[id]/+page.svelte"
-  ]
- },
- {
-  "en": "Trip reminder",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/new/+page.svelte"
   ]
  },
  {
@@ -9724,14 +9537,6 @@
   "count": 1,
   "files": [
    "routes/backup/+page.svelte"
-  ]
- },
- {
-  "en": "will not",
-  "kind": "text",
-  "count": 1,
-  "files": [
-   "routes/profile/reminders/[id]/edit/+page.svelte"
   ]
  },
  {
